@@ -1,7 +1,11 @@
 import { BY_HAND, TYPE_LABEL, describe, title } from './clues'
-import type { Clue, Place, SearchResult } from './types'
+import Icon from './Icon'
+import type { Clue, Evidence, Place, SearchResult } from './types'
 
 const WORD = { match: 'Fits', conflict: 'Does not fit', unknown: 'Unknown' }
+const ICON = { match: '✓', conflict: '✕', unknown: '?' }
+const ORDER = ['match', 'conflict', 'unknown']
+const inOrder = (list: Evidence[]) => [...list].sort((a, b) => ORDER.indexOf(a.status) - ORDER.indexOf(b.status))
 const LIMITS = [
   'These places are leads to check. They are possible matches and none of them has been confirmed.',
   'Points show how well a place fits the clues. They are not a chance or a percentage.',
@@ -41,77 +45,85 @@ export default function ClueFile(props: { story: string; clues: Clue[]; result: 
     setTimeout(() => URL.revokeObjectURL(url), 1000)
   }
 
+  const isNote = (id: string) => clues.find((c) => c.id === id)?.type === 'note'
+
   return (
-    <div className="file-step">
-      <div className="file-tools">
-        <button className="primary" onClick={() => window.print()}>Print or save as PDF</button>
-        <button className="quiet" onClick={download}>Download as text</button>
-        <p className="small">This file is made on your device. It holds a private story, so share it with care.</p>
-      </div>
-      <article className="file">
-        <header>
+    <article className="file">
+      <header className="file-head glass">
+        <div>
+          <p className="small">{date}</p>
           <h1>HomeTrace clue file</h1>
-          <p>{date}</p>
-        </header>
-        <p>
-          This person was separated from their family as a child. This file lists what they remember about
-          home, and places that could match. It was made with HomeTrace, a map search for childhood memories.
-        </p>
-        <section className="limits">
-          <h2>Please read first</h2>
-          <ul>{LIMITS.map((l) => <li key={l}>{l}</li>)}</ul>
-        </section>
+          <p>
+            This person was separated from their family as a child. This file lists what they remember about
+            home, and places that could match. It was made with HomeTrace, a map search for childhood memories.
+          </p>
+        </div>
+        <div className="file-tools">
+          <button className="primary" onClick={() => window.print()}>Print or save as PDF</button>
+          <button className="ghost" onClick={download}>Download as text</button>
+          <p className="small">This file is made on your device. It holds a private story, so share it with care.</p>
+        </div>
+      </header>
+      <section className="limits glass">
+        <h2>Please read first</h2>
+        <ul>{LIMITS.map((l) => <li key={l}>{l}</li>)}</ul>
+      </section>
+      <div className="file-memory">
         {story && (
-          <section>
+          <section className="glass">
             <h2>The story, in their own words</h2>
             <blockquote>{story}</blockquote>
           </section>
         )}
-        <section>
+        <section className="glass">
           <h2>Clues</h2>
-          <div className="scroll">
-            <table>
-              <thead><tr><th>Clue</th><th>Meaning</th><th>Their words</th><th>Sure?</th></tr></thead>
-              <tbody>
-                {clues.map((c) => (
-                  <tr key={c.id}>
-                    <td><strong>{title(c)}</strong></td>
-                    <td>{describe(c, clues)}</td>
-                    <td>{c.quote === BY_HAND ? c.quote : `“${c.quote}”`}</td>
-                    <td>{c.certainty === 'sure' ? 'Yes' : 'Not sure'}</td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
-        </section>
-        <section>
-          <h2>Possible places</h2>
-          <p>{result.considered.toLocaleString('en-IN')} places were checked. These fit best, in order.</p>
-          <ol className="file-places">
-            {result.results.map((p) => (
-              <li key={p.place_id}>
-                <strong>{p.name}</strong>{p.name_local && ` (${p.name_local})`}, {p.kind}, {p.state}. {Math.round(p.score)} points.
-                <ul>
-                  {p.evidence
-                    .filter((e) => clues.find((c) => c.id === e.clue_id)?.type !== 'note')
-                    .map((e) => <li key={e.clue_id}>{WORD[e.status]}: {e.detail}</li>)}
-                </ul>
+          <ul className="file-clues">
+            {clues.map((c) => (
+              <li key={c.id}>
+                <span className="type"><Icon name={c.type} /> {TYPE_LABEL[c.type]}{c.certainty === 'unsure' && ', not sure'}</span>
+                <strong>{title(c)}</strong>
+                <span className="meaning">{describe(c, clues)}</span>
+                <span>{c.quote === BY_HAND ? c.quote : `“${c.quote}”`}</span>
               </li>
             ))}
-          </ol>
-          {rejected.length > 0 && <p>The person said it is not: {rejected.map((p) => p.name).join(', ')}.</p>}
+          </ul>
         </section>
-        <Help />
-        <p className="small">Map data © OpenStreetMap contributors</p>
-      </article>
-    </div>
+      </div>
+      <section className="file-results">
+        <h2>Possible places</h2>
+        <p>{result.considered.toLocaleString('en-IN')} places were checked. These fit best, in order.</p>
+        <ol className="file-places">
+          {result.results.map((p, i) => (
+            <li key={p.place_id} className="glass">
+              <div className="file-place">
+                <span className="rank">{i + 1}</span>
+                <span className="who">
+                  <b>{p.name}</b> {p.name_local && <span>{p.name_local}</span>}
+                  <small>{p.kind}, {p.state}</small>
+                </span>
+                <span className="score">{Math.round(p.score)} <small>points</small></span>
+              </div>
+              <ul className="evidence">
+                {inOrder(p.evidence.filter((e) => !isNote(e.clue_id))).map((e) => (
+                  <li key={e.clue_id} className={e.status}>
+                    <span className="icon" aria-hidden="true">{ICON[e.status]}</span>
+                    <span><strong>{WORD[e.status]}</strong> {e.detail}</span>
+                  </li>
+                ))}
+              </ul>
+            </li>
+          ))}
+        </ol>
+        {rejected.length > 0 && <p>The person said it is not: {rejected.map((p) => p.name).join(', ')}.</p>}
+      </section>
+      <Help />
+    </article>
   )
 }
 
 function Help() {
   return (
-    <section className="help">
+    <section className="help glass">
       <h2>Who can help</h2>
       <ul>
         <li><a href="tel:1098"><b>1098</b></a> Child helpline</li>

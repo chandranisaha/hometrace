@@ -1,4 +1,4 @@
-/** The landscape behind the first two steps. Its details are blurred once someone starts writing. */
+/** The landscape behind every step except the map. Its details are blurred once someone starts writing. */
 export default function Scene({ clear }: { clear: boolean }) {
   return (
     <div className={`scene ${clear ? 'clear' : ''}`} aria-hidden={!clear}>

@@ -121,7 +121,7 @@ export default function App() {
   return (
     <div className={`app step-${step}`}>
       <a className="skip" href="#main">Skip to content</a>
-      {step < 2 && <Scene clear={step === 0 && !writing} />}
+      {step !== 2 && <Scene clear={step === 0 && !writing} />}
       <nav className="top" aria-label="Steps">
         <button
           className="logo"

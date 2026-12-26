@@ -227,24 +227,26 @@ mark.on { background: var(--board); color: #14180c; }
 .credits a { color: inherit; }
 
 /* 4. Clue file */
-.file-step { width: 100%; max-width: 54rem; margin: 1rem auto; }
-.file-tools { display: flex; flex-wrap: wrap; gap: 0.75rem; align-items: center; margin-bottom: 1.2rem; }
-.file { color-scheme: light; background: #fbf9f2; color: #16231e; border-radius: 6px; padding: clamp(1.2rem, 5vw, 3.5rem); }
-.file a { color: #14507a; }
-.file .small { color: #4b5a53; }
-.file h1 { font-size: 2.1rem; }
-.file h2 { margin-bottom: 0.4rem; }
-.file > section { margin-top: 1.7rem; }
-.file > p { margin-top: 1rem; }
-.limits { border: 2px solid #16231e; border-radius: 6px; padding: 1rem 1.2rem; }
-.limits ul { list-style: disc; padding-left: 1.2rem; }
-blockquote { margin: 0; white-space: pre-wrap; border-left: 4px solid var(--board); padding-left: 1rem; }
-.scroll { overflow-x: auto; }
-table { border-collapse: collapse; width: 100%; min-width: 34rem; }
-th, td { text-align: left; vertical-align: top; padding: 0.45rem 0.9rem 0.45rem 0; border-bottom: 1px solid #cdd5cf; }
-.file-places { list-style: decimal; padding-left: 1.6rem; }
-.file-places > li { margin: 0.8rem 0; break-inside: avoid; }
-.file-places ul { list-style: disc; padding-left: 1.2rem; color: #4b5a53; }
+.file { position: relative; width: 100%; max-width: 78rem; margin: 1rem auto; display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); grid-template-areas: 'head head' 'memory limits' 'results results' 'help help'; gap: var(--gap); align-items: start; }
+.file > .glass, .file-memory > .glass { padding: 1.3rem 1.5rem; }
+.file h2 { margin-bottom: 0.7rem; }
+.file-head { grid-area: head; display: grid; grid-template-columns: minmax(0, 1fr) 19rem; gap: 1rem 3rem; align-items: center; }
+.file-head h1 { margin: 0.2rem 0 0.7rem; }
+.file-tools { display: grid; gap: 0.6rem; }
+.limits { grid-area: limits; position: sticky; top: 1rem; border-color: rgba(245, 196, 0, 0.6); }
+.limits li { padding: 0.5rem 0; border-top: 1px solid var(--edge); line-height: 1.4; }
+.file-memory { grid-area: memory; display: grid; gap: var(--gap); }
+blockquote { margin: 0; white-space: pre-wrap; font-size: 1.15rem; line-height: 1.7; border-left: 3px solid var(--board); padding-left: 1rem; }
+.file-clues { display: grid; grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr)); gap: 0.6rem; }
+.file-clues li { display: grid; align-content: start; background: var(--lift); border-radius: 12px; padding: 0.7rem 0.9rem; }
+.file-clues strong { font-size: 1.12rem; }
+.file-results { grid-area: results; margin-top: 1rem; }
+.file-results h2 { font-size: 1.7rem; margin: 0; }
+.file-places { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 22rem), 1fr)); gap: var(--gap); margin: 0.9rem 0; }
+.file-places > li { padding: 1rem 1.2rem 0.6rem; }
+.file-places > li:first-child { border-color: var(--board); }
+.file-place { display: grid; grid-template-columns: 1.9rem minmax(0, 1fr) auto; gap: 0.5rem; align-items: center; line-height: 1.25; margin-bottom: 0.7rem; }
+.help { grid-area: help; }
 .help ul { display: flex; flex-wrap: wrap; gap: 0.4rem 2.2rem; margin: 0.5rem 0; }
 .help b { font-size: 1.15rem; }
 
@@ -256,6 +258,9 @@ th, td { text-align: left; vertical-align: top; padding: 0.45rem 0.9rem 0.45rem 
   .pitch { align-self: end; padding-top: 24vh; }
   .saroo { flex-direction: column; align-items: start; }
   .two { grid-template-columns: minmax(0, 1fr); }
+  .file { grid-template-columns: minmax(0, 1fr); grid-template-areas: 'head' 'limits' 'memory' 'results' 'help'; }
+  .file-head { grid-template-columns: minmax(0, 1fr); }
+  .limits { position: static; }
   .told { position: static; }
   .step-2 { height: auto; overflow: visible; }
   .step-2 main { padding: 0 0.8rem 1rem; }
@@ -289,13 +294,22 @@ th, td { text-align: left; vertical-align: top; padding: 0.45rem 0.9rem 0.45rem 
 @media (prefers-reduced-transparency: reduce) {
   :root { --glass: #0f231d; }
 }
+/* On paper the clue file is dark ink on white, in one column. */
 @media print {
-  :root { background: #fff; font-size: 11pt; }
-  .top, .file-tools, .app > footer, .skip { display: none; }
-  main, .file { padding: 0; }
-  .file-step { max-width: none; margin: 0; }
-  .file { background: #fff; }
-  table { min-width: 0; }
-  .scroll { overflow: visible; }
+  :root { --text: #16231e; --soft: #4b5a53; --glass: #fff; --edge: #cdd5cf; --lift: #fff; --yes: #17633a; --no: #a3301a; background: #fff; color-scheme: light; font-size: 10.5pt; }
+  .top, .file-tools, .app > footer, .skip, .scene { display: none; }
+  .app, main, .file, .file-head, .file-memory { display: block; }
+  main { padding: 0; }
+  .file { max-width: none; margin: 0; }
+  .glass { backdrop-filter: none; }
+  .limits { position: static; }
+  .file > *, .file-memory > * { margin-bottom: 1rem; }
+  .file-places { display: block; }
+  .file-places > li { margin-bottom: 0.7rem; }
+  .file-places > li, .file-clues li, .limits, .help { break-inside: avoid; }
+  .file-clues li { border: 1px solid var(--edge); }
+  .rank, .type .glyph { color: var(--text); }
+  .who span, .evidence li { color: var(--text); }
+  .match .icon, .conflict .icon { background: none; color: inherit; }
   .file a { color: inherit; }
 }

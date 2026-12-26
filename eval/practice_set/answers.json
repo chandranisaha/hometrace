@@ -1,0 +1,22 @@
+{
+  "p1": {
+    "name": "Kankar, Kurwai tehsil, Vidisha",
+    "lat": 24.17436,
+    "lon": 78.00786
+  },
+  "p2": {
+    "name": "Pinguli, Kudal taluka, Sindhudurg",
+    "lat": 15.9771,
+    "lon": 73.7058
+  },
+  "p3": {
+    "name": "Vengurla, Sindhudurg",
+    "lat": 15.86199,
+    "lon": 73.63216
+  },
+  "p4": {
+    "name": "Otur, Junnar taluka, Pune",
+    "lat": 19.26336,
+    "lon": 73.98054
+  }
+}

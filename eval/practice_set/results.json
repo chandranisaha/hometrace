@@ -1,0 +1,42 @@
+[
+ {
+  "id": "p1",
+  "source": "published memoir",
+  "answer": "Kankar, Kurwai tehsil, Vidisha",
+  "ranks": {
+   "Plain spelling": 9,
+   "Asking the AI": 4,
+   "HomeTrace": 1
+  }
+ },
+ {
+  "id": "p2",
+  "source": "published memoir",
+  "answer": "Pinguli, Kudal taluka, Sindhudurg",
+  "ranks": {
+   "Plain spelling": 1,
+   "Asking the AI": 1,
+   "HomeTrace": 1
+  }
+ },
+ {
+  "id": "p3",
+  "source": "published memoir",
+  "answer": "Vengurla, Sindhudurg",
+  "ranks": {
+   "Plain spelling": null,
+   "Asking the AI": 1,
+   "HomeTrace": null
+  }
+ },
+ {
+  "id": "p4",
+  "source": "published memoir",
+  "answer": "Otur, Junnar taluka, Pune",
+  "ranks": {
+   "Plain spelling": null,
+   "Asking the AI": 1,
+   "HomeTrace": 1
+  }
+ }
+]

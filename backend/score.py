@@ -33,13 +33,10 @@ SUGGESTED_SIMILARITY = 0.95  # its spelling has to be nearly the one on the map
 
 OTHER_NAME = 0.5        # an idea that sounds nothing like the home name they remember
 
-OTHER_KIND = 0.85       # "a town called X" also matches villages, but less strongly
 HOME_STATION_KM = 5     # "our station was X" points to places this close to it
 RESULTS = 10
 SUGGESTION = "suggestion"  # the clue_id on evidence that comes from the AI's own ideas
 KIND_ORDER = {"city": 0, "town": 1, "village": 2, "suburb": 3, "neighbourhood": 4, "hamlet": 5}
-HEARD_KINDS = {"town": ("city", "town"), "village": ("village", "hamlet"),
-               "neighbourhood": ("suburb", "neighbourhood")}
 LANDMARK_WORDS = {"water_tower": "water tower", "police": "police station",
                   "station": "railway station"}
 STATES = {"mp": "madhya pradesh", "mh": "maharashtra"}
@@ -152,11 +149,10 @@ class Search:
     def _home_name(self, clue):
         if clue.get("kind") == "station":
             return self._home_station(clue)
+        # The similarity already says how far off the name is, so being unsure does not halve it
+        # again. "Village" or "town" is ignored: a small child does not know the difference.
         similarity = self.places.names.similarity(clue["value"])
-        if clue.get("kind") in HEARD_KINDS:
-            same_kind = np.isin(self.places.kind, HEARD_KINDS[clue["kind"]])
-            similarity = np.where(same_kind, similarity, OTHER_KIND * similarity)
-        points = NAME_POINTS * name_fit(similarity) * weight(clue)
+        points = NAME_POINTS * name_fit(similarity)
 
         def explain(i, shown):
             if similarity[i] < MIN_SIMILARITY:

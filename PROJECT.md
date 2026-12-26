@@ -220,7 +220,7 @@ Start with these numbers, then adjust them on practice stories only, never on th
 | Landmark | Up to 15 each, 45 total | Full within 2 km, fading to zero at 10 km. **Rare landmarks count more:** multiply by `ln(N/n) / ln(N)`, where `n` of the `N` places have one within 10 km. |
 | State | +10 or −20 | Match or conflict |
 | AI suggestion | 40 for the first, down to 15 for the tenth | Only if the place is on our map, in the right state. Nothing if it just repeats a name from the story. Down to half if it sounds nothing like the home name they remember, unless that is the name of a neighbourhood or station. |
-| Unsure clue | Half points | Applies to every clue type |
+| Unsure clue | Half points | Applies to every clue type except the name of home, where the similarity already says how far off it is |
 
 **Travel ranges (straight-line, our assumptions):** train 20–60 km per hour, bus 15–40, walking 2–5. A child's sense of time is poor, so points fade outside the range instead of dropping to zero.
 

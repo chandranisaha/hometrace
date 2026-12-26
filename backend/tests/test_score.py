@@ -67,12 +67,12 @@ def test_home_name_uses_old_names(search):
     assert "Poona sounds like" in proof(reply, "Pune", "a")["detail"]
 
 
-def test_home_kind_matters(search):
-    def points(kind):
-        reply = search.search([clue("a", "name", value="Tarwadi", role="home", kind=kind)])
+def test_a_home_name_is_not_cut_for_its_kind_or_for_being_unsure(search):
+    def points(kind, certainty="sure"):
+        reply = search.search([clue("a", "name", value="Tarwadi", role="home", kind=kind,
+                                    certainty=certainty)])
         return proof(reply, "Tarwadi", "a")["points"]
-    assert points("village") == points("unknown") == 40
-    assert points("town") == 28
+    assert points("village") == points("town") == points("village", "unsure") == 40
 
 
 def test_home_station(search):

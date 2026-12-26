@@ -133,9 +133,10 @@ def test_replacement_question_is_in_their_language():
 
 
 def test_our_own_questions_pass_our_own_check():
-    for options in llm.OPEN_QUESTIONS.values():
+    stories = {"en": "I was small.", "hi": "मैं छोटा था।", "hinglish": "Main chhota tha aur ghar yaad hai"}
+    for language, options in llm.OPEN_QUESTIONS.items():
         for q in options:
-            assert llm.safe_question(q, "") == q
+            assert llm.safe_question(q, stories[language]) == q
 
 
 @pytest.mark.parametrize("story", ["", "   ", "x" * 5001])
@@ -191,3 +192,12 @@ def test_ai_problems_become_a_message_for_the_user(monkeypatch, body):
     ollama_says(monkeypatch, body)
     with pytest.raises(llm.ExtractionError, match="by hand"):
         llm.extract(EN)
+
+
+@pytest.mark.parametrize("question,story", [
+    ("उस जगह के बारे में और क्या याद है?", EN),
+    ("Us jagah ke baare mein aur kya yaad hai?", EN),
+    ("What else do you remember about that place?", HI),
+])
+def test_question_is_in_their_language(question, story):
+    assert llm.safe_question(question, story) in llm.OPEN_QUESTIONS[llm.language_of(story)]

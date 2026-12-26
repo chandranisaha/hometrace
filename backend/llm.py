@@ -144,7 +144,10 @@ def ask_json(system: str, user: str, schema: dict) -> dict:
 
 
 def _ask_model(story: str) -> dict:
-    return ask_json(SYSTEM, f"<story>\n{story}\n</story>", SCHEMA)
+    language = {"en": "English", "hi": "Hindi, in Devanagari", "hinglish": "Hinglish, in English letters"}
+    return ask_json(SYSTEM, (
+        f"<story>\n{story}\n</story>\n\nWrite follow_up in {language[language_of(story)]}. "
+        "Write the value of every note in English."), SCHEMA)
 
 
 # ---------------------------------------------------------------- check 1: quotes are real
@@ -334,6 +337,9 @@ def safe_question(question: str, story: str) -> str:
         or len(question) > 200
         or question.count("?") != 1
         or _YES_NO.match(question)
+        # Not in their script, or Hinglish words in answer to an English story.
+        or (language_of(question) == "hi") != (language_of(story) == "hi")
+        or (language_of(story) == "en" and re.search(r"\b(aap|kya|kaun|kahan|kaisa|yaad)\b", low))
         or re.search(r"\b(such as|for example|e\.g|like a|jaise|or)\b|जैसे", low)
         or any(find_quote(w, low) or find_quote(w + "s", low) for w in _SUGGESTIVE if w not in told)
         # A capitalised word in mid-sentence is probably a name. It must be one they used.

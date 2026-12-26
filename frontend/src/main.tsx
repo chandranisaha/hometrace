@@ -3,7 +3,7 @@ import { createRoot } from 'react-dom/client'
 import '@fontsource/mukta/400.css'
 import '@fontsource/mukta/600.css'
 import '@fontsource/mukta/800.css'
-import 'leaflet/dist/leaflet.css'
+import '@fontsource-variable/bricolage-grotesque/index.css'
 import './index.css'
 import App from './App'
 

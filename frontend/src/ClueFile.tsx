@@ -109,7 +109,7 @@ export default function ClueFile(props: { story: string; clues: Clue[]; result: 
   )
 }
 
-export function Help() {
+function Help() {
   return (
     <section className="help">
       <h2>Who can help</h2>

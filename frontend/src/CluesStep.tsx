@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import ClueList from './ClueList'
 import { highlight, searchable } from './clues'
+import Icon from './Icon'
 import type { Clue } from './types'
 
 export default function CluesStep(props: {
@@ -21,7 +22,9 @@ export default function CluesStep(props: {
   return (
     <div className="clues-step">
       <header>
-        <h1>Is this what you meant?</h1>
+        <h1>
+          <span>Is this</span> what you meant?
+        </h1>
         <p className="lead">
           {props.story
             ? 'Each clue sits next to your own words. Fix anything we misunderstood before we search.'
@@ -31,7 +34,7 @@ export default function CluesStep(props: {
       </header>
       <div className={props.story ? 'two' : ''}>
         {props.story && (
-          <section className="told" aria-label="Your story">
+          <section className="told glass" aria-label="Your story">
             <h2>Your story</h2>
             <p>
               {highlight(props.story, props.clues).map((part, i) =>
@@ -51,7 +54,7 @@ export default function CluesStep(props: {
             </p>
           </section>
         )}
-        <section aria-label="Clues">
+        <section className="found glass" aria-label="Clues">
           <h2>Clues{props.clues.length > 0 && ` (${props.clues.length})`}</h2>
           {props.story && props.clues.length === 0 && (
             <p>We could not find any clues in that story. You can add them yourself below.</p>
@@ -62,7 +65,7 @@ export default function CluesStep(props: {
 
       {props.question && (
         <form
-          className="follow-up"
+          className="follow-up glass"
           onSubmit={(e) => {
             e.preventDefault()
             if (answer.trim()) props.onAnswer(answer.trim())
@@ -80,7 +83,7 @@ export default function CluesStep(props: {
 
       <div className="go">
         <button className="primary" onClick={props.onSearch} disabled={!ready || props.busy}>
-          Search the map
+          Search the map <Icon name="arrow" />
         </button>
         {!ready && <p className="small">To search, we need at least one place name, landmark or state.</p>}
       </div>

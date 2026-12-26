@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
-import { extract, search } from './api'
+import { extract, search, suggest } from './api'
 import ClueFile from './ClueFile'
 import { append, movement, searchable } from './clues'
 import CluesStep from './CluesStep'
@@ -8,7 +8,7 @@ import Icon from './Icon'
 import Landing from './Landing'
 import type { Sample } from './samples'
 import StoryStep from './StoryStep'
-import type { Clue, Place, SearchResult } from './types'
+import type { Clue, Idea, Place, SearchResult } from './types'
 
 const STEPS = [
   { name: 'Story', icon: 'story' },
@@ -32,6 +32,12 @@ export default function App() {
   const [reading, setReading] = useState(false)
   const [error, setError] = useState('')
 
+  // Places the AI thinks of from the whole story. The search works without them.
+  const [ideas, setIdeas] = useState<Idea[]>([])
+  const [thinking, setThinking] = useState<'no' | 'yes' | 'failed'>('no')
+  const [useIdeas, setUseIdeas] = useState(true)
+  const newest = useRef(0)
+
   const [result, setResult] = useState<SearchResult | null>(null)
   const [moved, setMoved] = useState(new Map<string, number | null>())
   const [rejected, setRejected] = useState<Place[]>([])
@@ -46,7 +52,25 @@ export default function App() {
     window.scrollTo(0, 0)
   }
 
-  function start(from: string, found: Clue[], ask: string, isSample: boolean) {
+  /** Ask for ideas in the background, while the person checks their clues. */
+  async function think(whole: string) {
+    const mine = ++newest.current
+    setThinking('yes')
+    try {
+      const got = await suggest(whole)
+      if (mine !== newest.current) return // the story has changed since
+      setIdeas(got.suggestions)
+      setThinking('no')
+    } catch {
+      if (mine === newest.current) setThinking('failed')
+    }
+  }
+
+  function start(from: string, found: Clue[], ask: string, isSample: boolean, saved: Idea[] = []) {
+    newest.current++ // drop any ideas still on their way for an older story
+    setIdeas(saved)
+    setThinking('no')
+    setUseIdeas(true)
     setStory(from)
     setRead(from)
     setClues(found)
@@ -66,6 +90,7 @@ export default function App() {
     try {
       const got = await extract(story)
       start(story, got.clues, got.follow_up, false)
+      think(story)
     } catch (e) {
       setError(message(e))
     } finally {
@@ -84,6 +109,7 @@ export default function App() {
       setClues((now) => append(now, got.clues))
       setQuestion(asked < MAX_QUESTIONS ? got.follow_up : '')
       setAsked(asked + 1)
+      think(whole)
     } catch (e) {
       setError(message(e))
     } finally {
@@ -91,10 +117,11 @@ export default function App() {
     }
   }
 
-  // Search whenever the clues or the rejected places change while the results are open.
+  // Search whenever the clues or the rejected places change while the results or the clue file are open.
   useEffect(() => {
-    if (step !== 2) return
-    if (!searchable(clues)) {
+    if (step < 2) return
+    const used = useIdeas ? ideas : []
+    if (!searchable(clues) && !used.length) {
       setSearching(false)
       setSearchError('To search, we need at least one place name, landmark or state.')
       return
@@ -103,7 +130,7 @@ export default function App() {
     setSearching(true)
     const wait = setTimeout(async () => {
       try {
-        const got = await search(clues, rejected.map((p) => p.place_id), stop.signal)
+        const got = await search(clues, rejected.map((p) => p.place_id), used, stop.signal)
         if (stop.signal.aborted) return
         setMoved(last.current.length ? movement(last.current, got.results) : new Map())
         last.current = got.results
@@ -119,7 +146,7 @@ export default function App() {
       clearTimeout(wait)
       stop.abort()
     }
-  }, [step, clues, rejected, attempt])
+  }, [step, clues, rejected, ideas, useIdeas, attempt])
 
   const open = [true, read !== null, result !== null || step === 2, !!result?.results.length]
 
@@ -159,7 +186,7 @@ export default function App() {
         {home && (
           <Landing
             onStart={() => setWriting(true)}
-            onSample={(s: Sample) => start(s.story, s.saved.clues, s.saved.follow_up, true)}
+            onSample={(s: Sample) => start(s.story, s.saved.clues, s.saved.follow_up, true, s.saved.ideas)}
           />
         )}
         {step === 0 && writing && (
@@ -183,6 +210,7 @@ export default function App() {
             error={error}
             onClues={setClues}
             onAnswer={answer}
+            hasIdeas={ideas.length > 0}
             onSearch={() => go(2)}
           />
         )}
@@ -196,13 +224,17 @@ export default function App() {
             busy={searching}
             error={searchError}
             onClues={setClues}
+            ideas={ideas.length}
+            thinking={thinking}
+            useIdeas={useIdeas}
+            onUseIdeas={setUseIdeas}
             onReject={(p) => setRejected((r) => [...r, p])}
             onRestore={(p) => setRejected((r) => r.filter((x) => x.place_id !== p.place_id))}
             onRetry={() => setAttempt((n) => n + 1)}
             onFile={() => go(3)}
           />
         )}
-        {step === 3 && result && <ClueFile story={story} clues={clues} result={result} rejected={rejected} />}
+        {step === 3 && result && <ClueFile story={story} clues={clues} result={result} rejected={rejected} busy={searching || thinking === 'yes'} error={searchError} />}
       </main>
       {step !== 2 && (
         <footer>

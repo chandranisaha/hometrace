@@ -1,6 +1,6 @@
 import { Suspense, lazy, useLayoutEffect, useRef, useState } from 'react'
 import ClueList from './ClueList'
-import { title } from './clues'
+import { AI_IDEA, title } from './clues'
 import type { Clue, Place, SearchResult, Status } from './types'
 
 const MapView = lazy(() => import('./MapView'))
@@ -14,7 +14,8 @@ function reasons(place: Place, clues: Clue[]) {
   return place.evidence
     .flatMap((e) => {
       const clue = clues.find((c) => c.id === e.clue_id)
-      return clue && clue.type !== 'note' ? [{ ...e, clue }] : []
+      if (e.clue_id === AI_IDEA) return [{ ...e, heading: 'AI idea' }]
+      return clue && clue.type !== 'note' ? [{ ...e, heading: title(clue) }] : []
     })
     .sort((a, b) => ORDER.indexOf(a.status) - ORDER.indexOf(b.status) || b.points - a.points)
 }
@@ -31,6 +32,10 @@ export default function ResultsStep(props: {
   onReject: (place: Place) => void
   onRestore: (place: Place) => void
   onRetry: () => void
+  ideas: number
+  thinking: 'no' | 'yes' | 'failed'
+  useIdeas: boolean
+  onUseIdeas: (on: boolean) => void
   onFile: () => void
 }) {
   const places = props.result?.results ?? []
@@ -48,7 +53,9 @@ export default function ResultsStep(props: {
   }
 
   const why = shown ? reasons(shown, props.clues) : []
-  const fits = (p: Place) => reasons(p, props.clues).filter((e) => e.status === 'match').length
+  // An AI idea is not something the person remembers, so it is not counted as a clue.
+  const own = (p: Place) => reasons(p, props.clues).filter((e) => e.clue_id !== AI_IDEA)
+  const fits = (p: Place) => own(p).filter((e) => e.status === 'match').length
 
   return (
     <div className="stage results-step">
@@ -86,7 +93,7 @@ export default function ResultsStep(props: {
               <>
                 <dl className="stats">
                   <div className="card"><dt>Points</dt><dd>{Math.round(shown.score)}</dd></div>
-                  <div className="card"><dt>Clues that fit</dt><dd>{fits(shown)} of {why.length}</dd></div>
+                  <div className="card"><dt>Clues that fit</dt><dd>{fits(shown)} of {own(shown).length}</dd></div>
                 </dl>
                 <section className="card why" ref={detail} aria-label={`Why ${shown.name}?`}>
                   <header>
@@ -99,7 +106,7 @@ export default function ResultsStep(props: {
                     {why.map((e) => (
                       <li key={e.clue_id} className={e.status}>
                         <span className="icon" role="img" aria-label={WORD[e.status]}>{ICON[e.status]}</span>
-                        <span><strong>{title(e.clue)}</strong> {e.detail}</span>
+                        <span><strong>{e.heading}</strong> {e.detail}</span>
                         {e.points !== 0 && <span className="points">{e.points > 0 ? `+${Math.round(e.points)}` : Math.round(e.points)}</span>}
                       </li>
                     ))}
@@ -112,11 +119,19 @@ export default function ResultsStep(props: {
                 <h1>Possible matches</h1>
                 {props.result && <small>of {props.result.considered.toLocaleString('en-IN')}</small>}
               </header>
+              {props.thinking === 'yes' && <p className="small ideas" role="status">The AI is thinking of more places. The list will update.</p>}
+              {props.thinking === 'failed' && props.ideas === 0 && <p className="small ideas" role="status">The AI could not suggest places just now. This list uses your clues only.</p>}
+              {props.thinking !== 'yes' && props.ideas > 0 && (
+                <label className="small ideas">
+                  <input type="checkbox" checked={props.useIdeas} onChange={(e) => props.onUseIdeas(e.target.checked)} />
+                  Include the AI's ideas, checked on our map
+                </label>
+              )}
               <div className="scroll">
                 {props.result && places.length === 0 && <p>No place fits these clues. Try removing one you are less sure of.</p>}
                 <ol className="places" ref={list}>
                   {places.map((p, i) => (
-                    <Row key={p.place_id} place={p} rank={i + 1} fits={fits(p)} of={reasons(p, props.clues).length} moved={props.moved.get(p.place_id)} chosen={p === shown} onPick={() => pick(p.place_id)} />
+                    <Row key={p.place_id} place={p} rank={i + 1} fits={fits(p)} of={own(p).length} moved={props.moved.get(p.place_id)} chosen={p === shown} onPick={() => pick(p.place_id)} />
                   ))}
                 </ol>
                 {props.rejected.length > 0 && (

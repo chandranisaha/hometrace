@@ -547,5 +547,173 @@
    "lat": 19.25,
    "lon": 73.85
   }
+ ],
+ "suggestions:gemma4:31b:42d9a92a9ffffc59": [
+  {
+   "name": "Kakar",
+   "state": "Madhya Pradesh"
+  },
+  {
+   "name": "Kurwai",
+   "state": "Madhya Pradesh"
+  },
+  {
+   "name": "Sagar",
+   "state": "Madhya Pradesh"
+  },
+  {
+   "name": "Gunina",
+   "state": "Madhya Pradesh"
+  },
+  {
+   "name": "Ashapur",
+   "state": "Madhya Pradesh"
+  },
+  {
+   "name": "Guna",
+   "state": "Madhya Pradesh"
+  },
+  {
+   "name": "Vidisha",
+   "state": "Madhya Pradesh"
+  },
+  {
+   "name": "Raisen",
+   "state": "Madhya Pradesh"
+  },
+  {
+   "name": "Morena",
+   "state": "Madhya Pradesh"
+  },
+  {
+   "name": "Shivpuri",
+   "state": "Madhya Pradesh"
+  }
+ ],
+ "suggestions:gemma4:31b:f02161afd48ac316": [
+  {
+   "name": "Kudal",
+   "state": "Maharashtra"
+  },
+  {
+   "name": "Pinguli",
+   "state": "Maharashtra"
+  },
+  {
+   "name": "Vengurla",
+   "state": "Maharashtra"
+  },
+  {
+   "name": "Sawantwadi",
+   "state": "Maharashtra"
+  },
+  {
+   "name": "Sindhudurg",
+   "state": "Maharashtra"
+  },
+  {
+   "name": "Malvan",
+   "state": "Maharashtra"
+  },
+  {
+   "name": "Kankavli",
+   "state": "Maharashtra"
+  },
+  {
+   "name": "Chiplun",
+   "state": "Maharashtra"
+  },
+  {
+   "name": "Ratnagiri",
+   "state": "Maharashtra"
+  },
+  {
+   "name": "Kolhapur",
+   "state": "Maharashtra"
+  }
+ ],
+ "suggestions:gemma4:31b:02acb76cff8fd76c": [
+  {
+   "name": "Vengurla",
+   "state": "Maharashtra"
+  },
+  {
+   "name": "Malvan",
+   "state": "Maharashtra"
+  },
+  {
+   "name": "Kudal",
+   "state": "Maharashtra"
+  },
+  {
+   "name": "Sawantwadi",
+   "state": "Maharashtra"
+  },
+  {
+   "name": "Sindhudurg",
+   "state": "Maharashtra"
+  },
+  {
+   "name": "Devgad",
+   "state": "Maharashtra"
+  },
+  {
+   "name": "Ratnagiri",
+   "state": "Maharashtra"
+  },
+  {
+   "name": "Chiplun",
+   "state": "Maharashtra"
+  },
+  {
+   "name": "Kanagana",
+   "state": "Maharashtra"
+  },
+  {
+   "name": "Kankavli",
+   "state": "Maharashtra"
+  }
+ ],
+ "suggestions:gemma4:31b:ec824e5c283a1ff2": [
+  {
+   "name": "Otur",
+   "state": "Maharashtra"
+  },
+  {
+   "name": "Madh",
+   "state": "Maharashtra"
+  },
+  {
+   "name": "Junnar",
+   "state": "Maharashtra"
+  },
+  {
+   "name": "Aleph",
+   "state": "Maharashtra"
+  },
+  {
+   "name": "Narayangaon",
+   "state": "Maharashtra"
+  },
+  {
+   "name": "Ambavane",
+   "state": "Maharashtra"
+  },
+  {
+   "name": "Khed",
+   "state": "Maharashtra"
+  },
+  {
+   "name": "Chakan",
+   "state": "Maharashtra"
+  },
+  {
+   "name": "Shirur",
+   "state": "Maharashtra"
+  },
+  {
+   "name": "Pune",
+   "state": "Maharashtra"
+  }
  ]
 }

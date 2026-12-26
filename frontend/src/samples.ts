@@ -1,9 +1,11 @@
-import type { Extraction } from './types'
+import type { Extraction, Idea } from './types'
 
 // Three stories we wrote ourselves, with their clues saved in advance.
 // They keep the app usable if the AI service is down. They are not part of our test results.
 
-export type Sample = { label: string; language: string; story: string; saved: Extraction }
+export type Sample = { label: string; language: string; story: string; saved: Extraction & { ideas: Idea[] } }
+
+const inState = (state: string, names: string[]): Idea[] => names.map((name) => ({ name, state }))
 
 export const SAMPLES: Sample[] = [
   {
@@ -26,6 +28,10 @@ export const SAMPLES: Sample[] = [
         { id: 'c8', type: 'note', value: 'Mother made jowar rotis. Had a little sister.', certainty: 'sure', quote: 'My mother made jowar rotis and I had a little sister' },
       ],
       follow_up: 'What else do you remember seeing from your door?',
+      ideas: [
+        ...inState('Madhya Pradesh', ['Nepanagar', 'Khandwa', 'Burhanpur', 'Betul', 'Itarsi', 'Indore']),
+        ...inState('Maharashtra', ['Akola', 'Amravati', 'Jalgaon', 'Nashik']),
+      ],
     },
   },
   {
@@ -46,6 +52,9 @@ export const SAMPLES: Sample[] = [
         { id: 'c7', type: 'note', value: 'Uncle carved stone statues', certainty: 'sure', quote: 'मेरे चाचा पत्थर की मूर्तियाँ बनाते थे' },
       ],
       follow_up: 'घर के आसपास आपको और क्या-क्या याद है?',
+      ideas: [
+        ...inState('Madhya Pradesh', ['Bera Ghat', 'Jabalpur', 'भेड़ाघाट', 'Marble Rocks', 'Shahpura', 'Panagar', 'Sihora', 'Patan', 'Narmadapuram', 'Mandla']),
+      ],
     },
   },
   {
@@ -67,6 +76,9 @@ export const SAMPLES: Sample[] = [
         { id: 'c8', type: 'note', value: 'Mother ran a vada pav cart', certainty: 'sure', quote: 'Maa vada pav ka thela lagati thi' },
       ],
       follow_up: 'Ghar ke aas-paas aapko aur kya-kya yaad hai?',
+      ideas: [
+        ...inState('Maharashtra', ['Igatpuri', 'Nashik', 'Trimbakeshwar', 'Kasara', 'Chandwad', 'Sinnar', 'Kalsubai', 'Bhandardara', 'Peint', 'Niphad']),
+      ],
     },
   },
 ]

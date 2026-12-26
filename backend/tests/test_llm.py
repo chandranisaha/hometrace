@@ -201,3 +201,29 @@ def test_ai_problems_become_a_message_for_the_user(monkeypatch, body):
 ])
 def test_question_is_in_their_language(question, story):
     assert llm.safe_question(question, story) in llm.OPEN_QUESTIONS[llm.language_of(story)]
+
+
+@pytest.mark.parametrize("value,quote,kept", [
+    ("station", "There was a big cricket ground", False),
+    ("station", "और एक छोटा स्कूल था", False),
+    ("water_tower", "and rice fields", False),
+    ("station", "हम स्टेशन के पास रहते थे", True),
+    ("temple", "wahan ek purana mandir tha", True),
+    ("waterfall", "पास में एक बड़ा झरना था", True),
+    ("lake", "we washed clothes at the pond", True),
+    ("water_tower", "a tall water tank", True),
+])
+def test_a_landmark_must_be_named(value, quote, kept):
+    clues = llm.check(raw(landmarks=[mark(value, quote)]), quote)["clues"]
+    assert [c["type"] for c in clues] == ["landmark" if kept else "note"]
+
+
+def test_every_landmark_has_words():
+    assert set(llm.LANDMARK_WORDS) == set(llm.LANDMARKS)
+
+
+def test_suggestions_are_plain_names_without_repeats(monkeypatch):
+    places = [{"name": n, "state": "Madhya Pradesh"} for n in ("Mhow (Dr. Ambedkar Nagar), Indore", "mhow", " ", "Bina")]
+    ollama_says(monkeypatch, json.dumps({"done_reason": "stop", "message": {"content": json.dumps({"places": places})}}))
+    assert [p["name"] for p in llm.suggest(EN)] == ["Mhow", "Bina"]
+    assert llm.suggest("  ") == []

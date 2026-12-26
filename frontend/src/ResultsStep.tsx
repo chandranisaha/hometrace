@@ -1,8 +1,7 @@
 import { Suspense, lazy, useLayoutEffect, useRef, useState } from 'react'
 import ClueList from './ClueList'
 import { title } from './clues'
-import Icon from './Icon'
-import type { Clue, Evidence, Place, SearchResult, Status } from './types'
+import type { Clue, Place, SearchResult, Status } from './types'
 
 const MapView = lazy(() => import('./MapView'))
 
@@ -21,6 +20,7 @@ function reasons(place: Place, clues: Clue[]) {
 }
 
 export default function ResultsStep(props: {
+  story: string
   clues: Clue[]
   result: SearchResult | null
   moved: Map<string, number | null>
@@ -37,6 +37,7 @@ export default function ResultsStep(props: {
   const [picked, setPicked] = useState<string | null>(null)
   // Until someone picks a place, explain whichever one is first.
   const shown = places.find((p) => p.place_id === picked) ?? places[0]
+  const [reading, setReading] = useState(false)
   const list = useSlide(places)
   const detail = useRef<HTMLElement>(null)
 
@@ -46,131 +47,136 @@ export default function ResultsStep(props: {
     else document.getElementById(`place-${id}`)?.scrollIntoView({ block: 'nearest' })
   }
 
+  const why = shown ? reasons(shown, props.clues) : []
+  const fits = (p: Place) => reasons(p, props.clues).filter((e) => e.status === 'match').length
+
   return (
-    <div className="results-step">
-      <Suspense fallback={<div className="map" />}>
-        <MapView places={places} selected={shown?.place_id ?? null} visit={!!picked && shown?.place_id === picked} onSelect={pick} />
+    <div className="stage results-step">
+      <Suspense fallback={<div className="map torn" />}>
+        <MapView
+          places={places}
+          selected={shown?.place_id ?? null}
+          visit={!!picked && shown?.place_id === picked}
+          onSelect={pick}
+          onAll={() => setPicked(null)}
+        />
       </Suspense>
 
-      <section className="ranking glass" aria-label="Possible matches" aria-busy={props.busy}>
-        <header>
-          <h1>Possible matches</h1>
-          <p className="small">
-            {props.result
-              ? `The best of ${props.result.considered.toLocaleString('en-IN')} places. Each one is a lead, not an answer.`
-              : 'Checking every place against your clues…'}
-          </p>
-        </header>
+      <div className="pill tint">
+        <span>{shown ? shown.name : 'Checking every place…'}</span>
+        <button className="black" onClick={props.onFile} disabled={!places.length}>Make the clue file</button>
+        <span className="extra">{shown?.state ?? ''}</span>
+      </div>
+
+      <section className="side" aria-busy={props.busy}>
+        <div className="tabs" role="group" aria-label="Show">
+          <button aria-pressed={!reading} onClick={() => setReading(false)}>Places</button>
+          <button aria-pressed={reading} onClick={() => setReading(true)} disabled={!props.story}>Your story</button>
+        </div>
         {props.error && (
-          <p className="error" role="alert">
+          <p className="error card" role="alert">
             {props.error} <button className="quiet" onClick={props.onRetry}>Try again</button>
           </p>
         )}
-        {props.result && places.length === 0 && <p>No place fits these clues. Try removing one you are less sure of.</p>}
-        <ol className="places" ref={list}>
-          {places.map((p, i) => (
-            <Row key={p.place_id} place={p} rank={i + 1} moved={props.moved.get(p.place_id)} chosen={p === shown} onPick={() => pick(p.place_id)} />
-          ))}
-        </ol>
+        {reading ? (
+          <div className="card told"><p>{props.story}</p></div>
+        ) : (
+          <>
+            {shown && (
+              <>
+                <dl className="stats">
+                  <div className="card"><dt>Points</dt><dd>{Math.round(shown.score)}</dd></div>
+                  <div className="card"><dt>Clues that fit</dt><dd>{fits(shown)} of {why.length}</dd></div>
+                </dl>
+                <section className="card why" ref={detail} aria-label={`Why ${shown.name}?`}>
+                  <header>
+                    <h2>
+                      {shown.name} {shown.name_local && shown.name_local !== shown.name && <small lang="hi">{shown.name_local}</small>}
+                    </h2>
+                    <button className="quiet" onClick={() => props.onReject(shown)}>Not this one</button>
+                  </header>
+                  <ul className="evidence">
+                    {why.map((e) => (
+                      <li key={e.clue_id} className={e.status}>
+                        <span className="icon" role="img" aria-label={WORD[e.status]}>{ICON[e.status]}</span>
+                        <span><strong>{title(e.clue)}</strong> {e.detail}</span>
+                        {e.points !== 0 && <span className="points">{e.points > 0 ? `+${Math.round(e.points)}` : Math.round(e.points)}</span>}
+                      </li>
+                    ))}
+                  </ul>
+                </section>
+              </>
+            )}
+            <section className="card ranking" aria-label="Possible matches">
+              <header>
+                <h1>Possible matches</h1>
+                {props.result && <small>of {props.result.considered.toLocaleString('en-IN')}</small>}
+              </header>
+              <div className="scroll">
+                {props.result && places.length === 0 && <p>No place fits these clues. Try removing one you are less sure of.</p>}
+                <ol className="places" ref={list}>
+                  {places.map((p, i) => (
+                    <Row key={p.place_id} place={p} rank={i + 1} fits={fits(p)} of={reasons(p, props.clues).length} moved={props.moved.get(p.place_id)} chosen={p === shown} onPick={() => pick(p.place_id)} />
+                  ))}
+                </ol>
+                {props.rejected.length > 0 && (
+                  <div className="rejected">
+                    <h2>You said no to</h2>
+                    {props.rejected.map((p) => (
+                      <button key={p.place_id} className="quiet" onClick={() => props.onRestore(p)}>{p.name}: put back</button>
+                    ))}
+                  </div>
+                )}
+              </div>
+              <p className="small">
+                Leads, not answers. Points are not a percentage. Only the police or child-welfare staff can confirm a family.
+              </p>
+            </section>
+          </>
+        )}
         <p className="visually-hidden" role="status">
           {props.busy ? 'Updating the list' : places[0] ? `List updated. ${places[0].name} is first.` : ''}
         </p>
-        {props.rejected.length > 0 && (
-          <div className="rejected">
-            <h2>You said no to</h2>
-            {props.rejected.map((p) => (
-              <button key={p.place_id} className="quiet" onClick={() => props.onRestore(p)}>{p.name}: put back</button>
-            ))}
-          </div>
-        )}
-        <footer>
-          <button className="primary" onClick={props.onFile} disabled={!places.length}>
-            Make the clue file <Icon name="arrow" />
-          </button>
-          <p className="small">
-            Only the police or child-welfare staff can confirm a family. Child helpline <a href="tel:1098">1098</a>,
-            emergency <a href="tel:112">112</a>,{' '}
-            <a href="https://missionvatsalya.wcd.gov.in" target="_blank" rel="noreferrer">Mission Vatsalya</a>.
-          </p>
-        </footer>
       </section>
 
-      {shown && (
-        <section className="detail glass" ref={detail} aria-label={`Why ${shown.name}?`}>
-          <Detail place={shown} clues={props.clues} onReject={() => props.onReject(shown)} />
-        </section>
-      )}
-
-      <section className="strip glass" aria-label="Your clues">
-        <header>
-          <h2>Your clues</h2>
-          <p className="small">Change one and watch the list move.</p>
-        </header>
-        <ClueList clues={props.clues} onChange={props.onClues} />
+      <section className="deck" aria-label="Your clues">
+        {CARDS.map((card) => (
+          <ClueList key={card.heading} card={card} clues={props.clues} onChange={props.onClues} />
+        ))}
       </section>
     </div>
   )
 }
 
-function Row(props: { place: Place; rank: number; moved: number | null | undefined; chosen: boolean; onPick: () => void }) {
+const CARDS: { heading: string; types: Clue['type'][] }[] = [
+  { heading: 'Names', types: ['name'] },
+  { heading: 'Near home', types: ['landmark'] },
+  { heading: 'Journey and state', types: ['travel', 'region'] },
+]
+
+function Row(props: { place: Place; rank: number; fits: number; of: number; moved: number | null | undefined; chosen: boolean; onPick: () => void }) {
   const { place: p, moved } = props
   return (
     <li id={`place-${p.place_id}`} data-id={p.place_id}>
       <button className={`face ${props.chosen ? 'chosen' : ''}`} onClick={props.onPick} aria-pressed={props.chosen}>
         <span className="rank">{props.rank}</span>
         <span className="who">
-          <b>{p.name}</b> {p.name_local && p.name_local !== p.name && <span lang="hi">{p.name_local}</span>}
-          <small>{p.kind}, {p.state}</small>
+          <b>{p.name}</b> <small>{p.kind}<span className="visually-hidden">, {p.state}</span></small>
+        </span>
+        <span className="bars" role="img" aria-label={`${props.fits} of ${props.of} clues fit`}>
+          {Array.from({ length: props.of }, (_, i) => <i key={i} className={i < props.fits ? 'on' : ''} />)}
         </span>
         <span className="score">
           {Math.round(p.score)}
           {moved ? (
             <small className={moved > 0 ? 'up' : 'down'}>
               <span aria-hidden="true">{moved > 0 ? '▲' : '▼'}</span>
-              <span className="visually-hidden">{moved > 0 ? 'up' : 'down'}</span> {Math.abs(moved)}
+              <span className="visually-hidden">{moved > 0 ? 'up' : 'down'}</span>{Math.abs(moved)}
             </small>
-          ) : (
-            <small className={moved === null ? 'new' : ''}>{moved === null ? 'new' : 'points'}</small>
-          )}
+          ) : moved === null ? <small className="new">new</small> : null}
         </span>
-        <i className="bar" style={{ width: `${Math.max(0, Math.min(100, p.score))}%` }} />
       </button>
     </li>
-  )
-}
-
-function Detail(props: { place: Place; clues: Clue[]; onReject: () => void }) {
-  const { place: p } = props
-  const list = reasons(p, props.clues)
-  const count = (s: Status) => list.filter((e: Evidence) => e.status === s).length
-  return (
-    <>
-      <div className="board">
-        {p.name_local && p.name_local !== p.name && <span lang="hi">{p.name_local}</span>}
-        <b>{p.name}</b>
-      </div>
-      <h2>Why this place?</h2>
-      <p className="tally">
-        {ORDER.filter(count).map((s) => (
-          <span key={s} className={s}>
-            {ICON[s]} {count(s)} {s === 'match' ? (count(s) === 1 ? 'fits' : 'fit') : s === 'conflict' ? 'against' : 'unknown'}
-          </span>
-        ))}
-      </p>
-      <ul className="evidence">
-        {list.map((e) => (
-          <li key={e.clue_id} className={e.status}>
-            <span className="icon" role="img" aria-label={WORD[e.status]}>{ICON[e.status]}</span>
-            <span>
-              <strong>{title(e.clue)}</strong> {e.detail}
-            </span>
-            {e.points !== 0 && <span className="points">{e.points > 0 ? `+${Math.round(e.points)}` : Math.round(e.points)}</span>}
-          </li>
-        ))}
-      </ul>
-      <p className="small">Points show how well a place fits your clues. They are not a chance or a percentage.</p>
-      <button className="ghost" onClick={props.onReject}>This is not it</button>
-    </>
   )
 }
 

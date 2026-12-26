@@ -1,7 +1,6 @@
 import { useState } from 'react'
 import ClueList from './ClueList'
 import { highlight, searchable } from './clues'
-import Icon from './Icon'
 import type { Clue } from './types'
 
 export default function CluesStep(props: {
@@ -83,7 +82,7 @@ export default function CluesStep(props: {
 
       <div className="go">
         <button className="primary" onClick={props.onSearch} disabled={!ready || props.busy}>
-          Search the map <Icon name="arrow" />
+          Search the map
         </button>
         {!ready && <p className="small">To search, we need at least one place name, landmark or state.</p>}
       </div>

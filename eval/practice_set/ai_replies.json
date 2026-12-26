@@ -1,0 +1,551 @@
+{
+ "clues:gemma4:31b:42d9a92a9ffffc59": [
+  {
+   "id": "c1",
+   "type": "note",
+   "value": "Father was a village school teacher",
+   "certainty": "sure",
+   "quote": "पिताजी गाँव के स्कूल में पढ़ाते थे"
+  },
+  {
+   "id": "c2",
+   "type": "name",
+   "value": "Kakar",
+   "role": "home",
+   "kind": "village",
+   "certainty": "unsure",
+   "quote": "गाँव का नाम काकर जैसा था"
+  },
+  {
+   "id": "c3",
+   "type": "landmark",
+   "value": "river",
+   "certainty": "sure",
+   "quote": "गाँव के किनारे एक नदी थी"
+  },
+  {
+   "id": "c4",
+   "type": "note",
+   "value": "River flows into Bina river",
+   "certainty": "sure",
+   "quote": "आगे जाकर बीना नदी में मिलती थी"
+  },
+  {
+   "id": "c5",
+   "type": "note",
+   "value": "Black soil",
+   "certainty": "sure",
+   "quote": "काली मिट्टी थी"
+  },
+  {
+   "id": "c6",
+   "type": "note",
+   "value": "Mahua and mango trees",
+   "certainty": "sure",
+   "quote": "महुआ और आम के पेड़ थे"
+  },
+  {
+   "id": "c7",
+   "type": "note",
+   "value": "Weekly market (haat)",
+   "certainty": "sure",
+   "quote": "हफ़्ते में एक दिन हाट लगता था"
+  },
+  {
+   "id": "c8",
+   "type": "note",
+   "value": "Kirtan at village temple",
+   "certainty": "sure",
+   "quote": "गाँव के मंदिर में कीर्तन होता था"
+  },
+  {
+   "id": "c9",
+   "type": "note",
+   "value": "People sang Alha",
+   "certainty": "sure",
+   "quote": "लोग आल्हा गाते थे"
+  },
+  {
+   "id": "c10",
+   "type": "name",
+   "value": "Kuravai",
+   "role": "other_place",
+   "kind": "town",
+   "certainty": "sure",
+   "quote": "कुरवाई पास था"
+  },
+  {
+   "id": "c11",
+   "type": "name",
+   "value": "Vidisha",
+   "role": "other_place",
+   "kind": "town",
+   "certainty": "sure",
+   "quote": "विदिशा बहुत दूर"
+  },
+  {
+   "id": "c12",
+   "type": "note",
+   "value": "Vidisha is approximately 80km away",
+   "certainty": "unsure",
+   "quote": "शायद अस्सी किलोमीटर"
+  }
+ ],
+ "clues:gemma4:31b:f02161afd48ac316": [
+  {
+   "id": "c1",
+   "type": "name",
+   "value": "Pingli",
+   "role": "home",
+   "kind": "village",
+   "certainty": "sure",
+   "quote": "I called it Pingli"
+  },
+  {
+   "id": "c2",
+   "type": "note",
+   "value": "No electric light, used lanterns",
+   "certainty": "sure",
+   "quote": "no electric light, only lanterns"
+  },
+  {
+   "id": "c3",
+   "type": "note",
+   "value": "House was a mile from the road crossing via mud path",
+   "certainty": "sure",
+   "quote": "road crossing we walked about a mile in the mud"
+  },
+  {
+   "id": "c4",
+   "type": "note",
+   "value": "big stream in our fields",
+   "certainty": "sure",
+   "quote": "big stream in our fields"
+  },
+  {
+   "id": "c5",
+   "type": "note",
+   "value": "amla tree at the gate",
+   "certainty": "sure",
+   "quote": "amla tree at the gate"
+  },
+  {
+   "id": "c6",
+   "type": "note",
+   "value": "Grandfather worked in court and as a herbal medicine practitioner",
+   "certainty": "sure",
+   "quote": "work in the court and later he gave people medicine from plants"
+  },
+  {
+   "id": "c7",
+   "type": "note",
+   "value": "Grandfather used a bicycle",
+   "certainty": "sure",
+   "quote": "going around on his cycle"
+  },
+  {
+   "id": "c8",
+   "type": "name",
+   "value": "Kudal",
+   "role": "other_place",
+   "kind": "town",
+   "certainty": "sure",
+   "quote": "The red bus went to Kudal"
+  },
+  {
+   "id": "c9",
+   "type": "note",
+   "value": "Red bus service available",
+   "certainty": "sure",
+   "quote": "The red bus went to Kudal"
+  },
+  {
+   "id": "c10",
+   "type": "note",
+   "value": "Ate rice gruel with jackfruit for breakfast",
+   "certainty": "sure",
+   "quote": "morning we ate rice gruel with jackfruit"
+  }
+ ],
+ "clues:gemma4:31b:02acb76cff8fd76c": [
+  {
+   "id": "c1",
+   "type": "note",
+   "value": "Could hear the sea from home and walk to beach",
+   "certainty": "sure",
+   "quote": "hear the sea from our house, and we could walk to the beach"
+  },
+  {
+   "id": "c2",
+   "type": "landmark",
+   "value": "cinema",
+   "certainty": "sure",
+   "quote": "There was a cinema called Natraj"
+  },
+  {
+   "id": "c3",
+   "type": "note",
+   "value": "Cinema named Natraj",
+   "certainty": "sure",
+   "quote": "cinema called Natraj"
+  },
+  {
+   "id": "c4",
+   "type": "note",
+   "value": "Market on Saturday and Sunday in an old Dutch building",
+   "certainty": "sure",
+   "quote": "market was on Saturday and Sunday in a very old building that Dutch people had made"
+  },
+  {
+   "id": "c5",
+   "type": "landmark",
+   "value": "temple",
+   "certainty": "sure",
+   "quote": "There was a Hanuman temple"
+  },
+  {
+   "id": "c6",
+   "type": "note",
+   "value": "Town had one mission hospital",
+   "certainty": "sure",
+   "quote": "town had only one hospital, and it was a mission hospital"
+  },
+  {
+   "id": "c7",
+   "type": "name",
+   "value": "Kudal",
+   "role": "other_place",
+   "kind": "town",
+   "certainty": "sure",
+   "quote": "red bus went from there to Kudal"
+  },
+  {
+   "id": "c8",
+   "type": "note",
+   "value": "Bus to Mumbai stopped at Lanja for dinner",
+   "certainty": "sure",
+   "quote": "bus to Mumbai stopped at Lanja for dinner"
+  },
+  {
+   "id": "c9",
+   "type": "name",
+   "value": "Lanja",
+   "role": "other_place",
+   "kind": "town",
+   "certainty": "sure",
+   "quote": "stopped at Lanja for dinner"
+  }
+ ],
+ "clues:gemma4:31b:ec824e5c283a1ff2": [
+  {
+   "id": "c1",
+   "type": "name",
+   "value": "Otura",
+   "role": "home",
+   "kind": "village",
+   "certainty": "unsure",
+   "quote": "ओतुर की ओतूर असं काहीतरी होतं"
+  },
+  {
+   "id": "c2",
+   "type": "note",
+   "value": "Uncle's farm was a one hour walk via the embankment",
+   "certainty": "sure",
+   "quote": "बांधावरून चालत एक तास लागायचा"
+  },
+  {
+   "id": "c3",
+   "type": "landmark",
+   "value": "river",
+   "certainty": "sure",
+   "quote": "गावाबाहेर मांडवी नदी होती"
+  },
+  {
+   "id": "c4",
+   "type": "landmark",
+   "value": "temple",
+   "certainty": "sure",
+   "quote": "काठावर शंकराचं देऊळ होतं"
+  },
+  {
+   "id": "c5",
+   "type": "note",
+   "value": "Large fair on Shravani Somvar with wrestling and overnight bhajans",
+   "certainty": "sure",
+   "quote": "श्रावणी सोमवारी मोठी जत्रा भरायची, कुस्त्या व्हायच्या आणि रात्रभर भजन चालायचं"
+  },
+  {
+   "id": "c6",
+   "type": "name",
+   "value": "Madh",
+   "role": "other_place",
+   "kind": "village",
+   "certainty": "sure",
+   "quote": "आजी मढ गावची होती"
+  },
+  {
+   "id": "c7",
+   "type": "note",
+   "value": "Hand-carried rice came from Madh village",
+   "certainty": "sure",
+   "quote": "तिकडून हातसडीचा तांदूळ यायचा"
+  },
+  {
+   "id": "c8",
+   "type": "name",
+   "value": "Junnar",
+   "role": "other_place",
+   "kind": "town",
+   "certainty": "sure",
+   "quote": "जुन्नर जवळ होतं"
+  }
+ ],
+ "guesses:gemma4:31b:42d9a92a9ffffc59": [
+  {
+   "name": "Kakar",
+   "state": "Madhya Pradesh",
+   "lat": 23.8541,
+   "lon": 77.6902
+  },
+  {
+   "name": "Kakri",
+   "state": "Madhya Pradesh",
+   "lat": 23.8215,
+   "lon": 77.712
+  },
+  {
+   "name": "Kakar-Khurd",
+   "state": "Madhya Pradesh",
+   "lat": 23.86,
+   "lon": 77.68
+  },
+  {
+   "name": "Kurwai",
+   "state": "Madhya Pradesh",
+   "lat": 23.8411,
+   "lon": 77.7592
+  },
+  {
+   "name": "Sagar",
+   "state": "Madhya Pradesh",
+   "lat": 23.8388,
+   "lon": 78.737
+  },
+  {
+   "name": "Vidisha",
+   "state": "Madhya Pradesh",
+   "lat": 23.5244,
+   "lon": 77.7611
+  },
+  {
+   "name": "Guna",
+   "state": "Madhya Pradesh",
+   "lat": 24.5833,
+   "lon": 77.5833
+  },
+  {
+   "name": "Ashapur",
+   "state": "Madhya Pradesh",
+   "lat": 23.81,
+   "lon": 77.65
+  },
+  {
+   "name": "Bina",
+   "state": "Madhya Pradesh",
+   "lat": 24.53,
+   "lon": 78.11
+  },
+  {
+   "name": "Khurai",
+   "state": "Madhya Pradesh",
+   "lat": 23.65,
+   "lon": 77.6
+  }
+ ],
+ "guesses:gemma4:31b:f02161afd48ac316": [
+  {
+   "name": "Pinguli",
+   "state": "Maharashtra",
+   "lat": 16.245,
+   "lon": 73.812
+  },
+  {
+   "name": "Kudal",
+   "state": "Maharashtra",
+   "lat": 16.105,
+   "lon": 73.765
+  },
+  {
+   "name": "Pinguli (near Kudal)",
+   "state": "Maharashtra",
+   "lat": 16.15,
+   "lon": 73.8
+  },
+  {
+   "name": "Sindhudurg District",
+   "state": "Maharashtra",
+   "lat": 16.2,
+   "lon": 73.7
+  },
+  {
+   "name": "Konkan Region",
+   "state": "Maharashtra",
+   "lat": 17.5,
+   "lon": 73.5
+  },
+  {
+   "name": "Vengurla",
+   "state": "Maharashtra",
+   "lat": 16.24,
+   "lon": 73.58
+  },
+  {
+   "name": "Sawantwadi",
+   "state": "Maharashtra",
+   "lat": 16.05,
+   "lon": 74.05
+  },
+  {
+   "name": "Malvan",
+   "state": "Maharashtra",
+   "lat": 16.23,
+   "lon": 73.48
+  },
+  {
+   "name": "Kanakavali",
+   "state": "Maharashtra",
+   "lat": 16.12,
+   "lon": 73.65
+  },
+  {
+   "name": "Kudal Taluka",
+   "state": "Maharashtra",
+   "lat": 16.11,
+   "lon": 73.77
+  }
+ ],
+ "guesses:gemma4:31b:02acb76cff8fd76c": [
+  {
+   "name": "Vengurla",
+   "state": "Maharashtra",
+   "lat": 16.3425,
+   "lon": 73.5189
+  },
+  {
+   "name": "Malvan",
+   "state": "Maharashtra",
+   "lat": 16.13,
+   "lon": 73.46
+  },
+  {
+   "name": "Kudal",
+   "state": "Maharashtra",
+   "lat": 16.24,
+   "lon": 73.75
+  },
+  {
+   "name": "Sawantwadi",
+   "state": "Maharashtra",
+   "lat": 16.13,
+   "lon": 73.88
+  },
+  {
+   "name": "Sindhudurg",
+   "state": "Maharashtra",
+   "lat": 16.25,
+   "lon": 73.45
+  },
+  {
+   "name": "Ratnagiri",
+   "state": "Maharashtra",
+   "lat": 16.99,
+   "lon": 73.28
+  },
+  {
+   "name": "Chiplun",
+   "state": "Maharashtra",
+   "lat": 17.54,
+   "lon": 73.54
+  },
+  {
+   "name": "Kanagana",
+   "state": "Maharashtra",
+   "lat": 16.2,
+   "lon": 73.6
+  },
+  {
+   "name": "Devgad",
+   "state": "Maharashtra",
+   "lat": 16.65,
+   "lon": 73.4
+  },
+  {
+   "name": "Jaigad",
+   "state": "Maharashtra",
+   "lat": 16.8,
+   "lon": 73.35
+  }
+ ],
+ "guesses:gemma4:31b:ec824e5c283a1ff2": [
+  {
+   "name": "Otur",
+   "state": "Maharashtra",
+   "lat": 19.3547,
+   "lon": 73.9681
+  },
+  {
+   "name": "Madh",
+   "state": "Maharashtra",
+   "lat": 19.32,
+   "lon": 73.91
+  },
+  {
+   "name": "Junnar",
+   "state": "Maharashtra",
+   "lat": 19.24,
+   "lon": 73.86
+  },
+  {
+   "name": "Otur-Kalyan",
+   "state": "Maharashtra",
+   "lat": 19.25,
+   "lon": 73.95
+  },
+  {
+   "name": "Mandvi River Basin (Junnar)",
+   "state": "Maharashtra",
+   "lat": 19.3,
+   "lon": 73.9
+  },
+  {
+   "name": "Otur-Pimpri",
+   "state": "Maharashtra",
+   "lat": 19.36,
+   "lon": 73.97
+  },
+  {
+   "name": "Madh-Junnar Region",
+   "state": "Maharashtra",
+   "lat": 19.28,
+   "lon": 73.88
+  },
+  {
+   "name": "Otura (Local variant)",
+   "state": "Maharashtra",
+   "lat": 19.35,
+   "lon": 73.96
+  },
+  {
+   "name": "Mandvi River Banks",
+   "state": "Maharashtra",
+   "lat": 19.34,
+   "lon": 73.98
+  },
+  {
+   "name": "Junnar Taluka Villages",
+   "state": "Maharashtra",
+   "lat": 19.25,
+   "lon": 73.85
+  }
+ ]
+}

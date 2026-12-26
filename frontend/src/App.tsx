@@ -4,13 +4,18 @@ import ClueFile from './ClueFile'
 import { append, movement, searchable } from './clues'
 import CluesStep from './CluesStep'
 import ResultsStep from './ResultsStep'
+import Icon from './Icon'
 import Landing from './Landing'
 import type { Sample } from './samples'
-import Scene from './Scene'
 import StoryStep from './StoryStep'
 import type { Clue, Place, SearchResult } from './types'
 
-const STEPS = ['Story', 'Clues', 'Places', 'Clue file'] as const
+const STEPS = [
+  { name: 'Story', icon: 'story' },
+  { name: 'Clues', icon: 'clues' },
+  { name: 'Places', icon: 'places' },
+  { name: 'Clue file', icon: 'file' },
+] as const
 const MAX_QUESTIONS = 2
 
 const message = (e: unknown) => (e instanceof Error ? e.message : 'Something went wrong. Please try again.')
@@ -118,36 +123,40 @@ export default function App() {
 
   const open = [true, read !== null, result !== null || step === 2, !!result?.results.length]
 
+  const home = step === 0 && !writing
+
   return (
-    <div className={`app step-${step}`}>
+    <div className={`app ${home ? 'home' : `step-${step}`}`}>
       <a className="skip" href="#main">Skip to content</a>
-      {step !== 2 && <Scene clear={step === 0 && !writing} />}
-      <nav className="top" aria-label="Steps">
+      <nav className="rail tint" aria-label="Steps">
         <button
           className="logo"
+          aria-label="HomeTrace, first page"
           disabled={reading}
           onClick={() => {
             setWriting(false)
             go(0)
           }}
         >
-          <img src="/icon.svg" alt="" width="34" height="34" /> HomeTrace
+          <span className="mark" />
         </button>
-        <ol className="glass">
+        <ol>
           {STEPS.map((s, i) => (
-            <li key={s}>
+            <li key={s.name}>
               <button disabled={!open[i] || reading} aria-current={i === step && (i > 0 || writing) ? 'step' : undefined} onClick={() => {
                   if (i === 0) setWriting(true)
                   go(i)
                 }}>
-                {s}
+                <span><Icon name={s.icon} /></span>
+                {s.name}
               </button>
             </li>
           ))}
         </ol>
+        <a href="tel:1098" title="Child helpline"><span><Icon name="phone" /></span>1098</a>
       </nav>
       <main id="main" tabIndex={-1}>
-        {step === 0 && !writing && (
+        {home && (
           <Landing
             onStart={() => setWriting(true)}
             onSample={(s: Sample) => start(s.story, s.saved.clues, s.saved.follow_up, true)}
@@ -179,6 +188,7 @@ export default function App() {
         )}
         {step === 2 && (
           <ResultsStep
+            story={story}
             clues={clues}
             result={result}
             moved={moved}
@@ -198,8 +208,8 @@ export default function App() {
         <footer>
           <p>
             HomeTrace does not search for people or match faces. Place data ©{' '}
-            <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>. The landscape is an
-            illustration made with AI.
+            <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>.
+            {home && ' The landscape is an illustration made with AI.'}
           </p>
         </footer>
       )}

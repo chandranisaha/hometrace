@@ -144,9 +144,19 @@ Request: `{ "story": "..." }`
 
 **`note`** holds food, festivals, family details and anything else we cannot search. Notes go in the clue file and never affect the score. We say this on screen.
 
+### `POST /api/suggest`
+
+Request: `{ "story": "..." }`. Reply: up to ten places the AI can think of, best first.
+
+```json
+{ "suggestions": [ { "name": "Nagpur", "state": "Maharashtra" } ] }
+```
+
 ### `POST /api/search`
 
-Request: `{ "clues": [...], "rejected": ["place_id"] }`
+Request: `{ "clues": [...], "rejected": ["place_id"], "suggestions": [...] }`
+
+`suggestions` is optional. Send what `/api/suggest` returned. We look for each one on the map, and drop any that is not there. A suggested place has one more piece of evidence, with `"clue_id": "suggestion"`. Its `detail` says so when only the AI points there and no clue on the map does.
 
 ```json
 {
@@ -205,10 +215,11 @@ Start with these numbers, then adjust them on practice stories only, never on th
 
 | Clue | Points | How |
 |---|---|---|
-| Name of home | Up to 40 | Similarity from section 10. Below 0.5 scores nothing. |
-| Name of another place | Up to 40 | Find the 20 best-matching places. Score each by similarity × how well its distance fits the travel clue. Keep the best. |
+| Name of home | Up to 40 | Similarity from section 10. Nothing at 0.5, rising to 40 for a perfect match. |
+| Name of another place | Up to 40 | Find the 20 best-matching places. Score each by its name points × how well its distance fits the travel clue. Keep the best. Without a journey time it can earn at most 20, because people also name places far from home. |
 | Landmark | Up to 15 each, 45 total | Full within 2 km, fading to zero at 10 km. **Rare landmarks count more:** multiply by `ln(N/n) / ln(N)`, where `n` of the `N` places have one within 10 km. |
 | State | +10 or −20 | Match or conflict |
+| AI suggestion | 40 for the first, down to 15 for the tenth | Only if the place is on our map, in the right state |
 | Unsure clue | Half points | Applies to every clue type |
 
 **Travel ranges (straight-line, our assumptions):** train 20–60 km per hour, bus 15–40, walking 2–5. A child's sense of time is poor, so points fade outside the range instead of dropping to zero.

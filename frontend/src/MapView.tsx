@@ -1,41 +1,163 @@
-import L from 'leaflet'
-import { useEffect, useRef } from 'react'
+import { LngLatBounds, Map as GlMap, Marker, NavigationControl, setWorkerUrl, type StyleSpecification } from 'maplibre-gl'
+import workerUrl from 'maplibre-gl/dist/maplibre-gl-worker.mjs?worker&url'
+import 'maplibre-gl/dist/maplibre-gl.css'
+import { useEffect, useRef, useState } from 'react'
 import type { Place } from './types'
 
-/** We show towns, not houses, so the map stops zooming here. */
+setWorkerUrl(workerUrl)
+
+/** We show towns, not houses. The satellite picture is about 10 metres per pixel, so it cannot show them either. */
 const MAX_ZOOM = 13
 
-export default function MapView(props: { places: Place[]; selected: string | null; onSelect: (id: string) => void }) {
+const NAME = ['coalesce', ['get', 'name:en'], ['get', 'name:latin'], ['get', 'name']]
+
+const STYLE = {
+  version: 8,
+  glyphs: 'https://tiles.openfreemap.org/fonts/{fontstack}/{range}.pbf',
+  sources: {
+    satellite: {
+      type: 'raster',
+      tiles: ['https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless_3857/default/g/{z}/{y}/{x}.jpg'],
+      tileSize: 256,
+      maxzoom: 13,
+    },
+    relief: {
+      type: 'raster-dem',
+      tiles: ['https://s3.amazonaws.com/elevation-tiles-prod/terrarium/{z}/{x}/{y}.png'],
+      encoding: 'terrarium',
+      tileSize: 256,
+      maxzoom: 12,
+    },
+    labels: {
+      type: 'vector',
+      url: 'https://tiles.openfreemap.org/planet',
+    },
+  },
+  terrain: { source: 'relief', exaggeration: 1.8 },
+  sky: {
+    'sky-color': '#0d1f1a',
+    'horizon-color': '#9db8ae',
+    'fog-color': '#2c4a40',
+    'sky-horizon-blend': 0.6,
+    'horizon-fog-blend': 0.7,
+    'fog-ground-blend': 0.75,
+  },
+  layers: [
+    { id: 'ground', type: 'background', paint: { 'background-color': '#10241e' } },
+    {
+      id: 'satellite',
+      type: 'raster',
+      source: 'satellite',
+      paint: { 'raster-hue-rotate': 16, 'raster-contrast': 0.1, 'raster-brightness-min': 0.03 },
+    },
+    {
+      id: 'hills',
+      type: 'hillshade',
+      source: 'relief',
+      paint: {
+        'hillshade-exaggeration': 0.55,
+        'hillshade-shadow-color': '#04110c',
+        'hillshade-highlight-color': '#ffe9b0',
+        'hillshade-accent-color': '#0d1f1a',
+      },
+    },
+    {
+      id: 'water',
+      type: 'line',
+      source: 'labels',
+      'source-layer': 'waterway',
+      filter: ['==', ['get', 'class'], 'river'],
+      paint: { 'line-color': '#6fc3cf', 'line-opacity': 0.55, 'line-width': ['interpolate', ['linear'], ['zoom'], 7, 0.7, 12, 2.5] },
+    },
+    {
+      id: 'rail',
+      type: 'line',
+      source: 'labels',
+      'source-layer': 'transportation',
+      filter: ['==', ['get', 'class'], 'rail'],
+      paint: {
+        'line-color': '#fff4c2',
+        'line-opacity': 0.8,
+        'line-dasharray': [2, 1.6],
+        'line-width': ['interpolate', ['linear'], ['zoom'], 7, 0.8, 12, 2.2],
+      },
+    },
+    {
+      id: 'towns',
+      type: 'symbol',
+      source: 'labels',
+      'source-layer': 'place',
+      filter: ['in', ['get', 'class'], ['literal', ['state', 'city', 'town', 'village']]],
+      layout: {
+        'text-field': NAME,
+        'text-font': ['Noto Sans Regular'],
+        'text-size': ['match', ['get', 'class'], 'state', 15, 'city', 14, 12],
+        'symbol-sort-key': ['get', 'rank'],
+      },
+      paint: { 'text-color': '#f3efe2', 'text-halo-color': 'rgba(8,20,16,.85)', 'text-halo-width': 1.4 },
+    },
+  ],
+} as unknown as StyleSpecification
+
+/** Leave room for the panels that float over the map. */
+const wide = () => matchMedia('(min-width: 56rem)').matches
+function room() {
+  return wide()
+    ? { top: 130, bottom: 210, left: 400, right: 400 }
+    : { top: 70, bottom: 30, left: 40, right: 40 }
+}
+const still = () => matchMedia('(prefers-reduced-motion: reduce)').matches
+
+export default function MapView(props: {
+  places: Place[]
+  selected: string | null
+  /** True when the person picked the place, so the map should go there. */
+  visit: boolean
+  onSelect: (id: string) => void
+}) {
   const box = useRef<HTMLDivElement>(null)
-  const map = useRef<L.Map | null>(null)
-  const markers = useRef(new Map<string, L.Marker>())
-  const onSelect = useRef(props.onSelect)
+  const map = useRef<GlMap | null>(null)
+  const markers = useRef(new Map<string, Marker>())
+  const latest = useRef(props)
+  const [failed, setFailed] = useState(false)
   useEffect(() => {
-    onSelect.current = props.onSelect
+    latest.current = props
   })
 
   useEffect(() => {
-    const m = L.map(box.current!, { maxZoom: MAX_ZOOM, minZoom: 4, scrollWheelZoom: false }).setView([21.5, 77], 6)
-    m.attributionControl.setPrefix('<a href="https://leafletjs.com">Leaflet</a>')
-    L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
-      maxZoom: MAX_ZOOM,
-      attribution: '© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>',
-    }).addTo(m)
+    let m: GlMap
+    try {
+      m = new GlMap({
+        container: box.current!,
+        style: STYLE,
+        center: [77, 21.5],
+        zoom: 5.6,
+        pitch: 50,
+        bearing: -12,
+        maxZoom: MAX_ZOOM,
+        minZoom: 4,
+        maxPitch: 70,
+        cooperativeGestures: !wide(), // on a phone, one finger scrolls the page and two move the map
+        attributionControl: false, // our own line below, so no panel can cover it
+      })
+    } catch {
+      setFailed(true) // no WebGL: the list still works
+      return
+    }
+    m.addControl(new NavigationControl({ visualizePitch: true }), 'bottom-right')
     map.current = m
     const known = markers.current
-    // The map must be told when its box changes size, such as when a phone is turned.
-    const watch = new ResizeObserver(() => m.invalidateSize())
-    watch.observe(box.current!)
     return () => {
-      watch.disconnect()
       m.remove()
+      map.current = null
       known.clear()
     }
   }, [])
 
   // Keep one marker per place, so they stay put while the ranks change.
   useEffect(() => {
-    const m = map.current!
+    const m = map.current
+    if (!m) return
     const now = new Set(props.places.map((p) => p.place_id))
     for (const [id, marker] of markers.current) {
       if (!now.has(id)) {
@@ -44,44 +166,63 @@ export default function MapView(props: { places: Place[]; selected: string | nul
       }
     }
     props.places.forEach((p, i) => {
-      const chosen = p.place_id === props.selected
-      const icon = L.divIcon({
-        className: `pin ${i === 0 ? 'first' : ''} ${chosen ? 'chosen' : ''}`,
-        html: `<span>${i + 1}</span>`,
-        iconSize: [30, 34],
-        iconAnchor: [15, 34],
-      })
       let marker = markers.current.get(p.place_id)
       if (!marker) {
-        marker = L.marker([p.lat, p.lon], { icon, keyboard: true })
-        marker.on('click', () => onSelect.current(p.place_id))
-        marker.addTo(m)
+        const el = document.createElement('button')
+        el.append(document.createElement('b'), document.createElement('span'))
+        el.addEventListener('click', () => latest.current.onSelect(p.place_id))
+        marker = new Marker({ element: el, anchor: 'bottom', opacityWhenCovered: '1' }).setLngLat([p.lon, p.lat]).addTo(m)
         markers.current.set(p.place_id, marker)
       }
-      const label = `Possible match ${i + 1}: ${p.name}`
-      marker.options.title = marker.options.alt = label
-      marker.setIcon(icon)
-      marker.setZIndexOffset(chosen ? 1000 : 100 - i)
+      const el = marker.getElement()
+      const chosen = p.place_id === props.selected
+      el.classList.add('pin')
+      el.classList.toggle('chosen', chosen)
+      el.classList.toggle('named', chosen || i < 3)
+      el.style.zIndex = String(chosen ? 50 : 20 - i)
+      el.setAttribute('aria-label', `Possible match ${i + 1}: ${p.name}`)
+      el.children[0].textContent = String(i + 1)
+      el.children[1].textContent = p.name
     })
   }, [props.places, props.selected])
 
   // Show all ten when the set of places changes.
   const set = props.places.map((p) => p.place_id).sort().join()
-  const places = useRef(props.places)
   useEffect(() => {
-    places.current = props.places
-  })
-  useEffect(() => {
-    if (places.current.length)
-      map.current!.fitBounds(L.latLngBounds(places.current.map((p) => [p.lat, p.lon])), { padding: [40, 40], maxZoom: 10 })
+    const { places } = latest.current
+    if (!map.current || !places.length) return
+    const all = new LngLatBounds()
+    places.forEach((p) => all.extend([p.lon, p.lat]))
+    const view = map.current.cameraForBounds(all, { padding: room(), maxZoom: 10, bearing: -12 })
+    // The tilt spreads places out near the bottom of the screen, so stand back a little.
+    if (view) map.current.easeTo({ ...view, zoom: (view.zoom ?? 7) - 0.5, pitch: 50, duration: still() ? 0 : 2200 })
   }, [set])
 
   useEffect(() => {
-    const p = places.current.find((x) => x.place_id === props.selected)
-    if (!p) return
-    const still = matchMedia('(prefers-reduced-motion: reduce)').matches
-    map.current!.flyTo([p.lat, p.lon], 11, { animate: !still, duration: 0.8 })
-  }, [props.selected])
+    const p = latest.current.places.find((x) => x.place_id === props.selected)
+    if (!p || !props.visit || !map.current) return
+    const { top, bottom, left, right } = room()
+    map.current.flyTo({
+      center: [p.lon, p.lat],
+      zoom: 11.8,
+      pitch: 62,
+      bearing: 18,
+      offset: [(left - right) / 2, (top - bottom) / 2],
+      duration: still() ? 0 : 2400,
+    })
+  }, [props.selected, props.visit])
 
-  return <div ref={box} className="map" role="region" aria-label="Map of possible matches" />
+  return (
+    <div className="map">
+      <div ref={box} className="map-box" role="region" aria-label="Map of possible matches" />
+      <p className="credits">
+        © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>,{' '}
+        <a href="https://openfreemap.org">OpenFreeMap</a> © <a href="https://www.openmaptiles.org/">OpenMapTiles</a>.{' '}
+        <a href="https://cloudless.eox.at">EOxCloudless</a> by EOX (modified Copernicus Sentinel data 2016 &amp; 2017),{' '}
+        <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.{' '}
+        <a href="https://github.com/tilezen/joerd/blob/master/docs/attribution.md">Terrain Tiles</a>.
+      </p>
+      {failed && <p className="map-failed">The map cannot be shown on this device. The list still works.</p>}
+    </div>
+  )
 }

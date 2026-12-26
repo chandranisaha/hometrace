@@ -30,7 +30,13 @@ uvicorn main:app --app-dir backend --reload
 
 The API is then at http://localhost:8000, and its docs are at http://localhost:8000/docs. If `frontend/dist` exists, the website is served from the same address.
 
-Reading stories needs an `ANTHROPIC_API_KEY` in the environment. Searching does not.
+Reading stories needs [Ollama](https://ollama.com) and an open model. No API key is needed, and searching works without it.
+
+```bash
+ollama pull gemma4:31b
+```
+
+On a smaller computer, use `gemma4:e4b` and set `HOMETRACE_MODEL=gemma4:e4b`. If Ollama runs on another machine, set `HOMETRACE_OLLAMA` to its address.
 
 **Tests**
 

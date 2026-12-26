@@ -54,8 +54,8 @@ export default function StoryStep(props: {
         </button>
       </div>
       <p id="privacy" className="small privacy">
-        We do not save your story. To find the clues, its text is sent to an AI provider (Anthropic), which may keep it
-        for up to 30 days. You can leave out names of people. Adding clues by hand sends nothing to the AI.
+        We do not save your story. To find the clues, its text goes to an open AI model that we run
+        ourselves, not to an AI company. You can leave out names of people. Adding clues by hand sends nothing to the AI.
       </p>
     </form>
   )

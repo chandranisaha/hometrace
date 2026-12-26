@@ -1,4 +1,4 @@
-"""Compare three ways of finding a place from a story, and print the results table.
+"""Compare four ways of finding a place from a story, and print the results table.
 
     python eval/run.py            use saved AI replies where we have them
     python eval/run.py --fresh    ask the AI again
@@ -25,13 +25,13 @@ from rapidfuzz.process import cdist
 HERE = Path(__file__).parent
 sys.path.insert(0, str(HERE.parent / "backend"))
 
-from llm import MODEL, ask_json, extract  # noqa: E402
+from llm import MODEL, ask_json, extract, suggest  # noqa: E402
 from names import to_english  # noqa: E402
 from score import Search, distance_km  # noqa: E402
 
 CLOSE_KM = 10
 TOP = 10
-METHODS = ("Plain spelling", "Asking the AI", "HomeTrace")
+METHODS = ("Plain spelling", "Asking the AI", "HomeTrace, clues only", "HomeTrace")
 
 
 PLACES = {
@@ -146,9 +146,12 @@ def main():
         answer = answers[s["id"]]
         clues = replies.get("clues", s["story"], read_story)
         guesses = replies.get("guesses", s["story"], ask_ai)
-        ours = [(r["lat"], r["lon"]) for r in search.search(clues)["results"]]
+        ideas = replies.get("suggestions", s["story"], suggest)
+        alone, ours = ([(r["lat"], r["lon"]) for r in search.search(clues, suggestions=i)["results"]]
+                       for i in ((), ideas))
         ranks = {"Plain spelling": rank(plain.search(clues), answer),
                  "Asking the AI": ai_rank(guesses, answer, search.places),
+                 "HomeTrace, clues only": rank(alone, answer),
                  "HomeTrace": rank(ours, answer)}
         rows.append({"id": s["id"], "source": s["source"], "answer": answer["name"], "ranks": ranks})
         print(s["id"], answer["name"], ranks)

@@ -1,0 +1,74 @@
+# HomeTrace
+
+HomeTrace turns broken childhood memories into a short, explained list of places that could be home.
+
+Someone separated from their family as a child may only remember a station name that sounds a bit off, a dam, or two hours on a train. You type in what you remember, check the clues it picked out, and get ten possible places on a map with the reason for each one. It covers Madhya Pradesh and Maharashtra.
+
+Built for ForgeHacks December 2026, AI for Social Good track, by Chandrani and Maithily. The full plan is in [PROJECT.md](PROJECT.md).
+
+## How it works
+
+1. An AI model reads the story and pulls out clues. It never suggests a place.
+2. The person checks each clue against their own words and fixes anything wrong.
+3. Ordinary code compares the clues with 64,858 places and 1,422 stations from OpenStreetMap, and gives points for names that sound alike, journeys that fit and landmarks nearby.
+4. Every card shows what matched, what didn't, and what the map can't tell us.
+
+A name can be home or somewhere else. If you remember a station two hours away, we search around stations that sound like it, not at them.
+
+A result is a possible match, not an answer. Only the police, child-welfare staff and DNA tests can confirm a family. In India, the child helpline is **1098** and the emergency number is **112**.
+
+## Run it
+
+You need Python 3.12 or newer.
+
+```bash
+python -m venv .venv
+source .venv/bin/activate          # Windows: .venv\Scripts\activate
+pip install -r backend/requirements.txt
+uvicorn main:app --app-dir backend --reload
+```
+
+The API is then at http://localhost:8000, and its docs are at http://localhost:8000/docs. If `frontend/dist` exists, the website is served from the same address.
+
+Reading stories needs an `ANTHROPIC_API_KEY` in the environment. Searching does not.
+
+**Tests**
+
+```bash
+pip install -r backend/requirements-dev.txt
+pytest backend/tests
+```
+
+**Rebuild the map data.** You don't need this to run the app, because the finished file is in the repo. Put `central-zone-latest.osm.pbf` and `western-zone-latest.osm.pbf` from [Geofabrik](https://download.geofabrik.de/asia/india.html) in `data/raw/`, then:
+
+```bash
+pip install -r data/requirements.txt
+python data/build_places.py
+```
+
+It took a little over a minute on our laptop.
+
+## What is in the map data
+
+| | Madhya Pradesh | Maharashtra |
+|---|---|---|
+| Cities and towns | 312 | 438 |
+| Villages and hamlets | 30,579 | 31,886 |
+| Suburbs and neighbourhoods | 144 | 1,499 |
+| Named stations | 612 | 810 |
+
+The map has gaps. Only 29% of places have a Hindu temple mapped within 10 km, which can't be right on the ground. That is why a missing landmark counts as "unknown" and never against a place.
+
+## Does it work?
+
+We compare HomeTrace with a plain spelling search and with asking an AI model directly, on the same stories. The table will go here once the test stories are in.
+
+```bash
+pip install -r eval/requirements.txt
+python eval/run.py
+```
+
+## Credits
+
+- Map data © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright), under the [ODbL](https://opendatacommons.org/licenses/odbl/), downloaded from [Geofabrik](https://download.geofabrik.de/). `data/places.json.gz` is made from it and is under the same licence.
+- Backend: FastAPI, Uvicorn, NumPy, RapidFuzz. Map data script: SciPy, Shapely. Tests: pytest, HTTPX.

@@ -1,5 +1,5 @@
 import { expect, test } from 'vitest'
-import { append, highlight, movement, remove, searchable } from './clues'
+import { append, highlight, movement, remove, scoreParts, searchable } from './clues'
 import { SAMPLES } from './samples'
 import type { Clue, Place } from './types'
 
@@ -48,4 +48,11 @@ test('removing a name also unlinks its journey', () => {
 test('movement counts places up, down and new', () => {
   const m = movement([place('a'), place('b'), place('c')], [place('c'), place('a'), place('d')])
   expect([...m]).toEqual([['c', 2], ['a', -1], ['d', null]])
+})
+
+test('the parts of a score add up to it', () => {
+  const points: [string, number][] = [['suggestion', 40], ['c5', 29], ['c6', 0], ['c2', 4], ['c3', 1], ['c7', 0]]
+  const evidence = points.map(([clue_id, points]) => ({ clue_id, points, status: 'match' as const, detail: '' }))
+  const parts = scoreParts({ ...place('a'), evidence }, SAMPLES[0].saved.clues)
+  expect(parts.map((p) => p.points)).toEqual([33, 1, 0, 40])
 })

@@ -91,6 +91,26 @@ export function highlight(story: string, clues: Clue[]): { text: string; ids: st
   }))
 }
 
+/** The parts of a score, in the order they are drawn. A journey is counted in the name it belongs to. */
+export const PARTS = [
+  { key: 'names', label: 'Names' },
+  { key: 'nearby', label: 'Nearby' },
+  { key: 'state', label: 'State' },
+  { key: 'ai', label: 'AI idea' },
+] as const
+const PART_OF = { name: 'names', travel: 'names', landmark: 'nearby', region: 'state', note: null } as const
+
+/** How many points each part gives a place. They add up to its score, unless that would be below zero. */
+export function scoreParts(place: Place, clues: Clue[]) {
+  const sum = { names: 0, nearby: 0, state: 0, ai: 0 }
+  for (const e of place.evidence) {
+    const clue = clues.find((c) => c.id === e.clue_id)
+    const part = e.clue_id === AI_IDEA ? 'ai' : clue && PART_OF[clue.type]
+    if (part) sum[part] += e.points
+  }
+  return PARTS.map((p) => ({ ...p, points: sum[p.key] }))
+}
+
 /** How far each place moved since the last search. Positive is up, null is new to the list. */
 export function movement(before: Place[], after: Place[]): Map<string, number | null> {
   const was = new Map(before.map((p, i) => [p.place_id, i]))

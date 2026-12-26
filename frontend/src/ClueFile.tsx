@@ -79,16 +79,21 @@ export default function ClueFile(props: { story: string; clues: Clue[]; result: 
         )}
         <section className="glass">
           <h2>Clues</h2>
-          <ul className="file-clues">
-            {clues.map((c) => (
-              <li key={c.id}>
-                <span className="type">{TYPE_LABEL[c.type]}{c.certainty === 'unsure' && ', not sure'}</span>
-                <strong>{title(c)}</strong>
-                <span className="meaning">{describe(c, clues)}</span>
-                <span>{c.quote === BY_HAND ? c.quote : `“${c.quote}”`}</span>
-              </li>
-            ))}
-          </ul>
+          <table className="file-clues">
+            <thead>
+              <tr><th scope="col">Clue</th><th scope="col">What it means</th><th scope="col">Their words</th><th scope="col">Sure?</th></tr>
+            </thead>
+            <tbody>
+              {clues.map((c) => (
+                <tr key={c.id}>
+                  <th scope="row">{title(c)} <small>{TYPE_LABEL[c.type]}</small></th>
+                  <td>{describe(c, clues)}</td>
+                  <td>{c.quote === BY_HAND ? c.quote : `“${c.quote}”`}</td>
+                  <td>{c.certainty === 'unsure' ? 'Not sure' : 'Sure'}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
         </section>
       </div>
       <section className="file-results">

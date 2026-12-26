@@ -221,6 +221,17 @@ mark.on { background: var(--black); color: #fff; }
 .who b { font-weight: 500; }
 .who { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .who small { color: var(--soft); font-size: 0.88rem; margin-left: 0.2rem; }
+.score-card { flex-wrap: wrap; }
+.made-of { flex: 1 0 100%; margin-top: 0.35rem; }
+.score-bar { display: flex; gap: 2px; height: 0.55rem; border-radius: 4px; overflow: hidden; background: rgba(29, 29, 31, 0.1); }
+.made-of i { background: var(--part); }
+.made-of i.names { --part: #2f7fc4; }
+.made-of i.nearby { --part: #b0780a; }
+.made-of i.state { --part: #b8487a; }
+.made-of i.ai { --part: #2b2930; }
+.made-of ul { display: flex; flex-wrap: wrap; gap: 0 0.8rem; margin-top: 0.3rem; font-size: 0.82rem; color: var(--soft); }
+.made-of li i { display: inline-block; width: 0.55rem; height: 0.55rem; border-radius: 2px; margin-right: 0.3rem; }
+.made-of b { font-weight: 500; color: var(--text); }
 .bars { display: flex; align-items: flex-end; gap: 2px; height: 0.95rem; }
 .bars i { width: 3px; height: 3px; border-radius: 1px; background: #8b8991; }
 .bars i.on { height: 100%; background: #3a383d; }
@@ -247,12 +258,14 @@ mark.on { background: var(--black); color: #fff; }
 .file-tools { display: grid; gap: 0.5rem; }
 .limits ul { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr)); gap: 0 2rem; }
 .limits li { padding: 0.45rem 0; border-top: 1px solid var(--hair); }
-.file-memory { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 24rem), 1fr)); gap: 0.7rem; align-items: start; }
+.file-memory { display: grid; gap: 0.7rem; }
+.file-clues { width: 100%; border-collapse: collapse; margin-top: 0.6rem; line-height: 1.35; }
+.file-clues th, .file-clues td { padding: 0.55rem 1.2rem 0.55rem 0; text-align: left; vertical-align: top; font-weight: 400; border-bottom: 1px solid var(--hair); }
+.file-clues thead th { font-size: 0.88rem; color: var(--soft); border-bottom: 1px solid var(--text); }
+.file-clues tbody th { width: 26%; font-weight: 500; }
+.file-clues tbody th small { display: block; font-size: 0.82rem; font-weight: 400; color: var(--soft); }
+.file-clues td:last-child, .file-clues th:last-child { white-space: nowrap; padding-right: 0; }
 blockquote { margin: 0; white-space: pre-wrap; font-size: 1.12rem; line-height: 1.7; }
-.file-clues li { display: grid; grid-template-columns: 6rem minmax(0, 1fr); gap: 0 0.8rem; padding: 0.5rem 0; border-top: 1px solid var(--hair); }
-.file-clues li > :not(.type) { grid-column: 2; }
-.file-clues .type { grid-row: 1 / 4; }
-.file-clues strong { font-weight: 500; }
 .file-results { margin-top: 1rem; }
 .file-results h2 { font-size: 1.7rem; margin: 0; }
 .file-places { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 20rem), 1fr)); gap: 0.7rem; margin: 0.9rem 0; }
@@ -296,6 +309,9 @@ blockquote { margin: 0; white-space: pre-wrap; font-size: 1.12rem; line-height: 
   .deck .actions button { min-height: 2.6rem; }
   .home > footer { position: static; color: var(--soft); text-shadow: none; padding: 0.8rem 1rem; }
   .two, .file-head { grid-template-columns: minmax(0, 1fr); }
+  .file-clues thead { display: none; }
+  .file-clues tr { display: block; padding: 0.6rem 0; border-bottom: 1px solid var(--hair); }
+  .file-clues tbody th, .file-clues td { display: block; width: auto; padding: 0.05rem 0; border: 0; }
   .two .told { position: static; }
   .found .clue { grid-template-columns: minmax(0, 1fr); }
   .found .actions { margin-top: 0.3rem; }
@@ -309,6 +325,11 @@ blockquote { margin: 0; white-space: pre-wrap; font-size: 1.12rem; line-height: 
 }
 /* On paper the clue file is black on white, in one column. */
 @media print {
+  /* Paper is as narrow as a phone, but the table should stay a table. */
+  .file-clues thead { display: table-header-group; }
+  .file-clues tr { display: table-row; }
+  .file-clues tbody th, .file-clues td { display: table-cell; padding: 0.3rem 0.8rem 0.3rem 0; border-bottom: 1px solid var(--hair); }
+  .file-clues tbody th { width: 26%; }
   :root { --card: #fff; font-size: 10.5pt; background: #fff; }
   .rail, .file-tools, .app > footer, .skip { display: none; }
   .app { background: none; padding: 0; }
@@ -317,6 +338,6 @@ blockquote { margin: 0; white-space: pre-wrap; font-size: 1.12rem; line-height: 
   .file { max-width: none; margin: 0; }
   .file > .glass, .file-memory > .glass { padding: 0; margin-bottom: 1.2rem; }
   .file-places > li { padding: 0.5rem 0; border-top: 1px solid var(--hair); }
-  .file-places > li, .file-clues li, .limits, .help { break-inside: avoid; }
+  .file-places > li, .file-clues tr, .limits, .help { break-inside: avoid; }
 }
 

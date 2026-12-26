@@ -1,6 +1,6 @@
 import { Suspense, lazy, useLayoutEffect, useRef, useState } from 'react'
 import ClueList from './ClueList'
-import { AI_IDEA, title } from './clues'
+import { AI_IDEA, scoreParts, title } from './clues'
 import type { Clue, Place, SearchResult, Status } from './types'
 
 const MapView = lazy(() => import('./MapView'))
@@ -57,6 +57,9 @@ export default function ResultsStep(props: {
   const own = (p: Place) => reasons(p, props.clues).filter((e) => e.clue_id !== AI_IDEA)
   const fits = (p: Place) => own(p).filter((e) => e.status === 'match').length
 
+  // The best place fills its bar, so the others can be compared with it.
+  const full = Math.max(1, ...places.map((p) => scoreParts(p, props.clues).reduce((n, x) => n + Math.max(0, x.points), 0)))
+
   return (
     <div className="stage results-step">
       <Suspense fallback={<div className="map torn" />}>
@@ -92,7 +95,10 @@ export default function ResultsStep(props: {
             {shown && (
               <>
                 <dl className="stats">
-                  <div className="card"><dt>Points</dt><dd>{Math.round(shown.score)}</dd></div>
+                  <div className="card score-card">
+                    <dt>Points</dt><dd>{Math.round(shown.score)}</dd>
+                    <ScoreBar place={shown} clues={props.clues} full={full} />
+                  </div>
                   <div className="card"><dt>Clues that fit</dt><dd>{fits(shown)} of {own(shown).length}</dd></div>
                 </dl>
                 <section className="card why" ref={detail} aria-label={`Why ${shown.name}?`}>
@@ -168,6 +174,24 @@ const CARDS: { heading: string; types: Clue['type'][] }[] = [
   { heading: 'Near home', types: ['landmark'] },
   { heading: 'Journey and state', types: ['travel', 'region'] },
 ]
+
+/** What the score is made of. The same numbers are written under it, so colour is never the only sign. */
+function ScoreBar(props: { place: Place; clues: Clue[]; full: number }) {
+  const parts = scoreParts(props.place, props.clues).filter((p) => p.points !== 0)
+  if (!parts.length) return null
+  return (
+    <dd className="made-of">
+      <span className="score-bar" aria-hidden="true">
+        {parts.filter((p) => p.points > 0).map((p) => (
+          <i key={p.key} className={p.key} title={`${p.label}: ${p.points} points`} style={{ width: `${(100 * p.points) / props.full}%` }} />
+        ))}
+      </span>
+      <ul>
+        {parts.map((p) => <li key={p.key}><i className={p.key} aria-hidden="true" />{p.label} <b>{p.points > 0 ? p.points : `−${-p.points}`}</b></li>)}
+      </ul>
+    </dd>
+  )
+}
 
 function Row(props: { place: Place; rank: number; fits: number; of: number; moved: number | null | undefined; chosen: boolean; onPick: () => void }) {
   const { place: p, moved } = props

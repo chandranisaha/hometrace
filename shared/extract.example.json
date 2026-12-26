@@ -1,0 +1,13 @@
+{
+  "clues": [
+    { "id": "c1", "type": "name", "value": "Berampur", "role": "other_place",
+      "kind": "station", "certainty": "sure", "quote": "a station called Berampur" },
+    { "id": "c2", "type": "travel", "mode": "train", "hours": 2, "from_clue": "c1",
+      "certainty": "unsure", "quote": "maybe two hours on the train from home" },
+    { "id": "c3", "type": "landmark", "value": "dam",
+      "certainty": "sure", "quote": "we played near the dam" },
+    { "id": "c4", "type": "note", "value": "Mother carried stones at building sites",
+      "certainty": "sure", "quote": "my mother carried stones" }
+  ],
+  "follow_up": "What else do you remember seeing near your house?"
+}

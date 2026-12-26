@@ -1,0 +1,18 @@
+{
+  "considered": 48210,
+  "results": [
+    {
+      "place_id": "n123", "name": "Khandwa", "name_local": "खंडवा",
+      "kind": "town", "state": "Madhya Pradesh", "lat": 21.82, "lon": 76.35,
+      "score": 71,
+      "evidence": [
+        { "clue_id": "c1", "status": "match", "points": 31,
+          "detail": "Burhanpur station sounds like \"Berampur\" and is 57 km away" },
+        { "clue_id": "c2", "status": "match", "points": 0,
+          "detail": "57 km fits about two hours by train. Counted in the Burhanpur score." },
+        { "clue_id": "c3", "status": "unknown", "points": 0,
+          "detail": "No dam on the map within 10 km. The map may be incomplete." }
+      ]
+    }
+  ]
+}

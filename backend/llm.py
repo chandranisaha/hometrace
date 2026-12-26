@@ -62,7 +62,8 @@ station they travelled to, a nearby town or where they were found. If it is uncl
 - kind: station, town, village, neighbourhood or unknown.
 - Names of people, trains, rivers, shops or states are not names. Put them in notes.
 
-landmarks: physical things near home, using the listed types only.
+landmarks: physical things near home, using the listed types only. If the thing is not on the list, \
+such as a school or a field, make it a note.
 - Only things the person says were there. "There was no river" is a note.
 - Do not infer: washing clothes is not a river, a train journey is not a station near home.
 - Things near some other place, not near home, are notes.
@@ -292,7 +293,36 @@ def state_named(value: str, quote: str) -> str | None:
     return None
 
 
-# ---------------------------------------------------------------- check 4: the question is open
+# ---------------------------------------------------------------- check 4: the landmark was named
+
+# The model has to choose from a fixed list, and will call a cricket ground a station if we let it.
+LANDMARK_WORDS = {k: v.split() for k, v in {
+    "station": "station stations railway railways platform tesan steshan स्टेशन स्टेशनों रेलवे प्लेटफ़ॉर्म प्लेटफॉर्म",
+    "river": "river rivers riverbank nadi nadiya ganga nala nullah नदी नदियाँ नदिया",
+    "dam": "dam dams bandh baandh band barrage reservoir बांध बाँध डैम धरण",
+    "waterfall": "waterfall waterfalls falls jharna dhabdhaba dhabdhabe झरना झरने धबधबा जलप्रपात",
+    "lake": "lake lakes pond ponds talab talav talao tank jheel झील तालाब तलाव",
+    "water_tower": "tower tank tanki टंकी",
+    "temple": "temple temples mandir mandirs shrine मंदिर मन्दिर देऊळ",
+    "mosque": "mosque mosques masjid azaan azan dargah मस्जिद अज़ान अजान दरगाह",
+    "church": "church churches girja girjaghar carch चर्च गिरजाघर गिरजा",
+    "fort": "fort forts fortress qila kila killa garh किला किले क़िला गढ़",
+    "police": "police thana chowki पुलिस थाना चौकी",
+    "cinema": "cinema cinemas talkies theatre theater movie movies सिनेमा टॉकीज टॉकीज़ थिएटर",
+    "market": "market markets bazaar bazar bajar haat mandi बाज़ार बाजार हाट मंडी",
+    "hill": "hill hills hilltop mountain mountains ghat ghats pahad pahadi pahaad dongar tekdi पहाड़ पहाड़ी पहाड़ों पहाड़ियाँ डोंगर टेकड़ी घाट",
+    "forest": "forest forests jungle jungles woods jangal van जंगल जंगलों वन",
+    "quarry": "quarry quarries mine mines khadan khadaan खदान खान",
+    "chimney": "chimney chimneys chimni चिमनी चिमनियाँ",
+}.items()}
+
+
+def landmark_named(value: str, quote: str) -> bool:
+    """Whether the quote has a word for this kind of landmark."""
+    return any(find_quote(w, quote) for w in LANDMARK_WORDS.get(value, []))
+
+
+# ---------------------------------------------------------------- check 5: the question is open
 
 OPEN_QUESTIONS = {
     "en": [
@@ -378,8 +408,10 @@ def check(raw: dict, story: str) -> dict:
                 names += [(_letters(n["value"]), clue), (_letters(value), clue)]
 
     for x in raw["landmarks"]:
-        if x["value"] in LANDMARKS:
+        if landmark_named(x["value"], x["quote"]):
             keep(x, {"type": "landmark", "value": x["value"]})
+        elif x["quote"].strip():  # they said it, but it is not that kind of thing
+            keep(x, {"type": "note", "value": x["quote"].strip()[:200]})
 
     journeys: list[tuple[dict, dict]] = []
     for t in raw["travel"]:

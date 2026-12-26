@@ -31,6 +31,8 @@ SPACING_KM = 3          # ten results should not be ten corners of one town
 SUGGESTED_FIRST, SUGGESTED_LAST = 40, 15  # points for the AI's first and tenth idea
 SUGGESTED_SIMILARITY = 0.95  # its spelling has to be nearly the one on the map
 
+OTHER_NAME = 0.5        # an idea that sounds nothing like the home name they remember
+
 OTHER_KIND = 0.85       # "a town called X" also matches villages, but less strongly
 HOME_STATION_KM = 5     # "our station was X" points to places this close to it
 RESULTS = 10
@@ -308,6 +310,13 @@ class Search:
         So are ideas that only repeat a name from the story, because its clue already scores that.
         """
         said = {clean(c["value"]) for c in clues if c["type"] == "name"}
+        # A neighbourhood or station name says nothing about what the town is called.
+        homes = [c["value"] for c in clues if c["type"] == "name" and c.get("role") == "home"
+                 and c.get("kind") not in ("neighbourhood", "station")]
+        trust = np.ones(self.count)
+        if homes:
+            alike = np.max([name_fit(self.places.names.similarity(h)) for h in homes], axis=0)
+            trust = OTHER_NAME + (1 - OTHER_NAME) * alike
         found = {}
         for order, idea in enumerate(suggestions[:RESULTS]):
             if clean(idea["name"]) in said:
@@ -324,7 +333,7 @@ class Search:
             size = np.minimum(self.kind_order[same], KIND_ORDER["village"])
             row = int(same[np.lexsort((-exact[same], size))[0]])
             step = (SUGGESTED_FIRST - SUGGESTED_LAST) / (RESULTS - 1)
-            found.setdefault(row, round(SUGGESTED_FIRST - step * order))
+            found.setdefault(row, round((SUGGESTED_FIRST - step * order) * trust[row]))
         return found
 
     def search(self, clues, rejected=(), suggestions=()):

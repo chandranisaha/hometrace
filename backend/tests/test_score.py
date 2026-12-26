@@ -181,3 +181,12 @@ def test_repeating_a_name_from_the_story_is_not_an_idea(search):
     assert same == search.search([heard])
     new = search.search([heard], suggestions=[idea("Pune")])  # the AI worked out the real name
     assert proof(new, "Pune", "suggestion")["points"] == SUGGESTED_FIRST
+
+
+def test_ideas_unlike_the_remembered_name_count_less(search):
+    def points(name, kind):
+        heard = clue("c1", "name", value=name, role="home", kind=kind)
+        return proof(search.search([heard], suggestions=[idea("Pune")]), "Pune", "suggestion")["points"]
+    assert points("Khandwa", "town") <= SUGGESTED_FIRST * 0.6
+    assert points("Poona", "town") > points("Khandwa", "town")
+    assert points("Khandwa", "neighbourhood") == SUGGESTED_FIRST  # the town can have any name

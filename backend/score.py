@@ -9,7 +9,7 @@ from pathlib import Path
 
 import numpy as np
 
-from names import NameIndex, has_hindi, to_english
+from names import NameIndex, clean, has_hindi, to_english
 
 DATA = Path(__file__).parent.parent / "data" / "places.json.gz"
 
@@ -302,10 +302,16 @@ class Search:
         exact = sum(points.values(), nothing)
         return {k: np.rint(p).astype(int) for k, p in points.items()}, explain, exact
 
-    def _find_suggestions(self, suggestions, exact):
-        """Where the AI's ideas are on the map: {row: points}. Ideas we cannot find are dropped."""
+    def _find_suggestions(self, suggestions, exact, clues):
+        """Where the AI's ideas are on the map: {row: points}. Ideas we cannot find are dropped.
+
+        So are ideas that only repeat a name from the story, because its clue already scores that.
+        """
+        said = {clean(c["value"]) for c in clues if c["type"] == "name"}
         found = {}
         for order, idea in enumerate(suggestions[:RESULTS]):
+            if clean(idea["name"]) in said:
+                continue
             similarity = self.places.names.similarity(idea["name"])
             if idea.get("state"):
                 similarity = np.where(self.places.state == idea["state"], similarity, 0)
@@ -321,7 +327,7 @@ class Search:
 
     def search(self, clues, rejected=(), suggestions=()):
         points, explain, exact = self._score(clues)
-        ideas = self._find_suggestions(suggestions, exact)
+        ideas = self._find_suggestions(suggestions, exact, clues)
         if ideas:
             bonus = np.zeros(self.count, dtype=int)
             bonus[list(ideas)] = list(ideas.values())

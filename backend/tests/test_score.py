@@ -173,3 +173,11 @@ def test_places_named_without_a_journey_count_half(search):
     far = clue("c1", "name", value="Khandwa", role="other_place", kind="town")
     points = [e["points"] for r in search.search([far])["results"] for e in r["evidence"]]
     assert 0 < max(points) <= NAME_POINTS / 2
+
+
+def test_repeating_a_name_from_the_story_is_not_an_idea(search):
+    heard = clue("c1", "name", value="Poona", role="home")
+    same = search.search([heard], suggestions=[idea("Poona")])
+    assert same == search.search([heard])
+    new = search.search([heard], suggestions=[idea("Pune")])  # the AI worked out the real name
+    assert proof(new, "Pune", "suggestion")["points"] == SUGGESTED_FIRST

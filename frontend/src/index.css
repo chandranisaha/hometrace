@@ -227,26 +227,28 @@ mark.on { background: var(--board); color: #14180c; }
 .credits a { color: inherit; }
 
 /* 4. Clue file */
-.file { position: relative; width: 100%; max-width: 78rem; margin: 1rem auto; display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); grid-template-areas: 'head head' 'memory limits' 'results results' 'help help'; gap: var(--gap); align-items: start; }
+.file { position: relative; width: 100%; max-width: 78rem; margin: 1rem auto; display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--gap); }
 .file > .glass, .file-memory > .glass { padding: 1.3rem 1.5rem; }
 .file h2 { margin-bottom: 0.7rem; }
-.file-head { grid-area: head; display: grid; grid-template-columns: minmax(0, 1fr) 19rem; gap: 1rem 3rem; align-items: center; }
+.file-head { display: grid; grid-template-columns: minmax(0, 1fr) 19rem; gap: 1rem 3rem; align-items: center; }
 .file-head h1 { margin: 0.2rem 0 0.7rem; }
 .file-tools { display: grid; gap: 0.6rem; }
-.limits { grid-area: limits; position: sticky; top: 1rem; border-color: rgba(245, 196, 0, 0.6); }
+.limits { border-color: rgba(245, 196, 0, 0.6); }
+.limits ul { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr)); gap: 0 2rem; }
 .limits li { padding: 0.5rem 0; border-top: 1px solid var(--edge); line-height: 1.4; }
-.file-memory { grid-area: memory; display: grid; gap: var(--gap); }
+.file-memory { display: flex; flex-wrap: wrap; gap: var(--gap); align-items: start; }
+.file-memory > section { flex: 1 1 24rem; }
+.file-memory > section:last-child { flex-grow: 1.6; }
 blockquote { margin: 0; white-space: pre-wrap; font-size: 1.15rem; line-height: 1.7; border-left: 3px solid var(--board); padding-left: 1rem; }
 .file-clues { display: grid; grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr)); gap: 0.6rem; }
 .file-clues li { display: grid; align-content: start; background: var(--lift); border-radius: 12px; padding: 0.7rem 0.9rem; }
 .file-clues strong { font-size: 1.12rem; }
-.file-results { grid-area: results; margin-top: 1rem; }
+.file-results { margin-top: 1rem; }
 .file-results h2 { font-size: 1.7rem; margin: 0; }
 .file-places { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 22rem), 1fr)); gap: var(--gap); margin: 0.9rem 0; }
 .file-places > li { padding: 1rem 1.2rem 0.6rem; }
 .file-places > li:first-child { border-color: var(--board); }
 .file-place { display: grid; grid-template-columns: 1.9rem minmax(0, 1fr) auto; gap: 0.5rem; align-items: center; line-height: 1.25; margin-bottom: 0.7rem; }
-.help { grid-area: help; }
 .help ul { display: flex; flex-wrap: wrap; gap: 0.4rem 2.2rem; margin: 0.5rem 0; }
 .help b { font-size: 1.15rem; }
 
@@ -258,9 +260,7 @@ blockquote { margin: 0; white-space: pre-wrap; font-size: 1.15rem; line-height: 
   .pitch { align-self: end; padding-top: 24vh; }
   .saroo { flex-direction: column; align-items: start; }
   .two { grid-template-columns: minmax(0, 1fr); }
-  .file { grid-template-columns: minmax(0, 1fr); grid-template-areas: 'head' 'limits' 'memory' 'results' 'help'; }
   .file-head { grid-template-columns: minmax(0, 1fr); }
-  .limits { position: static; }
   .told { position: static; }
   .step-2 { height: auto; overflow: visible; }
   .step-2 main { padding: 0 0.8rem 1rem; }
@@ -298,11 +298,10 @@ blockquote { margin: 0; white-space: pre-wrap; font-size: 1.15rem; line-height: 
 @media print {
   :root { --text: #16231e; --soft: #4b5a53; --glass: #fff; --edge: #cdd5cf; --lift: #fff; --yes: #17633a; --no: #a3301a; background: #fff; color-scheme: light; font-size: 10.5pt; }
   .top, .file-tools, .app > footer, .skip, .scene { display: none; }
-  .app, main, .file, .file-head, .file-memory { display: block; }
+  .app, main, .file, .file-head, .file-memory, .limits ul { display: block; }
   main { padding: 0; }
   .file { max-width: none; margin: 0; }
   .glass { backdrop-filter: none; }
-  .limits { position: static; }
   .file > *, .file-memory > * { margin-bottom: 1rem; }
   .file-places { display: block; }
   .file-places > li { margin-bottom: 0.7rem; }

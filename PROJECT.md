@@ -43,16 +43,17 @@ All three did the search by hand or by luck. We are building the search tool the
 
 ## 4. The rule that makes it trustworthy
 
-**AI reads the story. Code finds the places.**
+**AI reads the story and has ideas. Code checks every place against the map.**
 
 | AI does | Code does |
 |---|---|
 | Pulls clues out of the story | Checks that each quote really appears in the story |
 | Suggests the next question | Matches names by sound and spelling |
+| Suggests up to ten places | Looks each one up on the map and drops any that is not there |
 | | Measures distances and scores places |
 | | Writes every place name, distance and score on screen |
 
-The AI never names a candidate place. If it did, we could not tell a real match from something it had read about. This is also close to what won first place in October: [Prakira](https://github.com/rofiperlungoding/prakira) let AI write advice while code supplied every number.
+At first the AI was not allowed to name a place, because we could not tell a real match from something it had read about. Our first test changed that: when people did not know the name of their home, clues alone found almost nothing. So the AI may now suggest places, but it never supplies a location, a distance or a score. The card marks its ideas, and they can be switched off. This is also close to what won first place in October: [Prakira](https://github.com/rofiperlungoding/prakira) let AI write advice while code supplied every number.
 
 ## 5. Scope
 

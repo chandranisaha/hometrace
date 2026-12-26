@@ -8,10 +8,10 @@ Built for ForgeHacks December 2026, AI for Social Good track, by Chandrani and M
 
 ## How it works
 
-1. An AI model reads the story and pulls out clues. It never suggests a place.
+1. An AI model reads the story and pulls out clues. It also suggests up to ten places that could fit.
 2. The person checks each clue against their own words and fixes anything wrong.
-3. Ordinary code compares the clues with 64,858 places and 1,422 stations from OpenStreetMap, and gives points for names that sound alike, journeys that fit and landmarks nearby.
-4. Every card shows what matched, what didn't, and what the map can't tell us.
+3. Ordinary code compares the clues with 64,858 places and 1,422 stations from OpenStreetMap, and gives points for names that sound alike, journeys that fit and landmarks nearby. The AI's suggestions get points too, but only if the place is on our map. You can switch them off.
+4. Every card shows what matched, what didn't, and what the map can't tell us. If a place is there because the AI suggested it, the card says so.
 
 A name can be home or somewhere else. If you remember a station two hours away, we search around stations that sound like it, not at them.
 

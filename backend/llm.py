@@ -62,8 +62,7 @@ station they travelled to, a nearby town or where they were found. If it is uncl
 - kind: station, town, village, neighbourhood or unknown.
 - Names of people, trains, rivers, shops or states are not names. Put them in notes.
 
-landmarks: physical things near home, using the listed types only. If the thing is not on the list, \
-such as a school or a field, make it a note.
+landmarks: physical things near home, using the listed types only.
 - Only things the person says were there. "There was no river" is a note.
 - Do not infer: washing clothes is not a river, a train journey is not a station near home.
 - Things near some other place, not near home, are notes.
@@ -94,7 +93,8 @@ def _obj(**props):
 
 def _list(**props):
     shared = {"certainty": {"type": "string", "enum": CERTAINTY}, "quote": {"type": "string"}}
-    return {"type": "array", "items": _obj(**props, **shared)}
+    # The limit stops a small model that starts repeating itself.
+    return {"type": "array", "maxItems": 12, "items": _obj(**props, **shared)}
 
 
 _STR = {"type": "string"}
@@ -125,7 +125,7 @@ def ask_json(system: str, user: str, schema: dict) -> dict:
         "think": False,
         "stream": False,
         "keep_alive": "30m",
-        "options": {"temperature": 0, "seed": 1, "num_ctx": 8192, "num_predict": 3000},
+        "options": {"temperature": 0, "seed": 1, "num_ctx": 8192, "num_predict": 2500},
     }
     request = urllib.request.Request(
         f"{OLLAMA}/api/chat", json.dumps(body).encode(), {"Content-Type": "application/json"})

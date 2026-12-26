@@ -120,7 +120,7 @@ export default function App() {
       <a className="skip" href="#main">Skip to content</a>
       <nav className="top" aria-label="Steps">
         <button className="logo" onClick={() => go(0)}>
-          <img src="/icon.svg" alt="" width="28" height="28" /> HomeTrace
+          <img src="/icon.svg" alt="" width="32" height="32" /> HomeTrace
         </button>
         <ol>
           {STEPS.map((s, i) => (
@@ -132,7 +132,7 @@ export default function App() {
           ))}
         </ol>
       </nav>
-      <main id="main" tabIndex={-1}>
+      <main id="main" tabIndex={-1} className={`step-${step}`}>
         {step === 0 && (
           <StoryStep
             story={story}

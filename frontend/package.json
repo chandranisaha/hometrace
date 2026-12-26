@@ -11,6 +11,7 @@
     "test": "vitest run"
   },
   "dependencies": {
+    "@fontsource-variable/anek-devanagari": "^6.0.0",
     "@fontsource/mukta": "^6.0.0",
     "leaflet": "^1.9.4",
     "react": "^19.3.1",

@@ -220,3 +220,10 @@ def test_a_landmark_must_be_named(value, quote, kept):
 
 def test_every_landmark_has_words():
     assert set(llm.LANDMARK_WORDS) == set(llm.LANDMARKS)
+
+
+def test_suggestions_are_plain_names_without_repeats(monkeypatch):
+    places = [{"name": n, "state": "Madhya Pradesh"} for n in ("Mhow (Dr. Ambedkar Nagar), Indore", "mhow", " ", "Bina")]
+    ollama_says(monkeypatch, json.dumps({"done_reason": "stop", "message": {"content": json.dumps({"places": places})}}))
+    assert [p["name"] for p in llm.suggest(EN)] == ["Mhow", "Bina"]
+    assert llm.suggest("  ") == []

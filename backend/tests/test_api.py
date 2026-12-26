@@ -35,6 +35,14 @@ def same_shape(real, sample):
     return isinstance(real, type(sample)) or (isinstance(sample, float) and isinstance(real, int))
 
 
+class ExtractionError(Exception):
+    pass
+
+
+def fake_llm(extract):
+    return SimpleNamespace(extract=extract, ExtractionError=ExtractionError)
+
+
 def test_search_has_the_agreed_format(client):
     reply = client.post("/api/search", json={"clues": example("extract")["clues"], "rejected": []})
     assert reply.status_code == 200
@@ -43,7 +51,7 @@ def test_search_has_the_agreed_format(client):
 
 
 def test_extract_passes_the_answer_through(client, monkeypatch):
-    monkeypatch.setitem(sys.modules, "llm", SimpleNamespace(extract=lambda story: example("extract")))
+    monkeypatch.setitem(sys.modules, "llm", fake_llm(lambda story: example("extract")))
     reply = client.post("/api/extract", json={"story": "a station called Berampur"})
     assert reply.json() == example("extract")
 
@@ -51,14 +59,22 @@ def test_extract_passes_the_answer_through(client, monkeypatch):
 def test_extract_hides_errors(client, monkeypatch, capsys):
     def broken(story):
         raise RuntimeError(f"bad: {story}")
-    monkeypatch.setitem(sys.modules, "llm", SimpleNamespace(extract=broken))
+    monkeypatch.setitem(sys.modules, "llm", fake_llm(broken))
     reply = client.post("/api/extract", json={"story": "secret words"})
     assert reply.status_code == 502
     assert "secret" not in reply.text + "".join(capsys.readouterr())
 
 
+def test_extract_shows_messages_meant_for_people(client, monkeypatch):
+    def busy(story):
+        raise ExtractionError("Please try again in a minute.")
+    monkeypatch.setitem(sys.modules, "llm", fake_llm(busy))
+    reply = client.post("/api/extract", json={"story": "a"})
+    assert (reply.status_code, reply.json()["detail"]) == (502, "Please try again in a minute.")
+
+
 def test_story_limits(client, monkeypatch):
-    monkeypatch.setitem(sys.modules, "llm", SimpleNamespace(extract=lambda story: example("extract")))
+    monkeypatch.setitem(sys.modules, "llm", fake_llm(lambda story: example("extract")))
     assert client.post("/api/extract", json={"story": "a" * 5001}).status_code == 413
     assert client.post("/api/extract", json={"story": "  "}).status_code == 422
     codes = [client.post("/api/extract", json={"story": "a"}).status_code for _ in range(11)]

@@ -127,7 +127,7 @@ def extract_clues(body: ExtractRequest, request: Request):
     if len(story) > MAX_STORY:
         raise HTTPException(413, f"Please keep the story under {MAX_STORY} characters.")
     try:
-        from llm import extract
+        from llm import ExtractionError, extract
     except ModuleNotFoundError as error:
         if error.name != "llm":
             raise
@@ -135,6 +135,8 @@ def extract_clues(body: ExtractRequest, request: Request):
     extract_limit.check(request)
     try:
         return extract(story)
+    except ExtractionError as error:  # written for the person using the site
+        raise HTTPException(502, str(error)) from None
     except Exception as error:
         # Only the type: the message could contain part of the story.
         print(f"extract failed: {type(error).__name__}")

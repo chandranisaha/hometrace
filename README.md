@@ -30,7 +30,13 @@ uvicorn main:app --app-dir backend --reload
 
 The API is then at http://localhost:8000, and its docs are at http://localhost:8000/docs. If `frontend/dist` exists, the website is served from the same address.
 
-Reading stories needs an `ANTHROPIC_API_KEY` in the environment. Searching does not.
+Reading stories needs [Ollama](https://ollama.com) and an open model. No API key is needed, and searching works without it.
+
+```bash
+ollama pull gemma4:31b
+```
+
+On a smaller computer, use `gemma4:e4b` and set `HOMETRACE_MODEL=gemma4:e4b`. If Ollama runs on another machine, set `HOMETRACE_OLLAMA` to its address.
 
 **Tests**
 
@@ -71,4 +77,8 @@ python eval/run.py
 ## Credits
 
 - Map data © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright), under the [ODbL](https://opendatacommons.org/licenses/odbl/), downloaded from [Geofabrik](https://download.geofabrik.de/). `data/places.json.gz` is made from it and is under the same licence.
+- Satellite picture: [EOxCloudless](https://cloudless.eox.at) by EOX IT Services GmbH (contains modified Copernicus Sentinel data 2016 & 2017), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Its pixels are about 10 metres wide, so it shows towns and not houses.
+- Hills: [Terrain Tiles](https://github.com/tilezen/joerd/blob/master/docs/attribution.md) on AWS. Labels, rivers and railways: [OpenFreeMap](https://openfreemap.org) © [OpenMapTiles](https://www.openmaptiles.org/), data from OpenStreetMap.
+- Website: React, Vite, MapLibre GL JS. Fonts: Mukta and Bricolage Grotesque (SIL Open Font License).
+- The landscape on the first page and the logo were made with ChatGPT. The logo was then traced as a vector.
 - Backend: FastAPI, Uvicorn, NumPy, RapidFuzz. Map data script: SciPy, Shapely. Tests: pytest, HTTPX.

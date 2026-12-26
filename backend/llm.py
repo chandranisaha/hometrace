@@ -14,12 +14,17 @@ Try it:  python backend/llm.py "I remember a station called Berampur..."
 from __future__ import annotations
 
 import json
+import os
 import re
 import sys
 import unicodedata
+import urllib.request
 from difflib import SequenceMatcher
 
-MODEL = "claude-opus-5-6"
+# An open model served by Ollama, on this machine or one we run, so no key is needed.
+MODEL = os.environ.get("HOMETRACE_MODEL", "gemma4:31b")
+OLLAMA = os.environ.get("HOMETRACE_OLLAMA", "http://127.0.0.1:11434")
+TIMEOUT = 300  # seconds; a small machine can need minutes
 MAX_STORY_CHARS = 5000
 
 LANDMARKS = [
@@ -110,37 +115,36 @@ SCHEMA = _obj(
 )
 
 
-def _ask_model(story: str) -> dict:
-    import anthropic  # imported here so the checks below can be tested without it
-
+def ask_json(system: str, user: str, schema: dict) -> dict:
+    """One question to the local model. The reply is JSON in the shape of the schema."""
+    body = {
+        "model": MODEL,
+        "messages": [{"role": "system", "content": system}, {"role": "user", "content": user}],
+        "format": schema,
+        "think": False,
+        "stream": False,
+        "keep_alive": "30m",
+        "options": {"temperature": 0, "seed": 1, "num_ctx": 8192, "num_predict": 3000},
+    }
+    request = urllib.request.Request(
+        f"{OLLAMA}/api/chat", json.dumps(body).encode(), {"Content-Type": "application/json"})
     try:
-        # Finds ANTHROPIC_API_KEY (or an `ant auth login` profile) by itself.
-        client = anthropic.Anthropic(timeout=60, max_retries=1)
-        response = client.beta.messages.create(
-            model=MODEL,
-            max_tokens=8000,
-            system=SYSTEM,
-            output_config={"effort": "medium", "format": {"type": "json_schema", "schema": SCHEMA}},
-            # If a safety filter declines a story about a lost child, another model answers instead.
-            betas=["server-side-fallback-2026-07-01"],
-            fallbacks="default",
-            messages=[{"role": "user", "content": f"<story>\n{story}\n</story>"}],
-        )
-    except anthropic.RateLimitError as e:
-        raise ExtractionError("Too many people are using this right now. Please try again in a minute.") from e
-    except anthropic.APIConnectionError as e:
-        raise ExtractionError("We could not reach the AI service. Please try again.") from e
-    except (anthropic.AnthropicError, TypeError) as e:  # TypeError: no credentials found
-        print(f"llm.py: {type(e).__name__}", file=sys.stderr)  # never the story
-        raise ExtractionError("The AI service is not available right now. You can still add clues by hand.") from e
-
-    if response.stop_reason != "end_turn":
-        print(f"llm.py: stopped with {response.stop_reason}", file=sys.stderr)
+        with urllib.request.urlopen(request, timeout=TIMEOUT) as response:
+            reply = json.load(response)
+    except (OSError, ValueError) as e:  # not running, model not downloaded, too slow
+        print(f"llm.py: {type(e).__name__} {getattr(e, 'code', '')}", file=sys.stderr)  # never the story
+        raise ExtractionError("The AI is not available right now. You can still add clues by hand.") from e
+    if reply.get("done_reason") != "stop":
+        print(f"llm.py: stopped with {reply.get('done_reason')}", file=sys.stderr)
         raise ExtractionError("We could not read that story. Please try again, or add clues by hand.")
     try:
-        return json.loads("".join(b.text for b in response.content if b.type == "text"))
-    except json.JSONDecodeError as e:
-        raise ExtractionError("We could not read that story. Please try again.") from e
+        return json.loads(reply["message"]["content"])
+    except (KeyError, ValueError) as e:
+        raise ExtractionError("We could not read that story. Please try again, or add clues by hand.") from e
+
+
+def _ask_model(story: str) -> dict:
+    return ask_json(SYSTEM, f"<story>\n{story}\n</story>", SCHEMA)
 
 
 # ---------------------------------------------------------------- check 1: quotes are real

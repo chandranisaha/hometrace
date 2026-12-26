@@ -1,5 +1,7 @@
 """Checks on the model's output, tested without calling the model.  Run: pytest backend"""
 
+import json
+
 import pytest
 
 import llm
@@ -141,3 +143,51 @@ def test_bad_input_never_reaches_the_model(story, monkeypatch):
     monkeypatch.setattr(llm, "_ask_model", lambda s: pytest.fail("called the model"))
     with pytest.raises(llm.ExtractionError):
         llm.extract(story)
+
+
+class Reply:
+    def __init__(self, body):
+        self.body = body
+
+    def __enter__(self):
+        return self
+
+    def __exit__(self, *_):
+        pass
+
+    def read(self, *_):
+        return self.body.encode()
+
+
+def ollama_says(monkeypatch, body):
+    sent = {}
+
+    def urlopen(request, timeout):
+        sent.update(json.loads(request.data))
+        if isinstance(body, Exception):
+            raise body
+        return Reply(body)
+
+    monkeypatch.setattr(llm.urllib.request, "urlopen", urlopen)
+    return sent
+
+
+def test_reads_a_story_with_the_local_model(monkeypatch):
+    answer = raw(landmarks=[mark("dam", "We played near the dam"), mark("river", "by the river")])
+    sent = ollama_says(monkeypatch, json.dumps({"done_reason": "stop", "message": {"content": json.dumps(answer)}}))
+    clues = llm.extract(EN)["clues"]
+    assert [c["value"] for c in clues] == ["dam"]  # the river quote was invented
+    assert sent["format"] == llm.SCHEMA and EN in sent["messages"][1]["content"]
+
+
+@pytest.mark.parametrize("body", [
+    ConnectionRefusedError(),
+    TimeoutError(),
+    "not json",
+    json.dumps({"done_reason": "length", "message": {"content": "{}"}}),
+    json.dumps({"done_reason": "stop", "message": {"content": '{"names": ['}}),
+])
+def test_ai_problems_become_a_message_for_the_user(monkeypatch, body):
+    ollama_says(monkeypatch, body)
+    with pytest.raises(llm.ExtractionError, match="by hand"):
+        llm.extract(EN)

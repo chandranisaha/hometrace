@@ -88,7 +88,7 @@ flowchart LR
 | Part | Choice | Why |
 |---|---|---|
 | Backend | Python, FastAPI | Best libraries for map data and text matching |
-| Frontend | React, TypeScript, Vite, Leaflet | Quick to build; Leaflet needs no key |
+| Frontend | React, TypeScript, Vite, MapLibre | Quick to build; a tilted 3D satellite map that needs no key |
 | Data | One prepared file loaded into memory | No live map queries, so the demo cannot stall |
 | AI | One function in `backend/llm.py` that returns the clue format below | We can change provider without touching anything else |
 | Hosting | FastAPI also serves the built frontend | One deployment, one link |

@@ -1,10 +1,12 @@
 import { useEffect, useRef, useState } from 'react'
 import { extract, search } from './api'
-import ClueFile, { Help } from './ClueFile'
+import ClueFile from './ClueFile'
 import { append, movement, searchable } from './clues'
 import CluesStep from './CluesStep'
 import ResultsStep from './ResultsStep'
+import Landing from './Landing'
 import type { Sample } from './samples'
+import Scene from './Scene'
 import StoryStep from './StoryStep'
 import type { Clue, Place, SearchResult } from './types'
 
@@ -15,6 +17,7 @@ const message = (e: unknown) => (e instanceof Error ? e.message : 'Something wen
 
 export default function App() {
   const [step, setStep] = useState(0)
+  const [writing, setWriting] = useState(false) // the first step opens on the landing page
   const [story, setStory] = useState('')
   const [read, setRead] = useState<string | null>(null) // the story the clues came from
   const [clues, setClues] = useState<Clue[]>([])
@@ -116,16 +119,27 @@ export default function App() {
   const open = [true, read !== null, result !== null || step === 2, !!result?.results.length]
 
   return (
-    <>
+    <div className={`app step-${step}`}>
       <a className="skip" href="#main">Skip to content</a>
+      {step !== 2 && <Scene clear={step === 0 && !writing} />}
       <nav className="top" aria-label="Steps">
-        <button className="logo" onClick={() => go(0)}>
-          <img src="/icon.svg" alt="" width="28" height="28" /> HomeTrace
+        <button
+          className="logo"
+          disabled={reading}
+          onClick={() => {
+            setWriting(false)
+            go(0)
+          }}
+        >
+          <img src="/icon.svg" alt="" width="34" height="34" /> HomeTrace
         </button>
-        <ol>
+        <ol className="glass">
           {STEPS.map((s, i) => (
             <li key={s}>
-              <button disabled={!open[i] || reading} aria-current={i === step ? 'step' : undefined} onClick={() => go(i)}>
+              <button disabled={!open[i] || reading} aria-current={i === step && (i > 0 || writing) ? 'step' : undefined} onClick={() => {
+                  if (i === 0) setWriting(true)
+                  go(i)
+                }}>
                 {s}
               </button>
             </li>
@@ -133,14 +147,19 @@ export default function App() {
         </ol>
       </nav>
       <main id="main" tabIndex={-1}>
-        {step === 0 && (
+        {step === 0 && !writing && (
+          <Landing
+            onStart={() => setWriting(true)}
+            onSample={(s: Sample) => start(s.story, s.saved.clues, s.saved.follow_up, true)}
+          />
+        )}
+        {step === 0 && writing && (
           <StoryStep
             story={story}
             busy={reading}
             error={error}
             onStory={setStory}
             onRead={readStory}
-            onSample={(s: Sample) => start(s.story, s.saved.clues, s.saved.follow_up, true)}
             onByHand={() => start('', [], '', false)}
           />
         )}
@@ -174,14 +193,16 @@ export default function App() {
           />
         )}
         {step === 3 && result && <ClueFile story={story} clues={clues} result={result} rejected={rejected} />}
-        {step === 2 && <Help />}
       </main>
-      <footer>
-        <p>
-          HomeTrace does not search for people or match faces. Map data ©{' '}
-          <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>.
-        </p>
-      </footer>
-    </>
+      {step !== 2 && (
+        <footer>
+          <p>
+            HomeTrace does not search for people or match faces. Place data ©{' '}
+            <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>. The landscape is an
+            illustration made with AI.
+          </p>
+        </footer>
+      )}
+    </div>
   )
 }

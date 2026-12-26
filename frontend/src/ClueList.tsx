@@ -1,5 +1,6 @@
 import { useId, useState } from 'react'
 import { BY_HAND, TYPE_LABEL, append, describe, nice, remove, title } from './clues'
+import Icon from './Icon'
 import { KINDS, LANDMARKS, MODES, type Clue, type NameClue } from './types'
 
 const REGIONS = ['Madhya Pradesh', 'Maharashtra']
@@ -41,11 +42,11 @@ export default function ClueList(props: {
           ) : (
             <li
               key={clue.id}
-              className={`clue ${clue.certainty} ${props.active === clue.id ? 'active' : ''}`}
+              className={`clue ${clue.type} ${clue.certainty} ${props.active === clue.id ? 'active' : ''}`}
               onMouseEnter={() => props.onActive?.(clue.id)}
               onMouseLeave={() => props.onActive?.(null)}
             >
-              <span className={`type ${clue.type}`}>{TYPE_LABEL[clue.type]}</span>
+              <span className="type"><Icon name={clue.type} /> {TYPE_LABEL[clue.type]}</span>
               <div className="body">
                 <strong>{title(clue)}</strong>
                 <span className="meaning">{describe(clue, clues)}</span>
@@ -109,7 +110,7 @@ export default function ClueList(props: {
         </div>
       ) : (
         <button className="add" onClick={() => setAdding(BLANK.name)}>
-          Add a clue
+          <Icon name="plus" /> Add a clue
         </button>
       )}
     </div>

@@ -159,6 +159,11 @@ class NameIndex:
         """Best similarity (0 to 1) for each place, over all the names it has."""
         return np.maximum.reduceat(self._scores(heard), self.starts)
 
+    def spelled(self, name):
+        """Which places have a name with exactly this spelling."""
+        same = np.array(self.cleaned[:len(self.endings)]) == clean(name)
+        return np.logical_or.reduceat(same[self.to_cleaned], self.starts)
+
     def best_name(self, heard, place):
         start, end = self.starts[place], self.ends[place]
         return self.names[start + int(np.argmax(self._scores(heard)[start:end]))]

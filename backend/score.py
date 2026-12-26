@@ -313,6 +313,8 @@ class Search:
             if clean(idea["name"]) in said:
                 continue
             similarity = self.places.names.similarity(idea["name"])
+            # The AI knows the usual spelling, so its "Mhow" is not our "Mau".
+            similarity = similarity + self.places.names.spelled(idea["name"])
             if idea.get("state"):
                 similarity = np.where(self.places.state == idea["state"], similarity, 0)
             if similarity.max() < SUGGESTED_SIMILARITY:

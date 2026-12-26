@@ -68,3 +68,8 @@ def test_a_shared_ending_says_little():
 
 def test_nothing_to_match():
     assert similarity("123", "Pune") == 0
+
+
+def test_exact_spelling():
+    index = NameIndex([["Mau"], ["Dr. Ambedkar Nagar", "Mhow"], ["Pune"]])
+    assert index.spelled("Mhow").tolist() == [False, True, False]

@@ -70,6 +70,11 @@ def nearby_fit(km):
     return np.where(km < SAME_PLACE_KM, 0, fit)
 
 
+def name_fit(similarity):
+    """0 at the weakest similarity we accept, 1 for a perfect match."""
+    return np.clip((similarity - MIN_SIMILARITY) / (1 - MIN_SIMILARITY), 0, 1)
+
+
 def weight(clue):
     return UNSURE if clue.get("certainty") == "unsure" else 1.0
 
@@ -136,7 +141,7 @@ class Search:
                                    f"within {HOME_STATION_KM} km.")
             return "match", f"{self.stations.label(nearest[i])} sounds like \"{clue['value']}\""
 
-        return NAME_POINTS * best * weight(clue), explain
+        return NAME_POINTS * name_fit(best) * weight(clue), explain
 
     def _home_name(self, clue):
         if clue.get("kind") == "station":
@@ -145,7 +150,7 @@ class Search:
         if clue.get("kind") in HEARD_KINDS:
             same_kind = np.isin(self.places.kind, HEARD_KINDS[clue["kind"]])
             similarity = np.where(same_kind, similarity, OTHER_KIND * similarity)
-        points = np.where(similarity >= MIN_SIMILARITY, NAME_POINTS * similarity, 0) * weight(clue)
+        points = NAME_POINTS * name_fit(similarity) * weight(clue)
 
         def explain(i, shown):
             if similarity[i] < MIN_SIMILARITY:
@@ -187,7 +192,7 @@ class Search:
                 # An unsure travel clue counts half; the rest is what we would do without it.
                 fit = np.min([weight(t) * travel_fit(km, *travel_range(t))
                               + (1 - weight(t)) * fit for t in travels], axis=0)
-            value = similarity * fit
+            value = name_fit(similarity) * fit
             better = value > best
             best[better], chosen[better], km_to[better] = value[better], a, km[better]
         points = NAME_POINTS * best * weight(clue)

@@ -72,7 +72,7 @@ def test_home_kind_matters(search):
         reply = search.search([clue("a", "name", value="Tarwadi", role="home", kind=kind)])
         return proof(reply, "Tarwadi", "a")["points"]
     assert points("village") == points("unknown") == 40
-    assert points("town") == 34
+    assert points("town") == 28
 
 
 def test_home_station(search):

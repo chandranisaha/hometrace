@@ -44,6 +44,15 @@ ollama pull gemma4:31b
 
 On a smaller computer, use `gemma4:e4b` and set `HOMETRACE_MODEL=gemma4:e4b`. If Ollama runs on another machine, set `HOMETRACE_OLLAMA` to its address.
 
+**With Docker,** which builds the website and the API together:
+
+```bash
+docker build -t hometrace .
+docker run -p 8000:8000 hometrace
+```
+
+**To put it online,** `render.yaml` sets it up on [Render](https://render.com): choose New, then Blueprint, then this repo. The app fits in 512 MB of memory. The AI model doesn't, so it has to run on another machine.
+
 **Tests**
 
 ```bash

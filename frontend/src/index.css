@@ -172,6 +172,10 @@ mark.on { background: var(--black); color: #fff; }
 
 /* 3. Places */
 .map { background: #51663f; }
+/* The street map is pale, so the glass over it needs to be darker to stay readable. */
+:root:has(.map.street) { --tint: rgba(62, 78, 52, 0.88); }
+.street ~ .credits { color: var(--text); text-shadow: 0 0 4px #fff, 0 0 8px #fff; }
+.street .pin { box-shadow: 0 1px 6px rgba(0, 0, 0, 0.35); }
 .map .map-box { position: absolute; inset: 0; height: 100%; }
 #root .maplibregl-map { font: inherit; }
 .map-failed { position: absolute; inset: 40% var(--side) auto var(--rail); text-align: center; }

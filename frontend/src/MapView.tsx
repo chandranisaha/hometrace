@@ -86,6 +86,69 @@ const STYLE = {
         'line-width': ['interpolate', ['linear'], ['zoom'], 7, 0.8, 12, 2.2],
       },
     },
+    // The street map. Hidden until someone asks for it.
+    { id: 'street-paper', type: 'background', layout: { visibility: 'none' }, paint: { 'background-color': '#f1efe8' } },
+    {
+      id: 'street-green',
+      type: 'fill',
+      source: 'labels',
+      'source-layer': 'landcover',
+      filter: ['in', ['get', 'class'], ['literal', ['wood', 'grass']]],
+      layout: { visibility: 'none' },
+      paint: { 'fill-color': '#cfdfba', 'fill-opacity': 0.75 },
+    },
+    {
+      id: 'street-built',
+      type: 'fill',
+      source: 'labels',
+      'source-layer': 'landuse',
+      filter: ['==', ['get', 'class'], 'residential'],
+      layout: { visibility: 'none' },
+      paint: { 'fill-color': '#e2ddd3' },
+    },
+    { id: 'street-lakes', type: 'fill', source: 'labels', 'source-layer': 'water', layout: { visibility: 'none' }, paint: { 'fill-color': '#a9cbdc' } },
+    {
+      id: 'street-rivers',
+      type: 'line',
+      source: 'labels',
+      'source-layer': 'waterway',
+      layout: { visibility: 'none' },
+      paint: { 'line-color': '#8fbcd2', 'line-width': ['interpolate', ['linear'], ['zoom'], 7, 0.7, 13, 2.5] },
+    },
+    ...['edge', 'road'].map((part) => ({
+      id: `street-${part}`,
+      type: 'line',
+      source: 'labels',
+      'source-layer': 'transportation',
+      filter: ['in', ['get', 'class'], ['literal', ['motorway', 'trunk', 'primary', 'secondary', 'tertiary', 'minor', 'service', 'track']]],
+      layout: { visibility: 'none', 'line-cap': 'round', 'line-join': 'round' },
+      paint: {
+        'line-color': part === 'edge' ? '#b9b1a1' : ['match', ['get', 'class'], ['motorway', 'trunk'], '#f0b95c', 'primary', '#f8da8d', '#ffffff'],
+        'line-width': ['interpolate', ['linear'], ['zoom'],
+          5, ['match', ['get', 'class'], ['motorway', 'trunk'], 1, 0.4],
+          9, ['match', ['get', 'class'], ['motorway', 'trunk'], 2.2, 'primary', 1.6, 1],
+          13, ['match', ['get', 'class'], ['motorway', 'trunk'], 7, 'primary', 6, ['secondary', 'tertiary'], 4.5, 2.5]],
+        ...(part === 'edge' && { 'line-gap-width': 0.5, 'line-opacity': 0.8 }),
+      },
+    })),
+    {
+      id: 'street-rail',
+      type: 'line',
+      source: 'labels',
+      'source-layer': 'transportation',
+      filter: ['==', ['get', 'class'], 'rail'],
+      layout: { visibility: 'none' },
+      paint: { 'line-color': '#6d6a75', 'line-dasharray': [3, 1.5], 'line-width': ['interpolate', ['linear'], ['zoom'], 6, 0.8, 13, 2.2] },
+    },
+    {
+      id: 'street-names',
+      type: 'symbol',
+      source: 'labels',
+      'source-layer': 'transportation_name',
+      minzoom: 10,
+      layout: { visibility: 'none', 'symbol-placement': 'line', 'text-field': NAME, 'text-font': ['Noto Sans Regular'], 'text-size': 11 },
+      paint: { 'text-color': '#5b574f', 'text-halo-color': '#ffffff', 'text-halo-width': 1.2 },
+    },
     {
       id: 'towns',
       type: 'symbol',
@@ -102,6 +165,16 @@ const STYLE = {
     },
   ],
 } as unknown as StyleSpecification
+
+/** Swap between the satellite picture and a flat street map. The pins and town names stay. */
+function draw(m: GlMap, street: boolean) {
+  for (const { id } of m.getStyle().layers) {
+    if (id !== 'towns') m.setLayoutProperty(id, 'visibility', id.startsWith('street-') === street ? 'visible' : 'none')
+  }
+  m.setPaintProperty('towns', 'text-color', street ? '#2c2b30' : '#f3efe2')
+  m.setPaintProperty('towns', 'text-halo-color', street ? '#ffffff' : 'rgba(8,20,16,.85)')
+  m.setTerrain(street ? null : STYLE.terrain!)
+}
 
 /** Leave room for the panels that float over the map. */
 const wide = () => matchMedia('(min-width: 56rem)').matches
@@ -126,6 +199,8 @@ export default function MapView(props: {
   const latest = useRef(props)
   const [failed, setFailed] = useState(false)
   const [bearing, setBearing] = useState(-12)
+  const [street, setStreet] = useState(false)
+  const flat = useRef(false)
   useEffect(() => {
     latest.current = props
   })
@@ -159,6 +234,15 @@ export default function MapView(props: {
       known.clear()
     }
   }, [])
+
+  function toggleStreet() {
+    const m = map.current
+    if (!m?.getLayer('towns')) return // the map is still starting
+    flat.current = !street
+    setStreet(!street)
+    draw(m, !street)
+    m.easeTo({ pitch: street ? 50 : 0, bearing: street ? -12 : 0, duration: still() ? 0 : 700 })
+  }
 
   // Keep one marker per place, so they stay put while the ranks change.
   useEffect(() => {
@@ -199,9 +283,9 @@ export default function MapView(props: {
     if (!map.current || !places.length || props.visit) return
     const all = new LngLatBounds()
     places.forEach((p) => all.extend([p.lon, p.lat]))
-    const view = map.current.cameraForBounds(all, { padding: room(), maxZoom: 10, bearing: -12 })
+    const view = map.current.cameraForBounds(all, { padding: room(), maxZoom: 10, bearing: flat.current ? 0 : -12 })
     // The tilt spreads places out near the bottom of the screen, so stand back a little.
-    if (view) map.current.easeTo({ ...view, zoom: (view.zoom ?? 7) - 0.5, pitch: 50, duration: still() ? 0 : 2200 })
+    if (view) map.current.easeTo({ ...view, zoom: (view.zoom ?? 7) - 0.5, pitch: flat.current ? 0 : 50, duration: still() ? 0 : 2200 })
   }, [set, props.visit])
 
   useEffect(() => {
@@ -211,8 +295,8 @@ export default function MapView(props: {
     map.current.flyTo({
       center: [p.lon, p.lat],
       zoom: 11.8,
-      pitch: 62,
-      bearing: 18,
+      pitch: flat.current ? 0 : 62,
+      bearing: flat.current ? 0 : 18,
       offset: [(left - right) / 2, (top - bottom) / 2],
       duration: still() ? 0 : 2400,
     })
@@ -220,7 +304,7 @@ export default function MapView(props: {
 
   return (
     <>
-    <div className="map torn">
+    <div className={`map torn ${street ? 'street' : ''}`}>
       <div ref={box} className="map-box" role="region" aria-label="Map of possible matches" />
     </div>
     <div className="compass">
@@ -237,6 +321,7 @@ export default function MapView(props: {
           Place {i + 1}
         </button>
       ))}
+      <button className="tint" aria-pressed={street} onClick={toggleStreet}>Street map</button>
     </div>
       <p className="credits">
         © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>,{' '}

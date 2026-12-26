@@ -67,6 +67,21 @@ def test_home_name_uses_old_names(search):
     assert "Poona sounds like" in proof(reply, "Pune", "a")["detail"]
 
 
+def test_home_kind_matters(search):
+    def points(kind):
+        reply = search.search([clue("a", "name", value="Tarwadi", role="home", kind=kind)])
+        return proof(reply, "Tarwadi", "a")["points"]
+    assert points("village") == points("unknown") == 40
+    assert points("town") == 34
+
+
+def test_home_station(search):
+    reply = search.search([clue("a", "name", value="Berampur", role="home", kind="station")])
+    assert reply["results"][0]["name"] == "Burhanpur"
+    assert proof(reply, "Burhanpur", "a")["detail"] == 'Burhanpur station sounds like "Berampur"'
+    assert proof(reply, "Pune", "a")["status"] == "unknown"
+
+
 def test_landmark_and_missing_map_data(search):
     reply = search.search([clue("a", "landmark", value="dam")])
     assert reply["results"][0]["name"] == "Burhanpur"

@@ -27,8 +27,12 @@ NO_TRAVEL_KM = (30, 150)  # with no travel clue: full points up to 30 km, none f
 SAME_PLACE_KM = 3       # "another place" cannot be the home itself
 SPACING_KM = 3          # ten results should not be ten corners of one town
 
+OTHER_KIND = 0.85       # "a town called X" also matches villages, but less strongly
+HOME_STATION_KM = 5     # "our station was X" points to places this close to it
 RESULTS = 10
 KIND_ORDER = {"city": 0, "town": 1, "village": 2, "suburb": 3, "neighbourhood": 4, "hamlet": 5}
+HEARD_KINDS = {"town": ("city", "town"), "village": ("village", "hamlet"),
+               "neighbourhood": ("suburb", "neighbourhood")}
 LANDMARK_WORDS = {"water_tower": "water tower", "police": "police station",
                   "station": "railway station"}
 STATES = {"mp": "madhya pradesh", "mh": "maharashtra"}
@@ -115,8 +119,31 @@ class Search:
 
     # Each clue method returns points for every place and a function that explains one place.
 
+    def _home_station(self, clue):
+        """The home is near a station with this name."""
+        similarity = self.stations.names.similarity(clue["value"])
+        best, nearest = np.zeros(self.count), np.full(self.count, -1)
+        for row in np.argsort(-similarity, kind="stable")[:BEST_MATCHES]:
+            km = distance_km(self.stations.lat[row], self.stations.lon[row],
+                             self.places.lat, self.places.lon)
+            better = (km <= HOME_STATION_KM) & (similarity[row] > np.maximum(best, MIN_SIMILARITY))
+            best[better], nearest[better] = similarity[row], row
+
+        def explain(i, shown):
+            if nearest[i] < 0:
+                return "unknown", (f"No station that sounds like \"{clue['value']}\" is on the map "
+                                   f"within {HOME_STATION_KM} km.")
+            return "match", f"{self.stations.label(nearest[i])} sounds like \"{clue['value']}\""
+
+        return NAME_POINTS * best * weight(clue), explain
+
     def _home_name(self, clue):
+        if clue.get("kind") == "station":
+            return self._home_station(clue)
         similarity = self.places.names.similarity(clue["value"])
+        if clue.get("kind") in HEARD_KINDS:
+            same_kind = np.isin(self.places.kind, HEARD_KINDS[clue["kind"]])
+            similarity = np.where(same_kind, similarity, OTHER_KIND * similarity)
         points = np.where(similarity >= MIN_SIMILARITY, NAME_POINTS * similarity, 0) * weight(clue)
 
         def explain(i, shown):

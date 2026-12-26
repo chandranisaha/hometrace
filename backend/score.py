@@ -28,9 +28,13 @@ NO_TRAVEL = 0.5         # and only half the points, because people also name pla
 SAME_PLACE_KM = 3       # "another place" cannot be the home itself
 SPACING_KM = 3          # ten results should not be ten corners of one town
 
+SUGGESTED_FIRST, SUGGESTED_LAST = 40, 15  # points for the AI's first and tenth idea
+SUGGESTED_SIMILARITY = 0.95  # its spelling has to be nearly the one on the map
+
 OTHER_KIND = 0.85       # "a town called X" also matches villages, but less strongly
 HOME_STATION_KM = 5     # "our station was X" points to places this close to it
 RESULTS = 10
+SUGGESTION = "suggestion"  # the clue_id on evidence that comes from the AI's own ideas
 KIND_ORDER = {"city": 0, "town": 1, "village": 2, "suburb": 3, "neighbourhood": 4, "hamlet": 5}
 HEARD_KINDS = {"town": ("city", "town"), "village": ("village", "hamlet"),
                "neighbourhood": ("suburb", "neighbourhood")}
@@ -298,8 +302,30 @@ class Search:
         exact = sum(points.values(), nothing)
         return {k: np.rint(p).astype(int) for k, p in points.items()}, explain, exact
 
-    def search(self, clues, rejected=()):
+    def _find_suggestions(self, suggestions, exact):
+        """Where the AI's ideas are on the map: {row: points}. Ideas we cannot find are dropped."""
+        found = {}
+        for order, idea in enumerate(suggestions[:RESULTS]):
+            similarity = self.places.names.similarity(idea["name"])
+            if idea.get("state"):
+                similarity = np.where(self.places.state == idea["state"], similarity, 0)
+            if similarity.max() < SUGGESTED_SIMILARITY:
+                continue
+            # Of several places with this name, take a town first, then the one the clues like best.
+            same = np.flatnonzero(similarity >= similarity.max() - 0.02)
+            size = np.minimum(self.kind_order[same], KIND_ORDER["village"])
+            row = int(same[np.lexsort((-exact[same], size))[0]])
+            step = (SUGGESTED_FIRST - SUGGESTED_LAST) / (RESULTS - 1)
+            found.setdefault(row, round(SUGGESTED_FIRST - step * order))
+        return found
+
+    def search(self, clues, rejected=(), suggestions=()):
         points, explain, exact = self._score(clues)
+        ideas = self._find_suggestions(suggestions, exact)
+        if ideas:
+            bonus = np.zeros(self.count, dtype=int)
+            bonus[list(ideas)] = list(ideas.values())
+            points[SUGGESTION], exact = bonus, exact + bonus
         score = np.maximum(0, sum(points.values(), np.zeros(self.count, dtype=int)))
         rejected = set(rejected)
         allowed = np.array([place not in rejected for place in self.places.id])
@@ -323,6 +349,11 @@ class Search:
         for i in picked:
             name, local = display_names(p.raw_names[i])
             evidence = []
+            if i in ideas:
+                supported = any(points[c["id"]][i] > 0 for c in clues if c["id"] in points)
+                evidence.append({"clue_id": SUGGESTION, "status": "match", "points": ideas[i],
+                                 "detail": "The AI suggested this place from the whole story." if supported
+                                 else "Only the AI suggested this place. No clue on the map supports it yet."})
             for c in clues:
                 if c["id"] in points:
                     got = int(points[c["id"]][i])

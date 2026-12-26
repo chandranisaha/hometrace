@@ -4,7 +4,7 @@ import json
 
 import pytest
 
-from score import LANDMARK_CAP, NAME_POINTS, Search, travel_fit, travel_range
+from score import LANDMARK_CAP, NAME_POINTS, SUGGESTED_FIRST, Search, travel_fit, travel_range
 
 PLACES = [  # id, kind, state, lat, lon, names, km to dam, km to temple
     ("n1", "town", "Madhya Pradesh", 21.82, 76.35, {"name": "Khandwa", "name:hi": "खंडवा"}, 40, 1),
@@ -142,3 +142,34 @@ def test_travel_fades():
     assert travel_fit(80, low, high) == 1
     assert 0 < travel_fit(150, low, high) < 1
     assert travel_fit(400, low, high) == 0
+
+
+def idea(name, state=None):
+    return {"name": name, "state": state}
+
+
+def test_suggestions_are_checked_on_the_map(search):
+    ideas = [idea("Khandwa"), idea("Atlantis"), idea("Pune", "Madhya Pradesh")]
+    reply = search.search([clue("c1", "landmark", value="dam")], suggestions=ideas)
+    found = proof(reply, "Khandwa", "suggestion")
+    assert found["points"] == SUGGESTED_FIRST and "Only the AI" in found["detail"]
+    for r in reply["results"]:  # one is not on the map, the other is in the wrong state
+        assert r["name"] == "Khandwa" or all(e["clue_id"] != "suggestion" for e in r["evidence"])
+        assert r["score"] == max(0, sum(e["points"] for e in r["evidence"]))
+
+
+def test_suggestion_with_support_from_a_clue(search):
+    reply = search.search([clue("c1", "landmark", value="dam")], suggestions=[idea("Burhanpur")])
+    assert "whole story" in proof(reply, "Burhanpur", "suggestion")["detail"]
+    assert reply["results"][0]["name"] == "Burhanpur"
+
+
+def test_suggestions_work_without_other_clues(search):
+    reply = search.search([clue("c1", "note", value="Mangoes")], suggestions=[idea("Pune")])
+    assert reply["results"][0]["name"] == "Pune"
+
+
+def test_places_named_without_a_journey_count_half(search):
+    far = clue("c1", "name", value="Khandwa", role="other_place", kind="town")
+    points = [e["points"] for r in search.search([far])["results"] for e in r["evidence"]]
+    assert 0 < max(points) <= NAME_POINTS / 2

@@ -7,6 +7,12 @@ import type { Clue, Evidence, Place, SearchResult, Status } from './types'
 const ICON: Record<Status, string> = { match: '✓', conflict: '✕', unknown: '?' }
 const WORD: Record<Status, string> = { match: 'Fits', conflict: 'Does not fit', unknown: 'Unknown' }
 const ORDER: Status[] = ['match', 'conflict', 'unknown']
+/** The parts of a score, in the order they are drawn. Travel is counted in the name it belongs to. */
+const PARTS = [
+  ['name', 'Names'],
+  ['landmark', 'Nearby'],
+  ['region', 'State'],
+] as const
 
 export default function ResultsStep(props: {
   clues: Clue[]
@@ -43,6 +49,12 @@ export default function ResultsStep(props: {
         </p>
       </header>
 
+      <details className="change" open={wide}>
+        <summary>Change your clues</summary>
+        <p className="small">The list updates as soon as you change something.</p>
+        <ClueList clues={props.clues} onChange={props.onClues} />
+      </details>
+
       <div className="results">
         <div className="list-side">
           <section aria-label="Possible matches" aria-busy={props.busy}>
@@ -50,6 +62,13 @@ export default function ResultsStep(props: {
             <p className="small">
               Points show how well a place fits your clues. They are not a chance or a percentage.
             </p>
+            {places.length > 0 && (
+              <p className="key">
+                {PARTS.map(([type, label]) => (
+                  <span key={type} className={type}>{label}</span>
+                ))}
+              </p>
+            )}
             {props.error && (
               <p className="error" role="alert">
                 {props.error} <button className="quiet" onClick={props.onRetry}>Try again</button>
@@ -62,6 +81,7 @@ export default function ResultsStep(props: {
                   key={p.place_id}
                   place={p}
                   rank={i + 1}
+                  full={Math.max(100, places[0].score)}
                   moved={props.moved.get(p.place_id)}
                   clues={props.clues}
                   selected={selected === p.place_id}
@@ -93,11 +113,6 @@ export default function ResultsStep(props: {
         </div>
         <div className="map-side">
           <MapView places={places} selected={selected} onSelect={(id) => pick(id, 'map')} />
-          <details className="change" open={wide}>
-            <summary>Change your clues</summary>
-            <p className="small">The list updates as soon as you change something.</p>
-            <ClueList clues={props.clues} onChange={props.onClues} />
-          </details>
         </div>
       </div>
     </div>
@@ -107,6 +122,7 @@ export default function ResultsStep(props: {
 function Card(props: {
   place: Place
   rank: number
+  full: number // the score that would fill the bar
   moved: number | null | undefined
   clues: Clue[]
   selected: boolean
@@ -116,6 +132,7 @@ function Card(props: {
   const { place: p, moved } = props
   const clue = (e: Evidence) => props.clues.find((c) => c.id === e.clue_id)
   const shown = p.evidence.filter((e) => clue(e) && clue(e)!.type !== 'note')
+  const sum = (type: string) => shown.reduce((n, e) => (clue(e)!.type === type ? n + e.points : n), 0)
   const count = (s: Status) => shown.filter((e) => e.status === s).length
 
   return (
@@ -138,9 +155,11 @@ function Card(props: {
       </button>
       <div className="score">
         <span className="bar" aria-hidden="true">
-          <i style={{ width: `${Math.max(0, Math.min(100, p.score))}%` }} />
+          {PARTS.map(([type]) => (
+            <i key={type} className={type} style={{ width: `${(Math.max(0, sum(type)) / props.full) * 100}%` }} />
+          ))}
         </span>
-        <span>{Math.round(p.score)} points</span>
+        <span className="total"><b>{Math.round(p.score)}</b> points</span>
         <span className="tally">
           {ORDER.filter(count).map((s) => (
             <span key={s} className={s}>

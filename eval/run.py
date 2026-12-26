@@ -70,7 +70,7 @@ class Replies:
         key = f"{kind}:{MODEL}:{hashlib.sha256(story.encode()).hexdigest()[:16]}"
         if key not in self.saved:
             self.saved[key] = ask(story)
-            self.path.write_text(json.dumps(self.saved, ensure_ascii=False, indent=1), "utf-8")
+            self.path.write_text(json.dumps(self.saved, ensure_ascii=False, indent=1), "utf-8", newline="\n")
         return self.saved[key]
 
 
@@ -157,8 +157,8 @@ def main():
         print(s["id"], answer["name"], ranks)
 
     (args.folder / "results.json").write_text(
-        json.dumps(rows, ensure_ascii=False, indent=1), "utf-8")
-    (args.folder / "results.md").write_text(table(rows), "utf-8")
+        json.dumps(rows, ensure_ascii=False, indent=1), "utf-8", newline="\n")
+    (args.folder / "results.md").write_text(table(rows), "utf-8", newline="\n")
     print("\n" + table(rows))
 
 

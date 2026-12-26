@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import Scene from './Scene'
 import { SAMPLES, type Sample } from './samples'
 
 const MAX = 5000
@@ -16,6 +17,7 @@ export default function StoryStep(props: {
   const empty = !props.story.trim()
   return (
     <div className="story-step">
+      <div className="hero">
       <section className="tell">
         <h1>What do you remember about home?</h1>
         <p className="lead">
@@ -70,26 +72,34 @@ export default function StoryStep(props: {
         </ul>
       </section>
 
-      <aside className="why" aria-label="Why names are hard">
-        <div className="heard">
-          <span>What a five-year-old remembered</span>
-          <b>“Berampur”</b>
+        <div className="picture">
+          <Scene />
+          <div className="board big" aria-hidden="true">
+            <span lang="hi">बुरहानपुर</span>
+            <b>Burhanpur</b>
+          </div>
         </div>
-        <div className="board big">
-          <span lang="hi">बुरहानपुर</span>
-          <b>Burhanpur</b>
+      </div>
+
+      <section className="why">
+        <h2>
+          He remembered “Berampur”. <br />
+          The board said Burhanpur.
+        </h2>
+        <div>
+          <p>
+            Saroo Brierley was lost on a train at five. He spent years searching satellite maps by hand for the station he
+            remembered, because the name he knew was not quite the name on the board.{' '}
+            <a href="https://blog.google/products/earth/a-long-way-home-with-help-from-google/" target="_blank" rel="noreferrer">
+              Read his story
+            </a>
+          </p>
+          <p>
+            HomeTrace searches by sound, by distance and by what was nearby. It shows its reasons for every place, and you
+            can change any clue and watch the list change with it.
+          </p>
         </div>
-        <p>
-          Saroo Brierley was lost on a train at five. He spent years searching satellite maps by hand for the station he
-          remembered, because the name he knew was not quite the name on the board.
-        </p>
-        <p>
-          HomeTrace searches by sound, by distance and by what was nearby, and shows its reasons for every place.{' '}
-          <a href="https://blog.google/products/earth/a-long-way-home-with-help-from-google/" target="_blank" rel="noreferrer">
-            Read his story
-          </a>
-        </p>
-      </aside>
+      </section>
     </div>
   )
 }

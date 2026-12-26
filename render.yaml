@@ -1,0 +1,14 @@
+# Hosting on Render: New > Blueprint > choose this repo. It builds the Dockerfile.
+services:
+  - type: web
+    name: hometrace
+    runtime: docker
+    plan: free
+    region: singapore
+    healthCheckPath: /
+    envVars:
+      # Address of the computer that runs Ollama. Without it, everything works except reading new stories.
+      - key: HOMETRACE_OLLAMA
+        sync: false
+      - key: HOMETRACE_MODEL
+        value: gemma4:31b

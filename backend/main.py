@@ -64,12 +64,18 @@ AnyClue = Annotated[NameClue | LandmarkClue | TravelClue | RegionClue | NoteClue
                     Field(discriminator="type")]
 
 
+class Idea(BaseModel):
+    name: Annotated[str, Field(min_length=1, max_length=100)]
+    state: Literal["Madhya Pradesh", "Maharashtra"] | None = None
+
+
 class SearchRequest(BaseModel):
     clues: Annotated[list[AnyClue], Field(max_length=40)]
     rejected: Annotated[list[Id], Field(max_length=500)] = []
+    suggestions: Annotated[list[Idea], Field(max_length=10)] = []  # from /api/suggest, best first
 
 
-class ExtractRequest(BaseModel):
+class StoryRequest(BaseModel):
     story: str
 
 
@@ -99,7 +105,7 @@ class Limit:
                 self.seen[key].append(now)
 
 
-extract_limit = Limit(10, 600, everyone=100)
+extract_limit = Limit(20, 600, everyone=200)  # one story is two requests: clues, then suggestions
 reading = BoundedSemaphore(3)  # a story can take minutes, and must not hold up searches
 search_limit = Limit(120, 60)
 
@@ -120,15 +126,15 @@ async def bad_request(request, error):
     return JSONResponse({"detail": problems}, status_code=422)
 
 
-@app.post("/api/extract")
-def extract_clues(body: ExtractRequest, request: Request):
+def ask_model(task, body: StoryRequest, request: Request):
+    """Run one of the functions in llm.py on a story."""
     story = body.story.strip()
     if not story:
         raise HTTPException(422, "Please write a story first.")
     if len(story) > MAX_STORY:
         raise HTTPException(413, f"Please keep the story under {MAX_STORY} characters.")
     try:
-        from llm import ExtractionError, extract
+        import llm
     except ModuleNotFoundError as error:
         if error.name != "llm":
             raise
@@ -137,15 +143,26 @@ def extract_clues(body: ExtractRequest, request: Request):
     if not reading.acquire(blocking=False):
         raise HTTPException(503, "Other stories are being read right now. Please try again in a minute.")
     try:
-        return extract(story)
-    except ExtractionError as error:  # written for the person using the site
+        return getattr(llm, task)(story)
+    except llm.ExtractionError as error:  # written for the person using the site
         raise HTTPException(502, str(error)) from None
     except Exception as error:
         # Only the type: the message could contain part of the story.
-        print(f"extract failed: {type(error).__name__}")
+        print(f"{task} failed: {type(error).__name__}")
         raise HTTPException(502, "Could not read the story just now. Please try again.") from None
     finally:
         reading.release()
+
+
+@app.post("/api/extract")
+def extract_clues(body: StoryRequest, request: Request):
+    return ask_model("extract", body, request)
+
+
+@app.post("/api/suggest")
+def suggest_places(body: StoryRequest, request: Request):
+    """Places the AI can think of. Send them to /api/search, which checks them on the map."""
+    return {"suggestions": ask_model("suggest", body, request)}
 
 
 @app.post("/api/search")
@@ -154,7 +171,8 @@ def search_places(body: SearchRequest, request: Request):
     clues = [c.model_dump() for c in body.clues]
     if len({c["id"] for c in clues}) != len(clues):
         raise HTTPException(422, "Each clue needs its own id.")
-    return request.app.state.search.search(clues, body.rejected)
+    return request.app.state.search.search(
+        clues, body.rejected, [s.model_dump() for s in body.suggestions])
 
 
 if SITE.is_dir():

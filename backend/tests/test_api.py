@@ -78,8 +78,8 @@ def test_story_limits(client, monkeypatch):
     monkeypatch.setitem(sys.modules, "llm", fake_llm(lambda story: example("extract")))
     assert client.post("/api/extract", json={"story": "a" * 5001}).status_code == 413
     assert client.post("/api/extract", json={"story": "  "}).status_code == 422
-    codes = [client.post("/api/extract", json={"story": "a"}).status_code for _ in range(11)]
-    assert codes == [200] * 10 + [429]
+    codes = [client.post("/api/extract", json={"story": "a"}).status_code for _ in range(21)]
+    assert codes == [200] * 20 + [429]
 
 
 def test_bad_clue_is_refused_without_repeating_it(client):
@@ -97,3 +97,12 @@ def test_only_a_few_stories_are_read_at_once(client, monkeypatch):
         assert client.post("/api/search", json={"clues": []}).status_code == 200
     for _ in range(2):  # the place is given back each time
         assert client.post("/api/extract", json={"story": "a"}).status_code == 200
+
+
+def test_suggest_then_search(client, monkeypatch):
+    llm = fake_llm(None)
+    llm.suggest = lambda story: [{"name": "Nagpur", "state": "Maharashtra"}]
+    monkeypatch.setitem(sys.modules, "llm", llm)
+    ideas = client.post("/api/suggest", json={"story": "a big city"}).json()["suggestions"]
+    reply = client.post("/api/search", json={"clues": [], "suggestions": ideas}).json()
+    assert reply["results"][0]["name"] == "Nagpur"

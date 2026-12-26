@@ -147,7 +147,7 @@ mark.on { background: var(--board); color: #111; text-decoration-color: transpar
 .change { background: var(--coach); color: #fff; padding: 0.9rem var(--gutter) 1rem; }
 .change summary { font: 750 1.25rem/1.4 var(--display); }
 .change > .small { color: #f1d9d7; }
-.change .clues { margin-top: 0.8rem; display: flex; flex-wrap: wrap; gap: 0.7rem; align-items: stretch; }
+.change .clues { margin-top: 0.8rem; display: flex; flex-wrap: wrap; gap: 0.7rem; align-items: flex-start; }
 .change .clues > ul { display: contents; }
 .change .clue, .change .clues li:first-child { display: flex; flex-direction: column; justify-content: space-between; gap: 0.3rem; flex: 1 1 11rem; max-width: 20rem; padding: 0.6rem 0.8rem; border: 1.5px solid #a86a6c; border-radius: 6px; }
 .change .clue.note, .change .clue:not(.open) :is(q, .meaning, .type) { display: none; }

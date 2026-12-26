@@ -28,7 +28,13 @@ pip install -r backend/requirements.txt
 uvicorn main:app --app-dir backend --reload
 ```
 
-The API is then at http://localhost:8000, and its docs are at http://localhost:8000/docs. If `frontend/dist` exists, the website is served from the same address.
+That starts the API at http://localhost:8000, with its docs at http://localhost:8000/docs. To see the website at the same address, build it first (needs Node 24), then start the server again:
+
+```bash
+cd frontend
+npm ci
+npm run build
+```
 
 Reading stories needs [Ollama](https://ollama.com) and an open model. No API key is needed, and searching works without it.
 

@@ -1,0 +1,79 @@
+[
+ {
+  "id": "f1",
+  "source": "published memoir",
+  "answer": "Shrigonda, Ahilyanagar",
+  "ranks": {
+   "Plain spelling": 1,
+   "Asking the AI": null,
+   "HomeTrace, clues only": null,
+   "HomeTrace": null
+  }
+ },
+ {
+  "id": "f2",
+  "source": "family account",
+  "answer": "Mandla",
+  "ranks": {
+   "Plain spelling": null,
+   "Asking the AI": null,
+   "HomeTrace, clues only": null,
+   "HomeTrace": null
+  }
+ },
+ {
+  "id": "f3",
+  "source": "published memoir",
+  "answer": "Achalpura, Mihona tehsil, Bhind",
+  "ranks": {
+   "Plain spelling": 1,
+   "Asking the AI": null,
+   "HomeTrace, clues only": 1,
+   "HomeTrace": 1
+  }
+ },
+ {
+  "id": "f4",
+  "source": "published memoir",
+  "answer": "Rahimatpur, Koregaon taluka, Satara",
+  "ranks": {
+   "Plain spelling": 2,
+   "Asking the AI": null,
+   "HomeTrace, clues only": null,
+   "HomeTrace": null
+  }
+ },
+ {
+  "id": "f5",
+  "source": "published memoir",
+  "answer": "Chandanapuri, Sangamner taluka, Ahilyanagar (placed at its health centre)",
+  "ranks": {
+   "Plain spelling": null,
+   "Asking the AI": 2,
+   "HomeTrace, clues only": null,
+   "HomeTrace": 3
+  }
+ },
+ {
+  "id": "f6",
+  "source": "published memoir",
+  "answer": "Umarkhed, Yavatmal",
+  "ranks": {
+   "Plain spelling": 1,
+   "Asking the AI": null,
+   "HomeTrace, clues only": null,
+   "HomeTrace": 1
+  }
+ },
+ {
+  "id": "f7",
+  "source": "published memoir",
+  "answer": "Harihareshwar, Shrivardhan taluka, Raigad",
+  "ranks": {
+   "Plain spelling": 2,
+   "Asking the AI": 1,
+   "HomeTrace, clues only": null,
+   "HomeTrace": 1
+  }
+ }
+]

@@ -1,0 +1,1181 @@
+{
+ "clues:gemma4:31b:d9e31a8ce05a34f7": [
+  {
+   "id": "c1",
+   "type": "name",
+   "value": "Shigonda",
+   "role": "home",
+   "kind": "village",
+   "certainty": "unsure",
+   "quote": "जगह का नाम शिगोंदा जैसा था"
+  },
+  {
+   "id": "c2",
+   "type": "landmark",
+   "value": "river",
+   "certainty": "sure",
+   "quote": "गाँव के बाहर नदी के उस पार"
+  },
+  {
+   "id": "c3",
+   "type": "note",
+   "value": "Lived in a government bungalow across the river, then in a rented upper floor house in the village",
+   "certainty": "sure",
+   "quote": "सरकारी बंगले में रहते थे, फिर गाँव में ऊपर की मंज़िल पर किराए के घर में"
+  },
+  {
+   "id": "c4",
+   "type": "note",
+   "value": "River water was clear and seeped through sand",
+   "certainty": "sure",
+   "quote": "नदी का पानी साफ़ था और रेत में से पानी निकलता था"
+  },
+  {
+   "id": "c5",
+   "type": "note",
+   "value": "No electricity, used kerosene lamps",
+   "certainty": "sure",
+   "quote": "बिजली नहीं थी, मिट्टी के तेल के लैंप जलते थे"
+  },
+  {
+   "id": "c6",
+   "type": "note",
+   "value": "Travelled to the station by tonga",
+   "certainty": "sure",
+   "quote": "स्टेशन ताँगे से जाते थे"
+  },
+  {
+   "id": "c7",
+   "type": "landmark",
+   "value": "mosque",
+   "certainty": "sure",
+   "quote": "एक मस्जिद थी जहाँ सुबह-सुबह"
+  },
+  {
+   "id": "c8",
+   "type": "note",
+   "value": "A faqir used to visit the mosque early in the morning",
+   "certainty": "sure",
+   "quote": "मस्जिद थी जहाँ सुबह-सुबह एक फ़क़ीर आता था"
+  },
+  {
+   "id": "c9",
+   "type": "note",
+   "value": "Father was often away on tours",
+   "certainty": "sure",
+   "quote": "पिताजी अक्सर दौरे पर रहते थे"
+  }
+ ],
+ "guesses:gemma4:31b:d9e31a8ce05a34f7": [
+  {
+   "name": "Seoni",
+   "state": "Madhya Pradesh",
+   "lat": 22.34,
+   "lon": 79.65
+  },
+  {
+   "name": "Shegaon",
+   "state": "Maharashtra",
+   "lat": 21.15,
+   "lon": 76.33
+  },
+  {
+   "name": "Sindewala/Sindon",
+   "state": "Madhya Pradesh",
+   "lat": 23.45,
+   "lon": 78.12
+  },
+  {
+   "name": "Shigaon",
+   "state": "Maharashtra",
+   "lat": 19.21,
+   "lon": 75.15
+  },
+  {
+   "name": "Sironj",
+   "state": "Madhya Pradesh",
+   "lat": 23.48,
+   "lon": 77.65
+  },
+  {
+   "name": "Sihora",
+   "state": "Madhya Pradesh",
+   "lat": 23.15,
+   "lon": 80.12
+  },
+  {
+   "name": "Sangamner",
+   "state": "Maharashtra",
+   "lat": 19.47,
+   "lon": 74.21
+  },
+  {
+   "name": "Sironj/Sironja",
+   "state": "Madhya Pradesh",
+   "lat": 23.5,
+   "lon": 77.68
+  },
+  {
+   "name": "Shahjahanpur (MP)",
+   "state": "Madhya Pradesh",
+   "lat": 24.12,
+   "lon": 79.35
+  },
+  {
+   "name": "Sinnar",
+   "state": "Maharashtra",
+   "lat": 19.86,
+   "lon": 73.93
+  }
+ ],
+ "suggestions:gemma4:31b:d9e31a8ce05a34f7": [
+  {
+   "name": "Shigonda",
+   "state": "Maharashtra"
+  },
+  {
+   "name": "Sindkheda",
+   "state": "Maharashtra"
+  },
+  {
+   "name": "Shegaon",
+   "state": "Maharashtra"
+  },
+  {
+   "name": "Sironj",
+   "state": "Madhya Pradesh"
+  },
+  {
+   "name": "Shindkheda",
+   "state": "Maharashtra"
+  },
+  {
+   "name": "Sindhulgaon",
+   "state": "Maharashtra"
+  },
+  {
+   "name": "Sigonda",
+   "state": "Maharashtra"
+  },
+  {
+   "name": "Shigaon",
+   "state": "Maharashtra"
+  },
+  {
+   "name": "Sindewala",
+   "state": "Madhya Pradesh"
+  }
+ ],
+ "clues:gemma4:31b:1ea3bdb259d6fabf": [
+  {
+   "id": "c1",
+   "type": "landmark",
+   "value": "river",
+   "certainty": "sure",
+   "quote": "The Narmada river went around it on three sides"
+  },
+  {
+   "id": "c2",
+   "type": "note",
+   "value": "Narmada river mentioned as boundary",
+   "certainty": "sure",
+   "quote": "The Narmada river went around it on three sides"
+  },
+  {
+   "id": "c3",
+   "type": "note",
+   "value": "Family house was large and elevated",
+   "certainty": "sure",
+   "quote": "Our family house was big and stood on a high mound of earth"
+  },
+  {
+   "id": "c4",
+   "type": "note",
+   "value": "stood on a high mound of earth",
+   "certainty": "sure",
+   "quote": "stood on a high mound of earth"
+  },
+  {
+   "id": "c5",
+   "type": "note",
+   "value": "History of a major flood where the house served as a refuge",
+   "certainty": "sure",
+   "quote": "once there was a very big flood and they broke the walls"
+  }
+ ],
+ "guesses:gemma4:31b:1ea3bdb259d6fabf": [
+  {
+   "name": "Omkareshwar",
+   "state": "Madhya Pradesh",
+   "lat": 22.254,
+   "lon": 75.86
+  },
+  {
+   "name": "Maheshwar",
+   "state": "Madhya Pradesh",
+   "lat": 22.16,
+   "lon": 75.43
+  },
+  {
+   "name": "Hoshangabad (Narmadapuram)",
+   "state": "Madhya Pradesh",
+   "lat": 22.86,
+   "lon": 78.36
+  },
+  {
+   "name": "Jabalpur",
+   "state": "Madhya Pradesh",
+   "lat": 22.77,
+   "lon": 79.93
+  },
+  {
+   "name": "Mandu",
+   "state": "Madhya Pradesh",
+   "lat": 22.35,
+   "lon": 75.38
+  },
+  {
+   "name": "Burhanpur",
+   "state": "Madhya Pradesh",
+   "lat": 21.31,
+   "lon": 76.22
+  },
+  {
+   "name": "Amarkantak",
+   "state": "Madhya Pradesh",
+   "lat": 23.73,
+   "lon": 81.53
+  },
+  {
+   "name": "Indore",
+   "state": "Madhya Pradesh",
+   "lat": 22.71,
+   "lon": 75.85
+  },
+  {
+   "name": " Khandwa",
+   "state": "Madhya Pradesh",
+   "lat": 22.04,
+   "lon": 76.35
+  },
+  {
+   "name": "Nasik",
+   "state": "Maharashtra",
+   "lat": 19.99,
+   "lon": 73.78
+  }
+ ],
+ "suggestions:gemma4:31b:1ea3bdb259d6fabf": [
+  {
+   "name": "Omkareshwar",
+   "state": "Madhya Pradesh"
+  },
+  {
+   "name": "Maheshwar",
+   "state": "Madhya Pradesh"
+  },
+  {
+   "name": "Hoshangabad",
+   "state": "Madhya Pradesh"
+  },
+  {
+   "name": "Jabalpur",
+   "state": "Madhya Pradesh"
+  },
+  {
+   "name": "Mandu",
+   "state": "Madhya Pradesh"
+  },
+  {
+   "name": "Burhanpur",
+   "state": "Madhya Pradesh"
+  },
+  {
+   "name": "Narmadapuram",
+   "state": "Madhya Pradesh"
+  },
+  {
+   "name": "Amarkantak",
+   "state": "Madhya Pradesh"
+  },
+  {
+   "name": "Indore",
+   "state": "Madhya Pradesh"
+  },
+  {
+   "name": "Nasik",
+   "state": "Maharashtra"
+  }
+ ],
+ "clues:gemma4:31b:dfa4af75f2d8e3a6": [
+  {
+   "id": "c1",
+   "type": "name",
+   "value": "Achalpur",
+   "role": "home",
+   "kind": "village",
+   "certainty": "unsure",
+   "quote": "I think it was Achalpur or Achalpura"
+  },
+  {
+   "id": "c2",
+   "type": "name",
+   "value": "Orai",
+   "role": "other_place",
+   "kind": "town",
+   "certainty": "sure",
+   "quote": "took a bus from Orai"
+  },
+  {
+   "id": "c3",
+   "type": "name",
+   "value": "Mihona",
+   "role": "other_place",
+   "kind": "village",
+   "certainty": "sure",
+   "quote": "got down at Mihona"
+  },
+  {
+   "id": "c4",
+   "type": "name",
+   "value": "Bhind",
+   "role": "other_place",
+   "kind": "town",
+   "certainty": "sure",
+   "quote": "before Bhind"
+  },
+  {
+   "id": "c5",
+   "type": "note",
+   "value": "House had a high wall, many doors and an attic",
+   "certainty": "sure",
+   "quote": "house had a high wall and many doors"
+  },
+  {
+   "id": "c6",
+   "type": "note",
+   "value": "Ripened raw mangoes inside grain",
+   "certainty": "sure",
+   "quote": "kept raw mangoes inside the grain to ripen"
+  },
+  {
+   "id": "c7",
+   "type": "note",
+   "value": "Ate bajra rotis",
+   "certainty": "sure",
+   "quote": "rotis were made of bajra"
+  },
+  {
+   "id": "c8",
+   "type": "note",
+   "value": "Uncle was a kanungo",
+   "certainty": "sure",
+   "quote": "My uncle was a kanungo"
+  }
+ ],
+ "guesses:gemma4:31b:dfa4af75f2d8e3a6": [
+  {
+   "name": "Achalpur, Bhind",
+   "state": "Madhya Pradesh",
+   "lat": 26.5833,
+   "lon": 78.75
+  },
+  {
+   "name": "Mihona, Bhind",
+   "state": "Madhya Pradesh",
+   "lat": 26.4167,
+   "lon": 78.6667
+  },
+  {
+   "name": "Achalpur, Maharashtra",
+   "state": "Maharashtra",
+   "lat": 22.15,
+   "lon": 76.3167
+  },
+  {
+   "name": "Orai, Uttar Pradesh",
+   "state": "Uttar Pradesh",
+   "lat": 25.8417,
+   "lon": 79.375
+  },
+  {
+   "name": "Bhind, Madhya Pradesh",
+   "state": "Madhya Pradesh",
+   "lat": 26.5417,
+   "lon": 78.7833
+  },
+  {
+   "name": "Acharpur, Bhind",
+   "state": "Madhya Pradesh",
+   "lat": 26.5,
+   "lon": 78.7
+  },
+  {
+   "name": "Mihona, Morena",
+   "state": "Madhya Pradesh",
+   "lat": 26.3,
+   "lon": 78.5
+  },
+  {
+   "name": "Achalpur, Madhya Pradesh",
+   "state": "Madhya Pradesh",
+   "lat": 26.6,
+   "lon": 78.8
+  },
+  {
+   "name": "Acharpura, Maharashtra",
+   "state": "Maharashtra",
+   "lat": 21.0,
+   "lon": 75.0
+  },
+  {
+   "name": "Achalpur, Rajasthan",
+   "state": "Rajasthan",
+   "lat": 25.0,
+   "lon": 76.0
+  }
+ ],
+ "suggestions:gemma4:31b:dfa4af75f2d8e3a6": [
+  {
+   "name": "Achalpur",
+   "state": "Madhya Pradesh"
+  },
+  {
+   "name": "Bhind",
+   "state": "Madhya Pradesh"
+  },
+  {
+   "name": "Mihona",
+   "state": "Madhya Pradesh"
+  },
+  {
+   "name": "Orai",
+   "state": "Madhya Pradesh"
+  },
+  {
+   "name": "Gwalior",
+   "state": "Madhya Pradesh"
+  },
+  {
+   "name": "Morena",
+   "state": "Madhya Pradesh"
+  },
+  {
+   "name": "Datia",
+   "state": "Madhya Pradesh"
+  },
+  {
+   "name": "Shivpuri",
+   "state": "Madhya Pradesh"
+  },
+  {
+   "name": "Jhansi",
+   "state": "Madhya Pradesh"
+  },
+  {
+   "name": "Tikamgarh",
+   "state": "Madhya Pradesh"
+  }
+ ],
+ "clues:gemma4:31b:9d33146fc305cc25": [
+  {
+   "id": "c1",
+   "type": "name",
+   "value": "Raimatpur",
+   "role": "home",
+   "kind": "village",
+   "certainty": "unsure",
+   "quote": "Jagah ka naam Raimatpur jaisa kuch tha"
+  },
+  {
+   "id": "c2",
+   "type": "landmark",
+   "value": "mosque",
+   "certainty": "sure",
+   "quote": "raaste mein ek badi masjid"
+  },
+  {
+   "id": "c3",
+   "type": "landmark",
+   "value": "cinema",
+   "certainty": "sure",
+   "quote": "Ambalal cinema aata tha"
+  },
+  {
+   "id": "c4",
+   "type": "landmark",
+   "value": "river",
+   "certainty": "sure",
+   "quote": "Cinema ke aage nadi thi"
+  },
+  {
+   "id": "c5",
+   "type": "note",
+   "value": "Fish sold on the bridge over the river",
+   "certainty": "sure",
+   "quote": "uske pul par machhli bikti thi"
+  },
+  {
+   "id": "c6",
+   "type": "note",
+   "value": "Large market held on Thursdays",
+   "certainty": "sure",
+   "quote": "Guruvar ko bada bazaar lagta tha"
+  },
+  {
+   "id": "c7",
+   "type": "landmark",
+   "value": "temple",
+   "certainty": "sure",
+   "quote": "Ek devi ka mandir tha"
+  },
+  {
+   "id": "c8",
+   "type": "note",
+   "value": "Tamarind trees at the temple",
+   "certainty": "sure",
+   "quote": "mandir tha jahan imli ke ped the"
+  },
+  {
+   "id": "c9",
+   "type": "name",
+   "value": "Chandragiri",
+   "role": "other_place",
+   "kind": "unknown",
+   "certainty": "sure",
+   "quote": "Chandragiri naam ka pahad tha"
+  },
+  {
+   "id": "c10",
+   "type": "landmark",
+   "value": "hill",
+   "certainty": "sure",
+   "quote": "Chandragiri naam ka pahad tha"
+  },
+  {
+   "id": "c11",
+   "type": "note",
+   "value": "Ate sugarcane while going to the fields",
+   "certainty": "sure",
+   "quote": "khet jaate hue hum ganna khaate the"
+  }
+ ],
+ "guesses:gemma4:31b:9d33146fc305cc25": [
+  {
+   "name": "Ratlam",
+   "state": "Madhya Pradesh",
+   "lat": 23.3315,
+   "lon": 74.9633
+  },
+  {
+   "name": "Raimatpur (Village near Ratlam)",
+   "state": "Madhya Pradesh",
+   "lat": 23.35,
+   "lon": 74.98
+  },
+  {
+   "name": "Indore",
+   "state": "Madhya Pradesh",
+   "lat": 22.7196,
+   "lon": 75.8577
+  },
+  {
+   "name": "Ujjain",
+   "state": "Madhya Pradesh",
+   "lat": 23.176,
+   "lon": 75.7885
+  },
+  {
+   "name": "Dewas",
+   "state": "Madhya Pradesh",
+   "lat": 22.7411,
+   "lon": 75.4311
+  },
+  {
+   "name": "Nashik",
+   "state": "Maharashtra",
+   "lat": 19.9975,
+   "lon": 73.7898
+  },
+  {
+   "name": "Jalgaon",
+   "state": "Maharashtra",
+   "lat": 21.0076,
+   "lon": 75.5626
+  },
+  {
+   "name": "Bhusawal",
+   "state": "Maharashtra",
+   "lat": 20.9344,
+   "lon": 75.3481
+  },
+  {
+   "name": "Khandwa",
+   "state": "Madhya Pradesh",
+   "lat": 22.3061,
+   "lon": 76.3533
+  },
+  {
+   "name": "Burhanpur",
+   "state": "Madhya Pradesh",
+   "lat": 21.3144,
+   "lon": 76.2289
+  }
+ ],
+ "suggestions:gemma4:31b:9d33146fc305cc25": [
+  {
+   "name": "Ratlam",
+   "state": "Madhya Pradesh"
+  },
+  {
+   "name": "Raimatpur",
+   "state": "Maharashtra"
+  },
+  {
+   "name": "Damoh",
+   "state": "Madhya Pradesh"
+  },
+  {
+   "name": "Indore",
+   "state": "Madhya Pradesh"
+  },
+  {
+   "name": "Ujjain",
+   "state": "Madhya Pradesh"
+  },
+  {
+   "name": "Nashik",
+   "state": "Maharashtra"
+  },
+  {
+   "name": "Satna",
+   "state": "Madhya Pradesh"
+  },
+  {
+   "name": "Jabalpur",
+   "state": "Madhya Pradesh"
+  },
+  {
+   "name": "Ahmednagar",
+   "state": "Maharashtra"
+  },
+  {
+   "name": "Burhanpur",
+   "state": "Madhya Pradesh"
+  }
+ ],
+ "clues:gemma4:31b:b02806125a8615f7": [
+  {
+   "id": "c1",
+   "type": "name",
+   "value": "Chandanpuri",
+   "role": "home",
+   "kind": "village",
+   "certainty": "unsure",
+   "quote": "village called Chandanpuri or something close to that"
+  },
+  {
+   "id": "c2",
+   "type": "name",
+   "value": "Pune",
+   "role": "other_place",
+   "kind": "town",
+   "certainty": "sure",
+   "quote": "big road from Pune"
+  },
+  {
+   "id": "c3",
+   "type": "note",
+   "value": "Home was on the road between Pune and Nashik",
+   "certainty": "sure",
+   "quote": "road from Pune to Nashik went right through it"
+  },
+  {
+   "id": "c4",
+   "type": "name",
+   "value": "Nashik",
+   "role": "other_place",
+   "kind": "town",
+   "certainty": "sure",
+   "quote": "Pune to Nashik"
+  },
+  {
+   "id": "c5",
+   "type": "note",
+   "value": "School ground was beside the main road",
+   "certainty": "sure",
+   "quote": "played beside that road because it was our school ground"
+  },
+  {
+   "id": "c6",
+   "type": "landmark",
+   "value": "temple",
+   "certainty": "sure",
+   "quote": "temple of a goddess called Mulganga"
+  },
+  {
+   "id": "c7",
+   "type": "note",
+   "value": "Two-day fair with wrestling at Mulganga temple",
+   "certainty": "sure",
+   "quote": "fair for two days with wrestling"
+  },
+  {
+   "id": "c8",
+   "type": "landmark",
+   "value": "mosque",
+   "certainty": "sure",
+   "quote": "There was also a mosque"
+  },
+  {
+   "id": "c9",
+   "type": "note",
+   "value": "Once the stream flooded",
+   "certainty": "sure",
+   "quote": "Once the stream flooded"
+  },
+  {
+   "id": "c10",
+   "type": "note",
+   "value": "Ate tamarind and berries",
+   "certainty": "sure",
+   "quote": "We ate tamarind and berries"
+  }
+ ],
+ "guesses:gemma4:31b:b02806125a8615f7": [
+  {
+   "name": "Chandrapur",
+   "state": "Maharashtra",
+   "lat": 19.82,
+   "lon": 76.35
+  },
+  {
+   "name": "Chandanwadi",
+   "state": "Maharashtra",
+   "lat": 19.45,
+   "lon": 74.12
+  },
+  {
+   "name": "Chandwad",
+   "state": "Maharashtra",
+   "lat": 20.38,
+   "lon": 74.36
+  },
+  {
+   "name": "Nashik",
+   "state": "Maharashtra",
+   "lat": 19.99,
+   "lon": 73.78
+  },
+  {
+   "name": "Pune",
+   "state": "Maharashtra",
+   "lat": 18.52,
+   "lon": 73.85
+  },
+  {
+   "name": "Mulganga Temple Area",
+   "state": "Maharashtra",
+   "lat": 19.98,
+   "lon": 73.77
+  },
+  {
+   "name": "Sinnar",
+   "state": "Maharashtra",
+   "lat": 20.14,
+   "lon": 73.95
+  },
+  {
+   "name": "Kalyan",
+   "state": "Maharashtra",
+   "lat": 19.24,
+   "lon": 73.13
+  },
+  {
+   "name": "Ahmednagar",
+   "state": "Maharashtra",
+   "lat": 19.13,
+   "lon": 74.74
+  },
+  {
+   "name": "Satara",
+   "state": "Maharashtra",
+   "lat": 17.68,
+   "lon": 73.98
+  }
+ ],
+ "suggestions:gemma4:31b:b02806125a8615f7": [
+  {
+   "name": "Chandrapur",
+   "state": "Maharashtra"
+  },
+  {
+   "name": "Chandanwadi",
+   "state": "Maharashtra"
+  },
+  {
+   "name": "Sinnar",
+   "state": "Maharashtra"
+  },
+  {
+   "name": "Nashik",
+   "state": "Maharashtra"
+  },
+  {
+   "name": "Sangamner",
+   "state": "Maharashtra"
+  },
+  {
+   "name": "Yeola",
+   "state": "Maharashtra"
+  },
+  {
+   "name": "Kalyan",
+   "state": "Maharashtra"
+  },
+  {
+   "name": "Ahmednagar",
+   "state": "Maharashtra"
+  },
+  {
+   "name": "Chandwad",
+   "state": "Maharashtra"
+  },
+  {
+   "name": "Trimbak",
+   "state": "Maharashtra"
+  }
+ ],
+ "clues:gemma4:31b:00e4f77ebb13c355": [
+  {
+   "id": "c1",
+   "type": "name",
+   "value": "Umerkhed",
+   "role": "home",
+   "kind": "village",
+   "certainty": "unsure",
+   "quote": "Hamare gaon ka naam Umerkhed jaisa tha"
+  },
+  {
+   "id": "c2",
+   "type": "note",
+   "value": "Father came there for work",
+   "certainty": "sure",
+   "quote": "Papa kaam dhandhe ke liye wahan aaye the"
+  },
+  {
+   "id": "c3",
+   "type": "note",
+   "value": "Uncle had two pairs of oxen in his field",
+   "certainty": "sure",
+   "quote": "Chacha ke khet mein bailon ki do jodi thi"
+  },
+  {
+   "id": "c4",
+   "type": "note",
+   "value": "Celebrated Pola festival by painting ox horns",
+   "certainty": "sure",
+   "quote": "Pola ke din bailon ke seeng rangte the"
+  },
+  {
+   "id": "c5",
+   "type": "landmark",
+   "value": "temple",
+   "certainty": "sure",
+   "quote": "Maruti mandir ke chowk mein"
+  },
+  {
+   "id": "c6",
+   "type": "note",
+   "value": "Ate puran poli during Pola",
+   "certainty": "sure",
+   "quote": "Us din puran poli banti thi"
+  },
+  {
+   "id": "c7",
+   "type": "note",
+   "value": "Children visited houses with clay oxen for money or sweets",
+   "certainty": "sure",
+   "quote": "mitti ke bail lekar ghar ghar jaate the aur log paise ya mithai dete the"
+  }
+ ],
+ "guesses:gemma4:31b:00e4f77ebb13c355": [
+  {
+   "name": "Umerkhed, Washim",
+   "state": "Maharashtra",
+   "lat": 20.5167,
+   "lon": 77.4833
+  },
+  {
+   "name": "Umarkhed, Washim",
+   "state": "Maharashtra",
+   "lat": 20.5167,
+   "lon": 77.4833
+  },
+  {
+   "name": "Umred, Nagpur",
+   "state": "Maharashtra",
+   "lat": 21.25,
+   "lon": 79.2167
+  },
+  {
+   "name": "Umarkhed, Buldhana",
+   "state": "Maharashtra",
+   "lat": 20.8333,
+   "lon": 76.4167
+  },
+  {
+   "name": "Umarga, Dharashiv",
+   "state": "Maharashtra",
+   "lat": 18.25,
+   "lon": 76.5
+  },
+  {
+   "name": "Umerganj, Madhya Pradesh",
+   "state": "Madhya Pradesh",
+   "lat": 23.45,
+   "lon": 77.12
+  },
+  {
+   "name": "Umri, Maharashtra",
+   "state": "Maharashtra",
+   "lat": 19.8333,
+   "lon": 78.6667
+  },
+  {
+   "name": "Umerkhed, Akola",
+   "state": "Maharashtra",
+   "lat": 20.85,
+   "lon": 77.0
+  },
+  {
+   "name": "Umred-Karandla, Nagpur",
+   "state": "Maharashtra",
+   "lat": 21.26,
+   "lon": 79.23
+  },
+  {
+   "name": "Umarkhed, Wardha",
+   "state": "Maharashtra",
+   "lat": 20.5,
+   "lon": 78.4
+  }
+ ],
+ "suggestions:gemma4:31b:00e4f77ebb13c355": [
+  {
+   "name": "Umerkhed",
+   "state": "Maharashtra"
+  },
+  {
+   "name": "Umarkhed",
+   "state": "Maharashtra"
+  },
+  {
+   "name": "Umred",
+   "state": "Maharashtra"
+  },
+  {
+   "name": "Umerganj",
+   "state": "Madhya Pradesh"
+  },
+  {
+   "name": "Umerkheda",
+   "state": "Maharashtra"
+  },
+  {
+   "name": "Khed",
+   "state": "Maharashtra"
+  },
+  {
+   "name": "Umarga",
+   "state": "Maharashtra"
+  },
+  {
+   "name": "Umerkot",
+   "state": "Maharashtra"
+  },
+  {
+   "name": "Umarkot",
+   "state": "Maharashtra"
+  },
+  {
+   "name": "Umerkheda",
+   "state": "Madhya Pradesh"
+  }
+ ],
+ "clues:gemma4:31b:b32d0c0bf710492d": [
+  {
+   "id": "c1",
+   "type": "name",
+   "value": "Pune",
+   "role": "other_place",
+   "kind": "town",
+   "certainty": "sure",
+   "quote": "took the red bus from Pune"
+  },
+  {
+   "id": "c2",
+   "type": "name",
+   "value": "Shrivardhan",
+   "role": "other_place",
+   "kind": "town",
+   "certainty": "sure",
+   "quote": "from Pune to Shrivardhan"
+  },
+  {
+   "id": "c3",
+   "type": "name",
+   "value": "Kalinje",
+   "role": "other_place",
+   "kind": "unknown",
+   "certainty": "sure",
+   "quote": "passed a place called Kalinje"
+  },
+  {
+   "id": "c4",
+   "type": "note",
+   "value": "Red soil",
+   "certainty": "sure",
+   "quote": "The soil was red"
+  },
+  {
+   "id": "c5",
+   "type": "note",
+   "value": "House was old and made of stone",
+   "certainty": "sure",
+   "quote": "house was old and made of stone"
+  },
+  {
+   "id": "c6",
+   "type": "landmark",
+   "value": "temple",
+   "certainty": "sure",
+   "quote": "There was a Vithoba temple"
+  },
+  {
+   "id": "c7",
+   "type": "note",
+   "value": "Uncle had an orchard",
+   "certainty": "sure",
+   "quote": "next to my uncle's orchard"
+  },
+  {
+   "id": "c8",
+   "type": "note",
+   "value": "Ate raw mangoes with salt and chilli",
+   "certainty": "sure",
+   "quote": "stole raw mangoes and ate them with salt and chilli"
+  },
+  {
+   "id": "c9",
+   "type": "note",
+   "value": "Road from house led to the sea",
+   "certainty": "sure",
+   "quote": "A road went from our house to the sea"
+  }
+ ],
+ "guesses:gemma4:31b:b32d0c0bf710492d": [
+  {
+   "name": "Shrivardhan",
+   "state": "Maharashtra",
+   "lat": 18.205,
+   "lon": 73.04
+  },
+  {
+   "name": "Kalinje",
+   "state": "Maharashtra",
+   "lat": 18.16,
+   "lon": 73.15
+  },
+  {
+   "name": "Harihareshwar",
+   "state": "Maharashtra",
+   "lat": 18.12,
+   "lon": 73.19
+  },
+  {
+   "name": "Diveagar",
+   "state": "Maharashtra",
+   "lat": 18.34,
+   "lon": 73.06
+  },
+  {
+   "name": "Kuda",
+   "state": "Maharashtra",
+   "lat": 18.05,
+   "lon": 73.25
+  },
+  {
+   "name": "Bankot",
+   "state": "Maharashtra",
+   "lat": 18.01,
+   "lon": 73.34
+  },
+  {
+   "name": "Murud Janjira",
+   "state": "Maharashtra",
+   "lat": 18.31,
+   "lon": 73.25
+  },
+  {
+   "name": " Mangaon",
+   "state": "Maharashtra",
+   "lat": 18.41,
+   "lon": 73.36
+  },
+  {
+   "name": "Mahad",
+   "state": "Maharashtra",
+   "lat": 18.43,
+   "lon": 73.52
+  },
+  {
+   "name": "Roha",
+   "state": "Maharashtra",
+   "lat": 18.64,
+   "lon": 73.16
+  }
+ ],
+ "suggestions:gemma4:31b:b32d0c0bf710492d": [
+  {
+   "name": "Harihareshwar",
+   "state": "Maharashtra"
+  },
+  {
+   "name": "Kaluphat",
+   "state": "Maharashtra"
+  },
+  {
+   "name": "Diveagar",
+   "state": "Maharashtra"
+  },
+  {
+   "name": "Kudsari",
+   "state": "Maharashtra"
+  },
+  {
+   "name": "Borgaon",
+   "state": "Maharashtra"
+  },
+  {
+   "name": "Anjanvel",
+   "state": "Maharashtra"
+  },
+  {
+   "name": "Revdanda",
+   "state": "Maharashtra"
+  },
+  {
+   "name": "Kashid",
+   "state": "Maharashtra"
+  },
+  {
+   "name": "Bankot",
+   "state": "Maharashtra"
+  },
+  {
+   "name": "Kurlamba",
+   "state": "Maharashtra"
+  }
+ ]
+}

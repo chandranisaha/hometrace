@@ -82,7 +82,24 @@ The map has gaps. Only 29% of places have a Hindu temple mapped within 10 km, wh
 
 ## Does it work?
 
-We compare HomeTrace with a plain spelling search and with asking an AI model directly, on the same stories.
+**Partly.** On seven stories we had never tested on, run once with the scoring frozen, HomeTrace beat asking the AI, but a plain spelling search found one more place than we did.
+
+| Method | Right place first | In the top ten |
+|---|---|---|
+| Plain spelling | 3 of 7 | **5 of 7** |
+| Asking the AI | 1 of 7 | 2 of 7 |
+| HomeTrace, clues only | 1 of 7 | 1 of 7 |
+| **HomeTrace** | **3 of 7** | 4 of 7 |
+
+An answer counts as right within 10 km. Seven stories is a small test, so treat this as a first sign and not as proof. The facts come from published childhood memories. We wrote the stories in our own words, with AI help, and misspelled the place names ourselves. Those misspellings are close to the real names, which helps a spelling search. Real memories may be further off.
+
+**Where it failed.** In one story the child remembers "Shigonda". The place is Shrigonda, and the spelling search puts it first. We missed it. The AI wrote the name down as an unsure village, so our scoring gave it half points, and less again because Shrigonda is a town. Shegaon, a town the AI suggested, then scored higher. A close match to a remembered name should be harder to beat. We found this after the final test, so we did not fix it and score the same stories again.
+
+Everything is in [eval/final](eval/final), with the AI's replies saved, so anyone can repeat the table without the model:
+
+```bash
+python eval/run.py --folder eval/final
+```
 
 **The first test went badly.** On eight stories we had not tuned anything on, just asking the AI beat us:
 
@@ -94,11 +111,7 @@ We compare HomeTrace with a plain spelling search and with asking an AI model di
 
 It showed us what was wrong. If someone mentioned Bombay, we pulled their home towards Bombay, even when it was a day's journey away. "Billa Nagar" matched every other Nagar. And when a person didn't know the name of their home at all, we had almost nothing to go on, while the AI could make a good guess from the work, the food and the landscape.
 
-So we fixed the scoring and changed the design. The AI now suggests places too, and the map checks each one. [eval/FIRST_RUN.md](eval/FIRST_RUN.md) has every story from that run. Those eight are now practice stories, so a better score on them proves nothing. The final table will use new stories that we haven't tested on.
-
-```bash
-python eval/run.py
-```
+So we fixed the scoring and changed the design. The AI now suggests places too, and the map checks each one. [eval/FIRST_RUN.md](eval/FIRST_RUN.md) has every story from that run. Those eight then became practice stories, so a better score on them proves nothing.
 
 ## Credits
 

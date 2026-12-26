@@ -1,0 +1,37 @@
+{
+  "f1": {
+    "name": "Shrigonda, Ahilyanagar",
+    "lat": 18.61452,
+    "lon": 74.69907
+  },
+  "f2": {
+    "name": "Mandla",
+    "lat": 22.59781,
+    "lon": 80.37208
+  },
+  "f3": {
+    "name": "Achalpura, Mihona tehsil, Bhind",
+    "lat": 26.29372,
+    "lon": 78.90239
+  },
+  "f4": {
+    "name": "Rahimatpur, Koregaon taluka, Satara",
+    "lat": 17.59098,
+    "lon": 74.19906
+  },
+  "f5": {
+    "name": "Chandanapuri, Sangamner taluka, Ahilyanagar (placed at its health centre)",
+    "lat": 19.49629,
+    "lon": 74.19653
+  },
+  "f6": {
+    "name": "Umarkhed, Yavatmal",
+    "lat": 19.60016,
+    "lon": 77.69047
+  },
+  "f7": {
+    "name": "Harihareshwar, Shrivardhan taluka, Raigad",
+    "lat": 17.99509,
+    "lon": 73.02453
+  }
+}

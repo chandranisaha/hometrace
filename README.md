@@ -28,7 +28,13 @@ pip install -r backend/requirements.txt
 uvicorn main:app --app-dir backend --reload
 ```
 
-The API is then at http://localhost:8000, and its docs are at http://localhost:8000/docs. If `frontend/dist` exists, the website is served from the same address.
+That starts the API at http://localhost:8000, with its docs at http://localhost:8000/docs. To see the website at the same address, build it first (needs Node 24), then start the server again:
+
+```bash
+cd frontend
+npm ci
+npm run build
+```
 
 Reading stories needs an `ANTHROPIC_API_KEY` in the environment. Searching does not.
 
@@ -71,4 +77,5 @@ python eval/run.py
 ## Credits
 
 - Map data © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright), under the [ODbL](https://opendatacommons.org/licenses/odbl/), downloaded from [Geofabrik](https://download.geofabrik.de/). `data/places.json.gz` is made from it and is under the same licence.
-- Backend: FastAPI, Uvicorn, NumPy, RapidFuzz. Map data script: SciPy, Shapely. Tests: pytest, HTTPX.
+- Website: React, Leaflet, Vite, TypeScript. Fonts: Anek Devanagari and Mukta by Ek Type, both under the SIL Open Font License.
+- Backend: FastAPI, Uvicorn, NumPy, RapidFuzz, Anthropic SDK. Map data script: SciPy, Shapely. Tests: pytest, HTTPX.

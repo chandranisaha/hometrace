@@ -307,7 +307,7 @@ It only reads English letters. For Hindi input, ask the AI to return `value` in 
 ## 12. Safety and privacy
 
 - Say **"possible match"**. Never say "found".
-- Show towns and neighbourhoods, not houses. Limit how far the map zooms in.
+- Results are towns and neighbourhoods, never a house. The "Houses" view shows a close-up photo so a person can recognise streets, and says that the pin is only the middle of the place.
 - No searching for a named person, and no face matching. This stops the tool being used to track someone down.
 - Do not save stories on our server. Tell users that the text goes to an AI provider, and for how long it is kept.
 - Follow-up questions must be open. Ask "What was near the station?", not "Was there a dam?" Leading questions can create false memories.

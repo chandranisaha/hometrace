@@ -7,8 +7,11 @@ import type { Place } from './types'
 
 setWorkerUrl(workerUrl)
 
-/** We show towns, not houses. The satellite picture is about 10 metres per pixel, so it cannot show them either. */
-const MAX_ZOOM = 13
+/** Three ways to see the same places. Only the photo goes close enough to see houses. */
+const VIEWS = { land: 'Satellite', street: 'Street map', photo: 'Houses' } as const
+type View = keyof typeof VIEWS
+const MAX_ZOOM = { land: 13, street: 13, photo: 17 }
+const VISIT_ZOOM = { land: 11.8, street: 11.8, photo: 15.5 }
 
 const NAME = ['coalesce', ['get', 'name:en'], ['get', 'name:latin'], ['get', 'name']]
 
@@ -21,6 +24,12 @@ const STYLE = {
       tiles: ['https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless_3857/default/g/{z}/{y}/{x}.jpg'],
       tileSize: 256,
       maxzoom: 13,
+    },
+    photo: {
+      type: 'raster',
+      tiles: ['https://services.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}'],
+      tileSize: 256,
+      maxzoom: 18,
     },
     relief: {
       type: 'raster-dem',
@@ -149,6 +158,7 @@ const STYLE = {
       layout: { visibility: 'none', 'symbol-placement': 'line', 'text-field': NAME, 'text-font': ['Noto Sans Regular'], 'text-size': 11 },
       paint: { 'text-color': '#5b574f', 'text-halo-color': '#ffffff', 'text-halo-width': 1.2 },
     },
+    { id: 'photo', type: 'raster', source: 'photo', layout: { visibility: 'none' } },
     {
       id: 'towns',
       type: 'symbol',
@@ -166,14 +176,17 @@ const STYLE = {
   ],
 } as unknown as StyleSpecification
 
-/** Swap between the satellite picture and a flat street map. The pins and town names stay. */
-function draw(m: GlMap, street: boolean) {
+/** Show the layers of one view. The pins and town names stay. */
+function draw(m: GlMap, view: View) {
+  const street = view === 'street'
   for (const { id } of m.getStyle().layers) {
-    if (id !== 'towns') m.setLayoutProperty(id, 'visibility', id.startsWith('street-') === street ? 'visible' : 'none')
+    const owner = id.startsWith('street-') ? 'street' : id === 'photo' ? 'photo' : 'land'
+    if (id !== 'towns') m.setLayoutProperty(id, 'visibility', owner === view ? 'visible' : 'none')
   }
   m.setPaintProperty('towns', 'text-color', street ? '#2c2b30' : '#f3efe2')
   m.setPaintProperty('towns', 'text-halo-color', street ? '#ffffff' : 'rgba(8,20,16,.85)')
-  m.setTerrain(street ? null : STYLE.terrain!)
+  m.setTerrain(view === 'land' ? STYLE.terrain! : null)
+  m.setMaxZoom(MAX_ZOOM[view])
 }
 
 /** Leave room for the panels that float over the map. */
@@ -199,8 +212,8 @@ export default function MapView(props: {
   const latest = useRef(props)
   const [failed, setFailed] = useState(false)
   const [bearing, setBearing] = useState(-12)
-  const [street, setStreet] = useState(false)
-  const flat = useRef(false)
+  const [view, setView] = useState<View>('land')
+  const now = useRef<View>('land')
   useEffect(() => {
     latest.current = props
   })
@@ -215,7 +228,7 @@ export default function MapView(props: {
         zoom: 5.6,
         pitch: 50,
         bearing: -12,
-        maxZoom: MAX_ZOOM,
+        maxZoom: MAX_ZOOM.land,
         minZoom: 4,
         maxPitch: 70,
         cooperativeGestures: !wide(), // on a phone, one finger scrolls the page and two move the map
@@ -235,13 +248,37 @@ export default function MapView(props: {
     }
   }, [])
 
-  function toggleStreet() {
+  function visit(p: Place) {
+    const { top, bottom, left, right } = room()
+    const flat = now.current !== 'land'
+    map.current?.flyTo({
+      center: [p.lon, p.lat],
+      zoom: VISIT_ZOOM[now.current],
+      pitch: flat ? 0 : 62,
+      bearing: flat ? 0 : 18,
+      offset: [(left - right) / 2, (top - bottom) / 2],
+      duration: still() ? 0 : 2400,
+    })
+  }
+
+  /** Zoom on the place being visited, so its pin stays on the screen. */
+  function zoom(by: 1 | -1) {
+    const p = props.visit && props.places.find((x) => x.place_id === props.selected)
+    map.current?.zoomTo(map.current.getZoom() + by, p ? { around: [p.lon, p.lat] } : {})
+  }
+
+  function show(next: View) {
     const m = map.current
-    if (!m?.getLayer('towns')) return // the map is still starting
-    flat.current = !street
-    setStreet(!street)
-    draw(m, !street)
-    m.easeTo({ pitch: street ? 50 : 0, bearing: street ? -12 : 0, duration: still() ? 0 : 700 })
+    if (next === view || !m?.getLayer('towns')) return // or the map is still starting
+    now.current = next
+    setView(next)
+    draw(m, next)
+    const place = props.places.find((p) => p.place_id === props.selected)
+    if (next === 'photo' && place) {
+      // From far away this looks like any satellite picture, so go to the place they are reading about.
+      if (props.visit) visit(place)
+      else props.onSelect(place.place_id)
+    } else m.easeTo({ pitch: next === 'land' ? 50 : 0, bearing: next === 'land' ? -12 : 0, duration: still() ? 0 : 700 })
   }
 
   // Keep one marker per place, so they stay put while the ranks change.
@@ -283,36 +320,27 @@ export default function MapView(props: {
     if (!map.current || !places.length || props.visit) return
     const all = new LngLatBounds()
     places.forEach((p) => all.extend([p.lon, p.lat]))
-    const view = map.current.cameraForBounds(all, { padding: room(), maxZoom: 10, bearing: flat.current ? 0 : -12 })
+    const view = map.current.cameraForBounds(all, { padding: room(), maxZoom: 10, bearing: now.current === 'land' ? -12 : 0 })
     // The tilt spreads places out near the bottom of the screen, so stand back a little.
-    if (view) map.current.easeTo({ ...view, zoom: (view.zoom ?? 7) - 0.5, pitch: flat.current ? 0 : 50, duration: still() ? 0 : 2200 })
+    if (view) map.current.easeTo({ ...view, zoom: (view.zoom ?? 7) - 0.5, pitch: now.current === 'land' ? 50 : 0, duration: still() ? 0 : 2200 })
   }, [set, props.visit])
 
   useEffect(() => {
     const p = latest.current.places.find((x) => x.place_id === props.selected)
-    if (!p || !props.visit || !map.current) return
-    const { top, bottom, left, right } = room()
-    map.current.flyTo({
-      center: [p.lon, p.lat],
-      zoom: 11.8,
-      pitch: flat.current ? 0 : 62,
-      bearing: flat.current ? 0 : 18,
-      offset: [(left - right) / 2, (top - bottom) / 2],
-      duration: still() ? 0 : 2400,
-    })
+    if (p && props.visit) visit(p)
   }, [props.selected, props.visit])
 
   return (
     <>
-    <div className={`map torn ${street ? 'street' : ''}`}>
+    <div className={`map torn ${view}`}>
       <div ref={box} className="map-box" role="region" aria-label="Map of possible matches" />
     </div>
     <div className="compass">
-      <button className="tint" aria-label="Zoom in" onClick={() => map.current?.zoomIn()}><Icon name="plus" /></button>
+      <button className="tint" aria-label="Zoom in" onClick={() => zoom(1)}><Icon name="plus" /></button>
       <button className="tint north" aria-label="Turn the map to north" onClick={() => map.current?.easeTo({ bearing: 0 })}>
         <span style={{ transform: `rotate(${-bearing}deg)` }}>N</span>
       </button>
-      <button className="tint" aria-label="Zoom out" onClick={() => map.current?.zoomOut()}><Icon name="minus" /></button>
+      <button className="tint" aria-label="Zoom out" onClick={() => zoom(-1)}><Icon name="minus" /></button>
     </div>
     <div className="holes" role="group" aria-label="Show on the map">
       <button className="tint" aria-pressed={!props.visit} onClick={props.onAll}>All ten</button>
@@ -321,14 +349,23 @@ export default function MapView(props: {
           Place {i + 1}
         </button>
       ))}
-      <button className="tint" aria-pressed={street} onClick={toggleStreet}>Street map</button>
     </div>
+    <div className="views tint" role="group" aria-label="Kind of map">
+      {(Object.keys(VIEWS) as View[]).map((v) => (
+        <button key={v} aria-pressed={v === view} onClick={() => show(v)}>{VIEWS[v]}</button>
+      ))}
+    </div>
+    {view === 'photo' && <p className="tint near">The pin marks the middle of the place, not a house. The photo may be a few years old.</p>}
       <p className="credits">
         © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>,{' '}
         <a href="https://openfreemap.org">OpenFreeMap</a> © <a href="https://www.openmaptiles.org/">OpenMapTiles</a>.{' '}
+        {view === 'photo' ? (
+          <>Photo: Esri, Vantor, Earthstar Geographics, and the GIS User Community.</>
+        ) : <>
         <a href="https://cloudless.eox.at">EOxCloudless</a> by EOX (modified Copernicus Sentinel data 2016 &amp; 2017),{' '}
         <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.{' '}
         <a href="https://github.com/tilezen/joerd/blob/master/docs/attribution.md">Terrain Tiles</a>.
+        </>}
       </p>
       {failed && <p className="map-failed">The map cannot be shown on this device. The list still works.</p>}
     </>

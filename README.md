@@ -94,7 +94,8 @@ python eval/run.py
 ## Credits
 
 - Map data © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright), under the [ODbL](https://opendatacommons.org/licenses/odbl/), downloaded from [Geofabrik](https://download.geofabrik.de/). `data/places.json.gz` is made from it and is under the same licence.
-- Satellite picture: [EOxCloudless](https://cloudless.eox.at) by EOX IT Services GmbH (contains modified Copernicus Sentinel data 2016 & 2017), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Its pixels are about 10 metres wide, so it shows towns and not houses.
+- Satellite picture: [EOxCloudless](https://cloudless.eox.at) by EOX IT Services GmbH (contains modified Copernicus Sentinel data 2016 & 2017), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Its pixels are about 10 metres wide.
+- Close-up photo in the "Houses" view: [World Imagery](https://www.arcgis.com/home/item.html?id=10df2279f9684e4a9f6a7f08febac2a9). Source: Esri, Vantor, Earthstar Geographics, and the GIS User Community.
 - Hills: [Terrain Tiles](https://github.com/tilezen/joerd/blob/master/docs/attribution.md) on AWS. Labels, rivers and railways: [OpenFreeMap](https://openfreemap.org) © [OpenMapTiles](https://www.openmaptiles.org/), data from OpenStreetMap.
 - Website: React, Vite, MapLibre GL JS. Fonts: Mukta and Outfit (SIL Open Font License).
 - The landscape on the first page was made with ChatGPT. The logo started as a ChatGPT sketch and was redrawn as a vector.

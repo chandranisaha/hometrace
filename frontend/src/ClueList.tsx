@@ -17,15 +17,26 @@ export default function ClueList(props: {
   onChange: (clues: Clue[]) => void
   active?: string | null
   onActive?: (id: string | null) => void
+  /** On the map, one small card per kind of clue: its heading and the types it holds. */
+  card?: { heading: string; types: Clue['type'][] }
 }) {
-  const { clues, onChange } = props
+  const { clues, onChange, card } = props
+  const shown = card ? clues.filter((c) => card.types.includes(c.type)) : clues
+  const start = () => setAdding(BLANK[card?.types[0] ?? 'name'])
   const [editing, setEditing] = useState<string | null>(null)
   const [adding, setAdding] = useState<Clue | null>(null)
 
   return (
-    <div className="clues">
+    <div className={card ? 'clues tint' : 'clues'}>
+      {card && (
+        <header>
+          <h2>{card.heading} <small>• {shown.length}</small></h2>
+          <button aria-label={`Add to ${card.heading}`} onClick={start}><Icon name="plus" /></button>
+        </header>
+      )}
+      {card && !shown.length && !adding && <p>Nothing yet. Add one if it comes back to you.</p>}
       <ul>
-        {clues.map((clue) =>
+        {shown.map((clue) =>
           editing === clue.id ? (
             <li key={clue.id} className="clue open">
               <ClueForm
@@ -46,7 +57,7 @@ export default function ClueList(props: {
               onMouseEnter={() => props.onActive?.(clue.id)}
               onMouseLeave={() => props.onActive?.(null)}
             >
-              <span className="type"><Icon name={clue.type} /> {TYPE_LABEL[clue.type]}</span>
+              <span className="type">{TYPE_LABEL[clue.type]}</span>
               <div className="body">
                 <strong>{title(clue)}</strong>
                 <span className="meaning">{describe(clue, clues)}</span>
@@ -77,7 +88,7 @@ export default function ClueList(props: {
                   aria-label={`Remove ${title(clue)}`}
                   onClick={() => onChange(remove(clues, clue.id))}
                 >
-                  Remove
+                  {card ? <Icon name="close" /> : 'Remove'}
                 </button>
               </div>
             </li>
@@ -86,16 +97,16 @@ export default function ClueList(props: {
       </ul>
       {adding ? (
         <div className="clue open">
-          <label>
+          {card?.types.length !== 1 && <label>
             What kind of clue?
             <select value={adding.type} onChange={(e) => setAdding(BLANK[e.target.value as Clue['type']])}>
-              <option value="name">The name of a place</option>
-              <option value="landmark">Something near home</option>
-              <option value="travel">How long a journey took</option>
-              <option value="region">The state home was in</option>
-              <option value="note">Something else (a note)</option>
+              {(!card || card.types.includes('name')) && <option value="name">The name of a place</option>}
+              {(!card || card.types.includes('landmark')) && <option value="landmark">Something near home</option>}
+              {(!card || card.types.includes('travel')) && <option value="travel">How long a journey took</option>}
+              {(!card || card.types.includes('region')) && <option value="region">The state home was in</option>}
+              {(!card || card.types.includes('note')) && <option value="note">Something else (a note)</option>}
             </select>
-          </label>
+          </label>}
           <ClueForm
             key={adding.type}
             clue={adding}
@@ -109,9 +120,7 @@ export default function ClueList(props: {
           />
         </div>
       ) : (
-        <button className="add" onClick={() => setAdding(BLANK.name)}>
-          <Icon name="plus" /> Add a clue
-        </button>
+        !card && <button className="add" onClick={start}>Add a clue</button>
       )}
     </div>
   )

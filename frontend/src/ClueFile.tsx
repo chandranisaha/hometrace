@@ -1,5 +1,4 @@
 import { BY_HAND, TYPE_LABEL, describe, title } from './clues'
-import Icon from './Icon'
 import type { Clue, Evidence, Place, SearchResult } from './types'
 
 const WORD = { match: 'Fits', conflict: 'Does not fit', unknown: 'Unknown' }
@@ -80,7 +79,7 @@ export default function ClueFile(props: { story: string; clues: Clue[]; result: 
           <ul className="file-clues">
             {clues.map((c) => (
               <li key={c.id}>
-                <span className="type"><Icon name={c.type} /> {TYPE_LABEL[c.type]}{c.certainty === 'unsure' && ', not sure'}</span>
+                <span className="type">{TYPE_LABEL[c.type]}{c.certainty === 'unsure' && ', not sure'}</span>
                 <strong>{title(c)}</strong>
                 <span className="meaning">{describe(c, clues)}</span>
                 <span>{c.quote === BY_HAND ? c.quote : `“${c.quote}”`}</span>

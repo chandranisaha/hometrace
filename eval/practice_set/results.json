@@ -6,7 +6,8 @@
   "ranks": {
    "Plain spelling": 9,
    "Asking the AI": 4,
-   "HomeTrace": 1
+   "HomeTrace, clues only": 2,
+   "HomeTrace": 2
   }
  },
  {
@@ -16,6 +17,7 @@
   "ranks": {
    "Plain spelling": 1,
    "Asking the AI": 1,
+   "HomeTrace, clues only": 1,
    "HomeTrace": 1
   }
  },
@@ -26,7 +28,8 @@
   "ranks": {
    "Plain spelling": null,
    "Asking the AI": 1,
-   "HomeTrace": null
+   "HomeTrace, clues only": null,
+   "HomeTrace": 2
   }
  },
  {
@@ -36,6 +39,7 @@
   "ranks": {
    "Plain spelling": null,
    "Asking the AI": 1,
+   "HomeTrace, clues only": 1,
    "HomeTrace": 1
   }
  }

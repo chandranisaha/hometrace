@@ -12,11 +12,12 @@ export default function CluesStep(props: {
   error: string
   onClues: (clues: Clue[]) => void
   onAnswer: (answer: string) => void
+  hasIdeas: boolean
   onSearch: () => void
 }) {
   const [active, setActive] = useState<string | null>(null)
   const [answer, setAnswer] = useState('')
-  const ready = searchable(props.clues)
+  const ready = searchable(props.clues) || props.hasIdeas
 
   return (
     <div className="clues-step">

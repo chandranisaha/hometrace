@@ -1,4 +1,4 @@
-import type { Clue, Extraction, SearchResult } from './types'
+import type { Clue, Extraction, Idea, SearchResult } from './types'
 
 async function post<T>(path: string, body: unknown, signal?: AbortSignal): Promise<T> {
   let res: Response
@@ -24,5 +24,7 @@ async function post<T>(path: string, body: unknown, signal?: AbortSignal): Promi
 
 export const extract = (story: string) => post<Extraction>('/api/extract', { story })
 
-export const search = (clues: Clue[], rejected: string[], signal?: AbortSignal) =>
-  post<SearchResult>('/api/search', { clues, rejected }, signal)
+export const suggest = (story: string) => post<{ suggestions: Idea[] }>('/api/suggest', { story })
+
+export const search = (clues: Clue[], rejected: string[], suggestions: Idea[], signal?: AbortSignal) =>
+  post<SearchResult>('/api/search', { clues, rejected, suggestions }, signal)

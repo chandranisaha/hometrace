@@ -11,6 +11,11 @@ test.each(all)('%s: every saved quote is really in the story', (_, s) => {
   expect(searchable(s.saved.clues)).toBe(true)
 })
 
+test.each(all)('%s: has saved AI ideas the search will accept', (_, s) => {
+  expect(s.saved.ideas.length).toBeGreaterThan(0)
+  expect(s.saved.ideas.length).toBeLessThanOrEqual(10)
+})
+
 test.each(all)('%s: journeys point at a name that is there', (_, s) => {
   for (const c of s.saved.clues)
     if (c.type === 'travel') expect(s.saved.clues.find((x) => x.id === c.from_clue)?.type).toBe('name')

@@ -1,15 +1,17 @@
-import { BY_HAND, TYPE_LABEL, describe, title } from './clues'
+import { AI_IDEA, BY_HAND, TYPE_LABEL, describe, title } from './clues'
 import type { Clue, Evidence, Place, SearchResult } from './types'
 
 const WORD = { match: 'Fits', conflict: 'Does not fit', unknown: 'Unknown' }
 const ICON = { match: '✓', conflict: '✕', unknown: '?' }
 const ORDER = ['match', 'conflict', 'unknown']
 const inOrder = (list: Evidence[]) => [...list].sort((a, b) => ORDER.indexOf(a.status) - ORDER.indexOf(b.status))
+const word = (e: Evidence) => (e.clue_id === AI_IDEA ? 'AI idea' : WORD[e.status])
 const LIMITS = [
   'These places are leads to check. They are possible matches and none of them has been confirmed.',
   'Points show how well a place fits the clues. They are not a chance or a percentage.',
   'The search covers Madhya Pradesh and Maharashtra only. Home could be somewhere else.',
   'The map data (OpenStreetMap) is incomplete, mostly in villages. "Unknown" means the map does not show it, not that it is not there.',
+  'Some places may be ideas from an AI. They are marked "AI idea" and were found on the map, but the person did not name them.',
   'Childhood memories of names, distances and times are often wrong.',
   'Only the police or child-welfare staff, with DNA tests, can confirm a family.',
 ]
@@ -25,14 +27,14 @@ export function asText(story: string, clues: Clue[], result: SearchResult, rejec
   out.push('', `POSSIBLE PLACES (${result.considered} places checked)`)
   result.results.forEach((p, i) => {
     out.push(`${i + 1}. ${p.name}${p.name_local ? ` / ${p.name_local}` : ''}, ${p.kind}, ${p.state} (${Math.round(p.score)} points; ${p.lat.toFixed(2)}, ${p.lon.toFixed(2)})`)
-    for (const e of p.evidence) if (clues.find((c) => c.id === e.clue_id)?.type !== 'note') out.push(`   ${WORD[e.status]}: ${e.detail}`)
+    for (const e of p.evidence) if (clues.find((c) => c.id === e.clue_id)?.type !== 'note') out.push(`   ${word(e)}: ${e.detail}`)
   })
   if (rejected.length) out.push('', `The person said it is not: ${rejected.map((p) => p.name).join(', ')}`)
   out.push('', 'WHO CAN HELP', 'Child helpline: 1098', 'Emergency: 112', 'Mission Vatsalya portal: https://missionvatsalya.wcd.gov.in', '', 'Map data © OpenStreetMap contributors')
   return out.join('\r\n')
 }
 
-export default function ClueFile(props: { story: string; clues: Clue[]; result: SearchResult; rejected: Place[] }) {
+export default function ClueFile(props: { story: string; clues: Clue[]; result: SearchResult; rejected: Place[]; busy: boolean; error: string }) {
   const { story, clues, result, rejected } = props
   const date = new Date().toLocaleDateString('en-IN', { day: 'numeric', month: 'long', year: 'numeric' })
 
@@ -58,8 +60,9 @@ export default function ClueFile(props: { story: string; clues: Clue[]; result: 
           </p>
         </div>
         <div className="file-tools">
-          <button className="primary" onClick={() => window.print()}>Print or save as PDF</button>
-          <button className="ghost" onClick={download}>Download as text</button>
+          <button className="primary" disabled={props.busy} onClick={() => window.print()}>{props.busy ? 'Updating the places…' : 'Print or save as PDF'}</button>
+          <button className="ghost" disabled={props.busy} onClick={download}>Download as text</button>
+          {props.error && <p className="error" role="alert">This list may be out of date. {props.error}</p>}
           <p className="small">This file is made on your device. It holds a private story, so share it with care.</p>
         </div>
       </header>
@@ -106,7 +109,7 @@ export default function ClueFile(props: { story: string; clues: Clue[]; result: 
                 {inOrder(p.evidence.filter((e) => !isNote(e.clue_id))).map((e) => (
                   <li key={e.clue_id} className={e.status}>
                     <span className="icon" aria-hidden="true">{ICON[e.status]}</span>
-                    <span><strong>{WORD[e.status]}</strong> {e.detail}</span>
+                    <span><strong>{word(e)}</strong> {e.detail}</span>
                   </li>
                 ))}
               </ul>

@@ -1,5 +1,8 @@
 import type { Clue, Place } from './types'
 
+/** The clue_id the search puts on evidence that comes from the AI's own ideas. */
+export const AI_IDEA = 'suggestion'
+
 /** The quote used when a person adds a clue themselves instead of telling it in the story. */
 export const BY_HAND = 'Added by hand'
 

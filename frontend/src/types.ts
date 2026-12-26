@@ -27,6 +27,9 @@ export type RegionClue = Base & { type: 'region'; value: string }
 export type NoteClue = Base & { type: 'note'; value: string }
 export type Clue = NameClue | TravelClue | LandmarkClue | RegionClue | NoteClue
 
+/** A place the AI thought of from the whole story. The search checks it on the map. */
+export type Idea = { name: string; state?: string }
+
 export type Extraction = { clues: Clue[]; follow_up: string }
 
 export type Status = 'match' | 'conflict' | 'unknown'

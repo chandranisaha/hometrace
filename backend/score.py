@@ -23,7 +23,8 @@ UNSURE = 0.5
 
 SPEEDS = {"train": (20, 60), "bus": (15, 40), "walk": (2, 5), "unknown": (15, 60)}  # km per hour
 SLACK_KM = 2            # a place is a point on the map, not its real outline
-NO_TRAVEL_KM = (30, 150)  # with no travel clue: full points up to 30 km, none from 150 km
+NO_TRAVEL_KM = (30, 150)  # with no journey time: best up to 30 km, nothing from 150 km
+NO_TRAVEL = 0.5         # and only half the points, because people also name places far away
 SAME_PLACE_KM = 3       # "another place" cannot be the home itself
 SPACING_KM = 3          # ten results should not be ten corners of one town
 
@@ -181,7 +182,7 @@ class Search:
         chosen, km_to = np.full(self.count, -1), np.zeros(self.count)
         for a, (table, row, similarity) in enumerate(anchors):
             km = distance_km(table.lat[row], table.lon[row], self.places.lat, self.places.lon)
-            fit = nearby_fit(km)
+            fit = NO_TRAVEL * nearby_fit(km)
             if travels:
                 # An unsure travel clue counts half; the rest is what we would do without it.
                 fit = np.min([weight(t) * travel_fit(km, *travel_range(t))

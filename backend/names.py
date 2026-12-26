@@ -8,6 +8,9 @@ from rapidfuzz.distance import JaroWinkler
 from rapidfuzz.process import cdist
 
 NOISE = r"\b(jn|junction|road|rd|halt|city|cantt|town)\b"
+ENDINGS = ("nagar", "pur", "pura", "gaon", "gav", "gao", "garh", "gad", "abad", "wadi", "vadi",
+           "wada", "vada", "ganj", "khurd", "kalan", "budruk", "kheda", "khedi", "khera", "kheri")
+ENDING_SHARE = 0.25  # how much of the match an ending that both names share can earn
 SOUNDS = [("chh", "c"), ("ch", "c"), ("bh", "b"), ("ph", "f"), ("th", "t"),
           ("dh", "d"), ("kh", "k"), ("gh", "g"), ("jh", "j"), ("sh", "s"),
           ("w", "v"), ("z", "j"), ("q", "k"), ("x", "ks")]
@@ -65,11 +68,23 @@ def clean(s):
     return re.sub(r"[^a-z]", "", re.sub(NOISE, "", to_english(s).lower()))
 
 
-def sound_key(s):
-    s = clean(s)
+def spoken(s):
+    """One spelling for sounds that are written in several ways: Mhow and Mau are both "mau"."""
+    s = re.sub(r"(?<=[a-z])[ao]w(?![aeiou])", "au", clean(s))
     for a, b in SOUNDS:
         s = s.replace(a, b)
-    s = re.sub(r"(.)\1+", r"\1", s.replace("h", "").replace("y", ""))
+    return re.sub(r"(.)\1+", r"\1", s.replace("h", "").replace("y", ""))
+
+
+def split_ending(s):
+    """"billanagar" -> ("billa", "nagar"). No ending if too little of the name would be left."""
+    ending = max((e for e in ENDINGS if s.endswith(e) and len(s) - len(e) >= 3),
+                 key=len, default="")
+    return s[:len(s) - len(ending)], ending
+
+
+def sound_key(s):
+    s = spoken(s)
     return s[:1] + re.sub("[aeiou]", "", s[1:])
 
 
@@ -91,9 +106,13 @@ class NameIndex:
         self.starts = np.concatenate(([0], np.cumsum(counts)[:-1])).astype(int)
         self.ends = self.starts + counts
 
-        cleaned = [clean(name) for name in self.names]
-        self.cleaned, self.to_cleaned = np.unique(cleaned, return_inverse=True)
-        self.cleaned = self.cleaned.tolist()
+        cleaned, self.to_cleaned = np.unique([clean(name) for name in self.names],
+                                             return_inverse=True)
+        split = [split_ending(c) for c in cleaned.tolist()]
+        self.endings = np.array([ending for _, ending in split])
+        # Whole names first, then the same names without their endings.
+        self.cleaned = cleaned.tolist() + [stem for stem, _ in split]
+        self.spoken = [spoken(c) for c in self.cleaned]
         keys, self.to_key = np.unique([sound_key(c) for c in self.cleaned], return_inverse=True)
         self.lengths = np.char.str_len(keys)
         self.letters = np.zeros((len(keys), max(self.lengths.max(), 1)), dtype=np.uint8)
@@ -115,13 +134,26 @@ class NameIndex:
         distance = before[self.lengths, np.arange(rows)]
         return 1 - distance / np.maximum(np.maximum(self.lengths, len(key)), 1)
 
+    def _compare(self, heard, part):
+        """Similarity of one cleaned name with the whole names or the ones without endings."""
+        spelling = np.maximum(*(
+            cdist([mine], theirs[part], scorer=JaroWinkler.similarity, dtype=np.float32)[0]
+            for mine, theirs in ((heard, self.cleaned), (spoken(heard), self.spoken))))
+        return 0.6 * self._sound(sound_key(heard))[self.to_key[part]] + 0.4 * spelling
+
     def _compute(self, heard):
-        if not clean(heard):
+        heard = clean(heard)
+        if not heard:
             return np.zeros(len(self.names), dtype=np.float32)
-        spelling = cdist([clean(heard)], self.cleaned, scorer=JaroWinkler.similarity,
-                         dtype=np.float32)[0]
-        sound = self._sound(sound_key(heard))[self.to_key]
-        return (0.6 * sound + 0.4 * spelling)[self.to_cleaned]
+        count = len(self.endings)
+        same = self._compare(heard, slice(0, count))
+        stem, ending = split_ending(heard)
+        if ending:
+            # Hundreds of places end in Nagar or Pur, so sharing that says little.
+            rest = self._compare(stem, slice(count, None))
+            mixed = ENDING_SHARE * same + (1 - ENDING_SHARE) * rest
+            same = np.where(self.endings == ending, np.minimum(same, mixed), same)
+        return same[self.to_cleaned]
 
     def similarity(self, heard):
         """Best similarity (0 to 1) for each place, over all the names it has."""

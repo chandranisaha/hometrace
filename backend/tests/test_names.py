@@ -1,7 +1,8 @@
 import pytest
 from rapidfuzz.distance import JaroWinkler
 
-from names import CLOSE, NameIndex, clean, romanize, similarity, sound_key
+from names import (CLOSE, ENDING_SHARE, NameIndex, clean, romanize, similarity, sound_key,
+                   split_ending, spoken)
 
 
 def slow_distance(a, b):
@@ -15,17 +16,28 @@ def slow_distance(a, b):
     return d[-1][-1]
 
 
-def slow_similarity(heard, real):
+def slow_compare(heard, real):
     a, b = sound_key(heard), sound_key(real)
     sound = 1 - slow_distance(a, b) / max(len(a), len(b), 1)
-    return 0.6 * sound + 0.4 * JaroWinkler.similarity(clean(heard), clean(real))
+    return 0.6 * sound + 0.4 * max(JaroWinkler.similarity(heard, real),
+                                   JaroWinkler.similarity(spoken(heard), spoken(real)))
+
+
+def slow_similarity(heard, real):
+    heard, real = clean(heard), clean(real)
+    whole = slow_compare(heard, real)
+    (stem, ending), (real_stem, real_ending) = split_ending(heard), split_ending(real)
+    if ending and ending == real_ending:
+        rest = slow_compare(stem, real_stem)
+        return min(whole, ENDING_SHARE * whole + (1 - ENDING_SHARE) * rest)
+    return whole
 
 
 NAMES = ["Burhanpur", "Khandwa", "Ganesh Talai", "Bhopal", "Berasia", "Pune", "Itarsi Junction",
          "Chhindwara", "Nagpur", "Oh", "Jabalpur", "Wardha"]
 
 
-@pytest.mark.parametrize("heard", ["Berampur", "Ginestlay", "Kandva", "Bopal", "Poona", "x"])
+@pytest.mark.parametrize("heard", ["Berampur", "Ginestlay", "Kandva", "Bopal", "Poona", "Rampur", "x"])
 def test_fast_matches_slow(heard):
     fast = NameIndex([[n] for n in NAMES]).similarity(heard)
     for value, real in zip(fast, NAMES):
@@ -43,6 +55,15 @@ def test_best_of_several_names():
 def test_hindi_script(hindi, english):
     assert sound_key(hindi) == sound_key(english), romanize(hindi)
     assert similarity(hindi, english) > 0.9
+
+
+def test_spellings_that_sound_the_same():
+    assert similarity("Mau", "Mhow") == pytest.approx(1)
+
+
+def test_a_shared_ending_says_little():
+    assert similarity("Billa Nagar", "Birlanagar") > similarity("Billa Nagar", "Vithal Nagar") + 0.1
+    assert similarity("Shivaji Nagar", "Shivaji Nagar") == pytest.approx(1)
 
 
 def test_nothing_to_match():

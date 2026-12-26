@@ -1,6 +1,7 @@
 import json
 import sys
 from pathlib import Path
+from threading import BoundedSemaphore
 from types import SimpleNamespace
 
 import pytest
@@ -86,3 +87,13 @@ def test_bad_clue_is_refused_without_repeating_it(client):
     reply = client.post("/api/search", json=bad)
     assert reply.status_code == 422
     assert "secret" not in reply.text
+
+
+def test_only_a_few_stories_are_read_at_once(client, monkeypatch):
+    monkeypatch.setitem(sys.modules, "llm", fake_llm(lambda story: example("extract")))
+    monkeypatch.setattr(main, "reading", BoundedSemaphore(1))
+    with main.reading:
+        assert client.post("/api/extract", json={"story": "a"}).status_code == 503
+        assert client.post("/api/search", json={"clues": []}).status_code == 200
+    for _ in range(2):  # the place is given back each time
+        assert client.post("/api/extract", json={"story": "a"}).status_code == 200

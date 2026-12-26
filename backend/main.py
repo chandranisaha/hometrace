@@ -3,7 +3,7 @@ import time
 from collections import defaultdict, deque
 from contextlib import asynccontextmanager
 from pathlib import Path
-from threading import Lock
+from threading import BoundedSemaphore, Lock
 from typing import Annotated, Literal
 
 from fastapi import FastAPI, HTTPException, Request
@@ -99,7 +99,8 @@ class Limit:
                 self.seen[key].append(now)
 
 
-extract_limit = Limit(10, 600, everyone=100)  # each call costs AI credit
+extract_limit = Limit(10, 600, everyone=100)
+reading = BoundedSemaphore(3)  # a story can take minutes, and must not hold up searches
 search_limit = Limit(120, 60)
 
 
@@ -133,6 +134,8 @@ def extract_clues(body: ExtractRequest, request: Request):
             raise
         raise HTTPException(503, "Reading stories is not available yet.") from None
     extract_limit.check(request)
+    if not reading.acquire(blocking=False):
+        raise HTTPException(503, "Other stories are being read right now. Please try again in a minute.")
     try:
         return extract(story)
     except ExtractionError as error:  # written for the person using the site
@@ -141,6 +144,8 @@ def extract_clues(body: ExtractRequest, request: Request):
         # Only the type: the message could contain part of the story.
         print(f"extract failed: {type(error).__name__}")
         raise HTTPException(502, "Could not read the story just now. Please try again.") from None
+    finally:
+        reading.release()
 
 
 @app.post("/api/search")

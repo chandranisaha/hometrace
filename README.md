@@ -70,7 +70,6 @@ The map has gaps. Only 29% of places have a Hindu temple mapped within 10 km, wh
 We compare HomeTrace with a plain spelling search and with asking an AI model directly, on the same stories. The table will go here once the test stories are in.
 
 ```bash
-pip install -r eval/requirements.txt
 python eval/run.py
 ```
 

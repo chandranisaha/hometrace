@@ -5,7 +5,7 @@
 
 Reads   eval/stories.json   [{"id": "s1", "source": "friend" or "team", "story": "..."}]
         eval/answers.json   {"s1": {"name": "Khandwa", "lat": 21.82, "lon": 76.35}}
-Saves   eval/ai_replies.json   what the AI said, so anyone can repeat the table without a key
+Saves   eval/ai_replies.json   what the AI said, so anyone can repeat the table without the model
         eval/results.json      the rank each method gave the right place, story by story
         eval/results.md        the table for the README
 
@@ -25,54 +25,49 @@ from rapidfuzz.process import cdist
 HERE = Path(__file__).parent
 sys.path.insert(0, str(HERE.parent / "backend"))
 
+from llm import MODEL, ask_json, extract  # noqa: E402
 from names import to_english  # noqa: E402
 from score import Search, distance_km  # noqa: E402
 
 CLOSE_KM = 10
 TOP = 10
-MODEL = "claude-opus-5-6"
 METHODS = ("Plain spelling", "Asking the AI", "HomeTrace")
 
 
+PLACES = {
+    "type": "object",
+    "properties": {"places": {"type": "array", "items": {
+        "type": "object",
+        "properties": {"name": {"type": "string"}, "state": {"type": "string"},
+                       "lat": {"type": "number"}, "lon": {"type": "number"}},
+        "required": ["name", "state", "lat", "lon"]}}},
+    "required": ["places"],
+}
+
+
 def ask_ai(story):
-    """The chatbot method: ten places straight from the model, with no map data."""
-    import anthropic
-    from pydantic import BaseModel
-
-    class Place(BaseModel):
-        name: str
-        state: str
-        lat: float
-        lon: float
-
-    class Places(BaseModel):
-        places: list[Place]
-
-    reply = anthropic.Anthropic().messages.parse(
-        model=MODEL, max_tokens=16000, output_format=Places,
-        messages=[{"role": "user", "content": (
-            "This person is describing a home in Madhya Pradesh or Maharashtra, India, that they "
-            "left as a young child. Names may be misheard. List the ten real places that are most "
-            f"likely to be their home, best guess first, with coordinates.\n\n<story>\n{story}\n</story>")}])
-    if reply.stop_reason != "end_turn":
-        raise RuntimeError(f"no usable reply: {reply.stop_reason}")
-    return [p.model_dump() for p in reply.parsed_output.places[:TOP]]
+    """The chatbot method: ten places straight from the same model, with no map data."""
+    reply = ask_json(
+        "A person describes a home in Madhya Pradesh or Maharashtra, India, that they left as a "
+        "young child. Names may be misheard. List the ten real places that are most likely to be "
+        "their home, best guess first, with coordinates.",
+        f"<story>\n{story}\n</story>", PLACES)
+    return reply["places"][:TOP]
 
 
 def read_story(story):
-    from llm import extract
     return extract(story)["clues"]
 
 
 class Replies:
-    """AI replies saved on disk, keyed by the exact story text."""
+    """AI replies saved on disk, keyed by the model and the exact story text."""
 
     def __init__(self, path, fresh):
         self.path = path
         self.saved = json.loads(path.read_text("utf-8")) if path.exists() and not fresh else {}
 
     def get(self, kind, story, ask):
-        key = f"{kind}:{hashlib.sha256(story.encode()).hexdigest()[:16]}"
+        key = f"{kind}:{MODEL}:{hashlib.sha256(story.encode()).hexdigest()[:16]}"
         if key not in self.saved:
             self.saved[key] = ask(story)
             self.path.write_text(json.dumps(self.saved, ensure_ascii=False, indent=1), "utf-8")

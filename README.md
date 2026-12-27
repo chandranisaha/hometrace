@@ -93,12 +93,14 @@ The map has gaps. Only 29% of places have a Hindu temple mapped within 10 km, wh
 
 An answer counts as right within 10 km. Seven stories is a small test, so treat this as a first sign and not as proof. The facts come from published childhood memories. We wrote the stories in our own words, with AI help, and misspelled the place names ourselves. Those misspellings are close to the real names, which helps a spelling search. Real memories may be further off.
 
-**Where it failed.** In one story the child remembers "Shigonda". The place is Shrigonda, and the spelling search puts it first. We missed it. The AI wrote the name down as an unsure village, so our scoring gave it half points, and less again because Shrigonda is a town. Shegaon, a town the AI suggested, then scored higher. A close match to a remembered name should be harder to beat. We found this after the final test, so we did not fix it and score the same stories again.
+**Where it failed.** In one story the child remembers "Shigonda". The place is Shrigonda, and the spelling search puts it first. We missed it. The AI wrote the name down as an unsure village, so our scoring gave it half points, and less again because Shrigonda is a town. Shegaon, a town the AI suggested, then scored higher. A close match to a remembered name should be harder to beat. We fixed this after the final test. On the same seven stories the app now gets 6 in the top ten, but that doesn't count as a result, because we had already seen the answers. The table shows the version we tested.
 
-Everything is in [eval/final](eval/final), with the AI's replies saved, so anyone can repeat the table without the model:
+Everything is in [eval/final](eval/final), with the AI's replies saved, so anyone can repeat the table without the model. Use the version from before that fix:
 
 ```bash
+git checkout e5f60b2
 python eval/run.py --folder eval/final
+git checkout main
 ```
 
 **The first test went badly.** On eight stories we had not tuned anything on, just asking the AI beat us:

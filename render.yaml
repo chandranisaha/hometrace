@@ -7,7 +7,7 @@ services:
     region: singapore
     healthCheckPath: /
     envVars:
-      # Lets Google run the open model gemma-4-31b-it for us. Render asks for the key; it is never in this repo.
+      # Lets the site use Google's Gemini API to read stories. Render asks for the key; it is never in this repo.
       # Without it, everything works except reading new stories.
       - key: GEMINI_API_KEY
         sync: false

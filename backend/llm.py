@@ -27,10 +27,10 @@ from difflib import SequenceMatcher
 # An open model served by Ollama, on this machine or one we run, so no key is needed.
 MODEL = os.environ.get("HOMETRACE_MODEL", "gemma4:31b")
 OLLAMA = os.environ.get("HOMETRACE_OLLAMA", "http://127.0.0.1:11434")
-# On a small web host there is no room for the model. With a key, Google runs the same open model for us.
+# On a small web host there is no room for the model. With a key, Google's Gemini API is used instead.
 GEMINI_KEY = os.environ.get("GEMINI_API_KEY", "").strip()
-GEMINI_MODEL = os.environ.get("GEMINI_MODEL", "").strip() or "gemma-4-31b-it"
-GEMINI_SPARE = "gemma-4-26b-a4b-it"  # a smaller Gemma 4, for when the first one is busy
+GEMINI_MODEL = os.environ.get("GEMINI_MODEL", "").strip() or "gemini-3.5-flash-lite"
+GEMINI_SPARES = ["gemini-3.1-flash-lite", "gemma-4-31b-it"]  # for when the first one is busy
 GEMINI = "https://generativelanguage.googleapis.com/v1beta/models/{}:generateContent"
 BUSY = (429, 500, 503)
 TIMEOUT = 300  # seconds; a small machine can need minutes
@@ -177,8 +177,8 @@ def _send(request: urllib.request.Request) -> dict:
 
 
 def _ask_google(system: str, user: str, schema: dict) -> dict:
-    """Try again when Google is busy, then use the smaller model."""
-    enforce, models = True, [GEMINI_MODEL, GEMINI_MODEL, GEMINI_SPARE, GEMINI_SPARE]
+    """Try again when Google is busy, then use another model."""
+    enforce, models = True, [GEMINI_MODEL, GEMINI_MODEL, *GEMINI_SPARES]
     while True:
         try:
             return _send(_gemini_request(system, user, schema, models[0], enforce))

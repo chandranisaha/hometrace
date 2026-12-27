@@ -25,7 +25,7 @@ A child who gets separated from their family may remember very little: a station
 \begin{center}\resizebox{\textwidth}{!}{\input{diagram}}\end{center}
 \vspace{-4pt}
 \begin{itemize}
-\item \textbf{The AI does two jobs.} It reads the story into clues, and it suggests places from the whole story, such as the work, the food and the landscape. It is an open model, Gemma 4 (31B). With Ollama it runs on your own machine, so no story goes to an outside company. The public demo uses the same model on Google's API instead, and says so.
+\item \textbf{The AI does two jobs.} It reads the story into clues, and it suggests places from the whole story, such as the work, the food and the landscape. It is an open model, Gemma 4 (31B). With Ollama it runs on your own machine, so no story goes to an outside company. The public demo uses Google's Gemini API instead, and says so. With an API key, other models can be used too. The results below are for Gemma 4.
 \item \textbf{Its answers are not trusted.} Every quote must appear in the story. If the model ``corrects'' Berampur to Burhanpur, code turns it back, because the misheard name is the evidence.
 \item \textbf{Names are matched by sound} in English, Hindi and Marathi. ``Kandva'' finds Khandwa.
 \item \textbf{Every point has a reason.} Each place shows what matched and what the map cannot tell us. A missing landmark counts as unknown, never against a place.

@@ -57,9 +57,10 @@ export default function StoryStep(props: {
         </button>
       </div>
       <p id="privacy" className="small privacy">
-        We do not save your story. To find the clues and suggest places, its text goes to an open AI model
-        {ai === 'own' && ' that we run ourselves, not to an AI company'}
-        {ai === 'google' && ' run by Google'}.{' '}
+        We do not save your story. To find the clues and suggest places, its text goes to{' '}
+        {ai === 'own' && 'an open AI model that we run ourselves, not to an AI company'}
+        {ai === 'google' && 'Google’s Gemini AI'}
+        {ai === null && 'an AI model'}.{' '}
         {ai === 'google' && (
           <b>
             This is a public demo. Google may keep the text and use it to improve its products, so please do not enter

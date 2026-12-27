@@ -51,7 +51,7 @@ docker build -t hometrace .
 docker run -p 8000:8000 hometrace
 ```
 
-**To put it online,** `render.yaml` sets it up on [Render](https://render.com): choose New, then Blueprint, then this repo. The app fits in 512 MB of memory. The AI model doesn't, so it has to run on another machine.
+**To put it online,** `render.yaml` sets it up on [Render](https://render.com): choose New, then Blueprint, then this repo. The app fits in 512 MB of memory. The AI model doesn't, so Render asks for a `GEMINI_API_KEY` and Google's Gemini API runs the open model `gemma-4-31b-it` for us. On the free tier Google may use the text to improve its products, so the site warns people not to enter a real, private story there. For real cases, run it with Ollama on your own machine, so that no story goes to an outside company. Our test results below come from the Ollama version.
 
 **Tests**
 

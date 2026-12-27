@@ -154,6 +154,13 @@ def ask_model(task, body: StoryRequest, request: Request):
         reading.release()
 
 
+@app.get("/api/about")
+def about():
+    """Who runs the AI model, so the story page can say where a story goes."""
+    import llm
+    return {"ai": "google" if llm.GEMINI_KEY else "own"}
+
+
 @app.post("/api/extract")
 def extract_clues(body: StoryRequest, request: Request):
     return ask_model("extract", body, request)

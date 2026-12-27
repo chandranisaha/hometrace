@@ -25,6 +25,9 @@ from difflib import SequenceMatcher
 # An open model served by Ollama, on this machine or one we run, so no key is needed.
 MODEL = os.environ.get("HOMETRACE_MODEL", "gemma4:31b")
 OLLAMA = os.environ.get("HOMETRACE_OLLAMA", "http://127.0.0.1:11434")
+# On a small web host there is no room for the model. With a key, Google runs the same open model for us.
+GEMINI_KEY = os.environ.get("GEMINI_API_KEY", "").strip()
+GEMINI = "https://generativelanguage.googleapis.com/v1beta/models/gemma-4-31b-it:generateContent"
 TIMEOUT = 300  # seconds; a small machine can need minutes
 MAX_STORY_CHARS = 5000
 
@@ -117,8 +120,7 @@ SCHEMA = _obj(
 )
 
 
-def ask_json(system: str, user: str, schema: dict) -> dict:
-    """One question to the local model. The reply is JSON in the shape of the schema."""
+def _ollama_request(system: str, user: str, schema: dict) -> urllib.request.Request:
     body = {
         "model": MODEL,
         "messages": [{"role": "system", "content": system}, {"role": "user", "content": user}],
@@ -128,20 +130,49 @@ def ask_json(system: str, user: str, schema: dict) -> dict:
         "keep_alive": "30m",
         "options": {"temperature": 0, "seed": 1, "num_ctx": 8192, "num_predict": 2500},
     }
-    request = urllib.request.Request(
+    return urllib.request.Request(
         f"{OLLAMA}/api/chat", json.dumps(body).encode(), {"Content-Type": "application/json"})
+
+
+def _gemini_request(system: str, user: str, schema: dict) -> urllib.request.Request:
+    body = {
+        "systemInstruction": {"parts": [{"text": system}]},
+        "contents": [{"role": "user", "parts": [{"text": user}]}],
+        "generationConfig": {
+            "temperature": 0, "seed": 1, "maxOutputTokens": 2500,
+            "responseMimeType": "application/json", "responseJsonSchema": schema,
+        },
+    }
+    # The key goes in a header, because addresses end up in logs.
+    return urllib.request.Request(
+        GEMINI, json.dumps(body).encode(), {"Content-Type": "application/json", "x-goog-api-key": GEMINI_KEY})
+
+
+def _answer(reply: dict) -> tuple[str, str]:
+    """Why the model stopped, and what it wrote."""
+    if not GEMINI_KEY:
+        return reply.get("done_reason", ""), reply["message"]["content"]
+    answer = reply["candidates"][0]
+    parts = answer.get("content", {}).get("parts", [])
+    return answer.get("finishReason", "").lower(), "".join(p.get("text", "") for p in parts if not p.get("thought"))
+
+
+def ask_json(system: str, user: str, schema: dict) -> dict:
+    """One question to the model. The reply is JSON in the shape of the schema."""
+    request = (_gemini_request if GEMINI_KEY else _ollama_request)(system, user, schema)
     try:
         with urllib.request.urlopen(request, timeout=TIMEOUT) as response:
             reply = json.load(response)
     except (OSError, ValueError) as e:  # not running, model not downloaded, too slow
         print(f"llm.py: {type(e).__name__} {getattr(e, 'code', '')}", file=sys.stderr)  # never the story
         raise ExtractionError("The AI is not available right now. You can still add clues by hand.") from e
-    if reply.get("done_reason") != "stop":
-        print(f"llm.py: stopped with {reply.get('done_reason')}", file=sys.stderr)
-        raise ExtractionError("We could not read that story. Please try again, or add clues by hand.")
     try:
-        return json.loads(reply["message"]["content"])
-    except (KeyError, ValueError) as e:
+        stopped, text = _answer(reply)
+        if stopped != "stop":
+            print(f"llm.py: stopped with {stopped}", file=sys.stderr)
+            raise ExtractionError("We could not read that story. Please try again, or add clues by hand.")
+        return json.loads(text)
+    except (KeyError, IndexError, ValueError) as e:
         raise ExtractionError("We could not read that story. Please try again, or add clues by hand.") from e
 
 

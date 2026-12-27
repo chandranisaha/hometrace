@@ -22,6 +22,10 @@ async function post<T>(path: string, body: unknown, signal?: AbortSignal): Promi
   return data
 }
 
+/** Who runs the AI model: "google" on the public demo, "own" when it runs on our machine. */
+export const whoRunsAI = (): Promise<string | null> =>
+  fetch('/api/about').then((r) => r.json()).then((d) => d.ai ?? null).catch(() => null)
+
 export const extract = (story: string) => post<Extraction>('/api/extract', { story })
 
 export const suggest = (story: string) => post<{ suggestions: Idea[] }>('/api/suggest', { story })

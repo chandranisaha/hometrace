@@ -194,6 +194,22 @@ def test_ai_problems_become_a_message_for_the_user(monkeypatch, body):
         llm.extract(EN)
 
 
+def test_google_can_run_the_model(monkeypatch):
+    answer = raw(landmarks=[mark("dam", "We played near the dam")])
+    monkeypatch.setattr(llm, "GEMINI_KEY", "test-key")
+    parts = [{"text": "hmm", "thought": True}, {"text": json.dumps(answer)}]
+    sent = ollama_says(monkeypatch, json.dumps({"candidates": [{"finishReason": "STOP", "content": {"parts": parts}}]}))
+    assert [c["value"] for c in llm.extract(EN)["clues"]] == ["dam"]
+    assert EN in sent["contents"][0]["parts"][0]["text"] and "test-key" not in json.dumps(sent)
+
+
+def test_a_blocked_google_answer_becomes_a_message(monkeypatch):
+    monkeypatch.setattr(llm, "GEMINI_KEY", "test-key")
+    ollama_says(monkeypatch, json.dumps({"candidates": []}))
+    with pytest.raises(llm.ExtractionError, match="by hand"):
+        llm.extract(EN)
+
+
 @pytest.mark.parametrize("question,story", [
     ("उस जगह के बारे में और क्या याद है?", EN),
     ("Us jagah ke baare mein aur kya yaad hai?", EN),

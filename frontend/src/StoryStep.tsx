@@ -1,4 +1,5 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
+import { whoRunsAI } from './api'
 
 const MAX = 5000
 
@@ -12,6 +13,8 @@ export default function StoryStep(props: {
   onByHand: () => void
 }) {
   const [tried, setTried] = useState(false)
+  const [ai, setAi] = useState<string | null>(null)
+  useEffect(() => void whoRunsAI().then(setAi), [])
   const empty = !props.story.trim()
   return (
     <form
@@ -54,8 +57,16 @@ export default function StoryStep(props: {
         </button>
       </div>
       <p id="privacy" className="small privacy">
-        We do not save your story. To find the clues and suggest places, its text goes to an open AI model that we run
-        ourselves, not to an AI company. You can leave out names of people. Adding clues by hand sends nothing to the AI.
+        We do not save your story. To find the clues and suggest places, its text goes to an open AI model
+        {ai === 'own' && ' that we run ourselves, not to an AI company'}
+        {ai === 'google' && ' run by Google'}.{' '}
+        {ai === 'google' && (
+          <b>
+            This is a public demo. Google may keep the text and use it to improve its products, so please do not enter
+            someone’s real, private story here.{' '}
+          </b>
+        )}
+        You can leave out names of people. Adding clues by hand sends nothing to the AI.
       </p>
     </form>
   )

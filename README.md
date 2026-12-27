@@ -4,7 +4,7 @@ HomeTrace turns broken childhood memories into a short, explained list of places
 
 Someone separated from their family as a child may only remember a station name that sounds a bit off, a dam, or two hours on a train. You type in what you remember, check the clues it picked out, and get ten possible places on a map with the reason for each one. It covers Madhya Pradesh and Maharashtra.
 
-Built for ForgeHacks December 2026, AI for Social Good track, by Chandrani and Maithily. **[Watch the demo video](https://www.youtube.com/watch?v=txkYCuVETBQ)** (under 3 minutes). The two-page summary is in [docs/HomeTrace-brief.pdf](docs/HomeTrace-brief.pdf), and the full plan is in [PROJECT.md](PROJECT.md).
+Built for ForgeHacks December 2026, AI for Social Good track, by Chandrani and Maithily. **[Try it](https://hometrace.onrender.com)** (the first visit can take about a minute, while the free server wakes up) or **[watch the demo video](https://www.youtube.com/watch?v=txkYCuVETBQ)** (under 3 minutes). The two-page summary is in [docs/HomeTrace-brief.pdf](docs/HomeTrace-brief.pdf), and the full plan is in [PROJECT.md](PROJECT.md).
 
 ![The results page: ten possible places on a map, with the reasons for each one](docs/screenshot-places.jpg)
 

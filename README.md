@@ -82,7 +82,38 @@ The map has gaps. Only 29% of places have a Hindu temple mapped within 10 km, wh
 
 ## Does it work?
 
-**Partly.** On seven stories we had never tested on, run once with the scoring frozen, HomeTrace beat asking the AI, but a plain spelling search found one more place than we did.
+**Better than the simpler ways, but not every time.** We wrote 109 new stories, froze the stories and the scoring, and scored them once. The right place was in our ten for 82 of them.
+
+| Method | Right place first | In the top ten |
+|---|---|---|
+| Plain spelling | 19 of 109 | 53 of 109 |
+| Asking the AI | 33 of 109 | 64 of 109 |
+| HomeTrace, clues only | 50 of 109 | 74 of 109 |
+| **HomeTrace** | **55 of 109** | **82 of 109** |
+
+An answer counts as right within 10 km. With 109 stories, the true top-ten rate is probably somewhere between 66% and 82%.
+
+It depends a lot on whether the person remembers a name:
+
+| What they remember | Stories | HomeTrace, top ten | Asking the AI, top ten |
+|---|---|---|---|
+| A name that is slightly wrong | 43 | 36 | 29 |
+| A name that is very wrong | 44 | 35 | 24 |
+| No name for home | 22 | 11 | 11 |
+
+By language, the right place was in the top ten for 39 of 55 stories in English, 19 of 27 in Hinglish, 14 of 16 in Hindi and 10 of 11 in Marathi.
+
+**What this test can't show.** These are not real people's memories. We wrote them with AI help, from facts about each place on Wikipedia, and chose the misspellings ourselves. Real memories are messier and hold fewer facts. The AI has probably read the same Wikipedia pages too, which helps it here. And when the person has no name for home, we do no better than asking the AI.
+
+Everything is in [eval/hundred](eval/hundred), with the AI's replies saved, so you can repeat the table without the model:
+
+```bash
+python eval/run.py --folder eval/hundred
+```
+
+### Stories from published memories
+
+This test is closer to real life, but much smaller. On seven stories we had never tested on, run once with the scoring frozen, HomeTrace beat asking the AI, but a plain spelling search found one more place than we did.
 
 | Method | Right place first | In the top ten |
 |---|---|---|
@@ -91,7 +122,7 @@ The map has gaps. Only 29% of places have a Hindu temple mapped within 10 km, wh
 | HomeTrace, clues only | 1 of 7 | 1 of 7 |
 | **HomeTrace** | **3 of 7** | 4 of 7 |
 
-An answer counts as right within 10 km. Seven stories is a small test, so treat this as a first sign and not as proof. The facts come from published childhood memories. We wrote the stories in our own words, with AI help, and misspelled the place names ourselves. Those misspellings are close to the real names, which helps a spelling search. Real memories may be further off.
+Seven stories is a small test, so treat this as a first sign and not as proof. The facts come from published childhood memories. We wrote the stories in our own words, with AI help, and misspelled the place names ourselves. Those misspellings are close to the real names, which helps a spelling search. Real memories may be further off.
 
 **Where it failed.** In one story the child remembers "Shigonda". The place is Shrigonda, and the spelling search puts it first. We missed it. The AI wrote the name down as an unsure village, so our scoring gave it half points, and less again because Shrigonda is a town. Shegaon, a town the AI suggested, then scored higher. A close match to a remembered name should be harder to beat. We fixed this after the final test. On the same seven stories the app now gets 6 in the top ten, but that doesn't count as a result, because we had already seen the answers. The table shows the version we tested.
 
@@ -103,7 +134,9 @@ python eval/run.py --folder eval/final
 git checkout main
 ```
 
-**The first test went badly.** On eight stories we had not tuned anything on, just asking the AI beat us:
+### The first test went badly
+
+On eight stories we had not tuned anything on, just asking the AI beat us:
 
 | Method | Right place first | In the top ten |
 |---|---|---|

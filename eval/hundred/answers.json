@@ -1,0 +1,664 @@
+{
+ "w001": {
+  "name": "Neemuch",
+  "state": "Madhya Pradesh",
+  "lat": 24.46187389,
+  "lon": 74.87201694
+ },
+ "w002": {
+  "name": "Aharji",
+  "state": "Madhya Pradesh",
+  "lat": 24.75,
+  "lon": 79.14
+ },
+ "w003": {
+  "name": "Ajaigarh",
+  "state": "Madhya Pradesh",
+  "lat": 24.9015,
+  "lon": 80.2584,
+  "point": "Wikidata"
+ },
+ "w004": {
+  "name": "Yerad",
+  "state": "Maharashtra",
+  "lat": 17.3636,
+  "lon": 73.856
+ },
+ "w005": {
+  "name": "Kenud",
+  "state": "Madhya Pradesh",
+  "lat": 22.0864191,
+  "lon": 76.4466803
+ },
+ "w006": {
+  "name": "Pabal",
+  "state": "Maharashtra",
+  "lat": 18.83083333,
+  "lon": 74.05277778
+ },
+ "w007": {
+  "name": "Madhi",
+  "state": "Maharashtra",
+  "lat": 19.1552,
+  "lon": 75.1045
+ },
+ "w008": {
+  "name": "Kosamkheda",
+  "state": "Madhya Pradesh",
+  "lat": 22.866053,
+  "lon": 79.152031
+ },
+ "w009": {
+  "name": "Khede",
+  "state": "Maharashtra",
+  "lat": 20.91,
+  "lon": 74.63
+ },
+ "w010": {
+  "name": "Vangaon",
+  "state": "Maharashtra",
+  "lat": 19.86666667,
+  "lon": 72.75
+ },
+ "w011": {
+  "name": "Kondivali",
+  "state": "Maharashtra",
+  "lat": 17.67694444,
+  "lon": 73.38361111
+ },
+ "w012": {
+  "name": "Panna, Madhya Pradesh",
+  "state": "Madhya Pradesh",
+  "lat": 24.72043389,
+  "lon": 80.18626361
+ },
+ "w013": {
+  "name": "Badagaon",
+  "state": "Madhya Pradesh",
+  "lat": 24.56833333,
+  "lon": 79.01805556
+ },
+ "w014": {
+  "name": "Chinchkhede",
+  "state": "Maharashtra",
+  "lat": 20.8389,
+  "lon": 74.9347,
+  "point": "map, fits 22 km from Dhule"
+ },
+ "w015": {
+  "name": "Tawa Nagar",
+  "state": "Madhya Pradesh",
+  "lat": 22.57,
+  "lon": 77.96
+ },
+ "w016": {
+  "name": "Kailaras",
+  "state": "Madhya Pradesh",
+  "lat": 26.32,
+  "lon": 77.62
+ },
+ "w017": {
+  "name": "Haregaon",
+  "state": "Maharashtra",
+  "lat": 19.67,
+  "lon": 74.71
+ },
+ "w019": {
+  "name": "Rehli",
+  "state": "Madhya Pradesh",
+  "lat": 23.63,
+  "lon": 79.08
+ },
+ "w020": {
+  "name": "Atigre",
+  "state": "Maharashtra",
+  "lat": 16.73916667,
+  "lon": 74.36472222
+ },
+ "w021": {
+  "name": "Manawar",
+  "state": "Madhya Pradesh",
+  "lat": 22.23,
+  "lon": 75.08
+ },
+ "w022": {
+  "name": "Ichhawar",
+  "state": "Madhya Pradesh",
+  "lat": 23.02,
+  "lon": 77.02
+ },
+ "w024": {
+  "name": "Harana, Rajgarh",
+  "state": "Madhya Pradesh",
+  "lat": 23.767901,
+  "lon": 76.528384
+ },
+ "w025": {
+  "name": "Banda, Maharashtra",
+  "state": "Maharashtra",
+  "lat": 15.81273611,
+  "lon": 73.86132778
+ },
+ "w026": {
+  "name": "Chirakhan",
+  "state": "Madhya Pradesh",
+  "lat": 22.1246941,
+  "lon": 76.4401354
+ },
+ "w027": {
+  "name": "Lahar, India",
+  "state": "Madhya Pradesh",
+  "lat": 26.1939,
+  "lon": 78.9414,
+  "point": "Wikidata"
+ },
+ "w028": {
+  "name": "Palsi Zasi",
+  "state": "Maharashtra",
+  "lat": 21.0585505,
+  "lon": 76.6727257
+ },
+ "w029": {
+  "name": "Kanhersar",
+  "state": "Maharashtra",
+  "lat": 18.83083333,
+  "lon": 74.05277778
+ },
+ "w030": {
+  "name": "Sondani",
+  "state": "Madhya Pradesh",
+  "lat": 24.0413,
+  "lon": 75.0918
+ },
+ "w031": {
+  "name": "Ratlam",
+  "state": "Madhya Pradesh",
+  "lat": 23.334,
+  "lon": 75.037
+ },
+ "w032": {
+  "name": "Diwiparangi",
+  "state": "Maharashtra",
+  "lat": 18.5555227,
+  "lon": 72.975719
+ },
+ "w033": {
+  "name": "Tunki",
+  "state": "Maharashtra",
+  "lat": 21.111025,
+  "lon": 76.69405556
+ },
+ "w034": {
+  "name": "Karhati",
+  "state": "Maharashtra",
+  "lat": 18.26,
+  "lon": 74.42
+ },
+ "w035": {
+  "name": "Islamnagar, Bhopal",
+  "state": "Madhya Pradesh",
+  "lat": 23.3547403,
+  "lon": 77.4171237
+ },
+ "w036": {
+  "name": "Seondha",
+  "state": "Madhya Pradesh",
+  "lat": 26.16,
+  "lon": 78.78
+ },
+ "w037": {
+  "name": "Lanji",
+  "state": "Madhya Pradesh",
+  "lat": 21.5074,
+  "lon": 80.5512
+ },
+ "w038": {
+  "name": "Alkuti",
+  "state": "Maharashtra",
+  "lat": 19.05,
+  "lon": 74.23
+ },
+ "w039": {
+  "name": "Bhainsdehi",
+  "state": "Madhya Pradesh",
+  "lat": 21.65,
+  "lon": 77.63
+ },
+ "w040": {
+  "name": "Datia",
+  "state": "Madhya Pradesh",
+  "lat": 25.67,
+  "lon": 78.47
+ },
+ "w041": {
+  "name": "Aagarwadi",
+  "state": "Maharashtra",
+  "lat": 19.585339,
+  "lon": 72.7684473
+ },
+ "w042": {
+  "name": "Kusumba (Maharashtra)",
+  "state": "Maharashtra",
+  "lat": 20.91666667,
+  "lon": 74.65
+ },
+ "w043": {
+  "name": "Akkalkot",
+  "state": "Maharashtra",
+  "lat": 17.525,
+  "lon": 76.20555556
+ },
+ "w044": {
+  "name": "Renapur",
+  "state": "Maharashtra",
+  "lat": 18.51666667,
+  "lon": 76.6
+ },
+ "w045": {
+  "name": "Kukshi",
+  "state": "Madhya Pradesh",
+  "lat": 22.2,
+  "lon": 74.75
+ },
+ "w046": {
+  "name": "Hanumana",
+  "state": "Madhya Pradesh",
+  "lat": 24.775,
+  "lon": 82.09
+ },
+ "w047": {
+  "name": "Hoshangabad",
+  "state": "Madhya Pradesh",
+  "lat": 22.75,
+  "lon": 77.72
+ },
+ "w048": {
+  "name": "Sukhi Sewaniya",
+  "state": "Madhya Pradesh",
+  "lat": 23.353676,
+  "lon": 77.4852541
+ },
+ "w049": {
+  "name": "Dahitane",
+  "state": "Maharashtra",
+  "lat": 18.0079127,
+  "lon": 75.7683995
+ },
+ "w050": {
+  "name": "Multai",
+  "state": "Madhya Pradesh",
+  "lat": 21.77,
+  "lon": 78.25
+ },
+ "w051": {
+  "name": "Pedgaon, Ahmednagar",
+  "state": "Maharashtra",
+  "lat": 18.51166667,
+  "lon": 74.7075
+ },
+ "w052": {
+  "name": "Gotegaon",
+  "state": "Madhya Pradesh",
+  "lat": 23.04388889,
+  "lon": 79.48861111
+ },
+ "w053": {
+  "name": "Argaon",
+  "state": "Maharashtra",
+  "lat": 16.778999,
+  "lon": 73.64553
+ },
+ "w054": {
+  "name": "Sus, Pune",
+  "state": "Maharashtra",
+  "lat": 18.5537,
+  "lon": 73.7527,
+  "point": "map, fits the hills named in the article"
+ },
+ "w055": {
+  "name": "Rajgarh, Madhya Pradesh",
+  "state": "Madhya Pradesh",
+  "lat": 24.0083,
+  "lon": 76.7325,
+  "point": "Wikidata"
+ },
+ "w056": {
+  "name": "Badoni",
+  "state": "Madhya Pradesh",
+  "lat": 25.68,
+  "lon": 78.37
+ },
+ "w057": {
+  "name": "Sonale",
+  "state": "Maharashtra",
+  "lat": 20.7448169,
+  "lon": 75.6859517
+ },
+ "w058": {
+  "name": "Sanawad",
+  "state": "Madhya Pradesh",
+  "lat": 22.18332778,
+  "lon": 76.0667
+ },
+ "w059": {
+  "name": "Badraon Tiwariyan",
+  "state": "Madhya Pradesh",
+  "lat": 24.83405,
+  "lon": 81.38865
+ },
+ "w060": {
+  "name": "Maheshwar",
+  "state": "Madhya Pradesh",
+  "lat": 22.1769,
+  "lon": 75.5856,
+  "point": "Wikidata"
+ },
+ "w061": {
+  "name": "Sheopur",
+  "state": "Madhya Pradesh",
+  "lat": 25.67,
+  "lon": 76.7
+ },
+ "w062": {
+  "name": "Datiware",
+  "state": "Maharashtra",
+  "lat": 19.510498,
+  "lon": 72.772311
+ },
+ "w063": {
+  "name": "Nagarsol",
+  "state": "Maharashtra",
+  "lat": 20.1,
+  "lon": 74.543
+ },
+ "w064": {
+  "name": "Mauganj",
+  "state": "Madhya Pradesh",
+  "lat": 24.68,
+  "lon": 81.88
+ },
+ "w065": {
+  "name": "Bhanwarkuan",
+  "state": "Madhya Pradesh",
+  "lat": 22.6906289,
+  "lon": 75.8695624
+ },
+ "w066": {
+  "name": "Kadwaya",
+  "state": "Madhya Pradesh",
+  "lat": 24.96305556,
+  "lon": 77.91527778
+ },
+ "w067": {
+  "name": "Gyaraspur",
+  "state": "Madhya Pradesh",
+  "lat": 23.66666667,
+  "lon": 78.1
+ },
+ "w068": {
+  "name": "Nandurbar",
+  "state": "Maharashtra",
+  "lat": 21.37,
+  "lon": 74.25
+ },
+ "w069": {
+  "name": "Budhgaon",
+  "state": "Maharashtra",
+  "lat": 16.9,
+  "lon": 74.6
+ },
+ "w070": {
+  "name": "Kotij",
+  "state": "Maharashtra",
+  "lat": 17.355677,
+  "lon": 74.435779
+ },
+ "w071": {
+  "name": "Sardarwadi",
+  "state": "Maharashtra",
+  "lat": 17.9276,
+  "lon": 76.8579,
+  "point": "map, fits 10 km from Basavakalyan"
+ },
+ "w072": {
+  "name": "Etapalli",
+  "state": "Maharashtra",
+  "lat": 19.6,
+  "lon": 80.23
+ },
+ "w073": {
+  "name": "Karjat, Ahmednagar",
+  "state": "Maharashtra",
+  "lat": 18.55,
+  "lon": 75
+ },
+ "w074": {
+  "name": "Pimpalner, Parner",
+  "state": "Maharashtra",
+  "lat": 18.92,
+  "lon": 74.41
+ },
+ "w075": {
+  "name": "Sagar, Madhya Pradesh",
+  "state": "Madhya Pradesh",
+  "lat": 23.838505,
+  "lon": 78.7397
+ },
+ "w076": {
+  "name": "Borivali",
+  "state": "Maharashtra",
+  "lat": 19.23,
+  "lon": 72.86
+ },
+ "w077": {
+  "name": "Ujjain",
+  "state": "Madhya Pradesh",
+  "lat": 23.17,
+  "lon": 75.79
+ },
+ "w078": {
+  "name": "Mandangad",
+  "state": "Maharashtra",
+  "lat": 17.98333333,
+  "lon": 73.25
+ },
+ "w079": {
+  "name": "Navapur",
+  "state": "Maharashtra",
+  "lat": 21.17,
+  "lon": 73.78
+ },
+ "w080": {
+  "name": "Jalgaon Jamod",
+  "state": "Maharashtra",
+  "lat": 21.0486,
+  "lon": 76.5344
+ },
+ "w081": {
+  "name": "Sleemanabad",
+  "state": "Madhya Pradesh",
+  "lat": 23.6369,
+  "lon": 80.2507,
+  "point": "map, fits 32 km from Katni"
+ },
+ "w082": {
+  "name": "Sarvan, Madhya Pradesh",
+  "state": "Madhya Pradesh",
+  "lat": 23.48472222,
+  "lon": 74.82916667
+ },
+ "w083": {
+  "name": "Paud",
+  "state": "Maharashtra",
+  "lat": 18.52416667,
+  "lon": 73.61583333
+ },
+ "w084": {
+  "name": "Antri",
+  "state": "Madhya Pradesh",
+  "lat": 26.05805556,
+  "lon": 78.21
+ },
+ "w085": {
+  "name": "Chincholi, Ambegaon",
+  "state": "Maharashtra",
+  "lat": 19.05605556,
+  "lon": 73.85361111
+ },
+ "w086": {
+  "name": "Kihim",
+  "state": "Maharashtra",
+  "lat": 18.7286,
+  "lon": 72.8676
+ },
+ "w087": {
+  "name": "Narmada Nagar",
+  "state": "Madhya Pradesh",
+  "lat": 22.27777778,
+  "lon": 76.46388889
+ },
+ "w088": {
+  "name": "Karitalai",
+  "state": "Madhya Pradesh",
+  "lat": 24.0564,
+  "lon": 80.7153
+ },
+ "w089": {
+  "name": "Bhatkhedi",
+  "state": "Madhya Pradesh",
+  "lat": 22.5964974,
+  "lon": 75.7117013
+ },
+ "w090": {
+  "name": "Dhawade",
+  "state": "Maharashtra",
+  "lat": 21.33,
+  "lon": 74.48
+ },
+ "w091": {
+  "name": "Ravet, Pune",
+  "state": "Maharashtra",
+  "lat": 18.6606,
+  "lon": 73.7322
+ },
+ "w092": {
+  "name": "Karli, India",
+  "state": "Maharashtra",
+  "lat": 18.785173,
+  "lon": 73.470554
+ },
+ "w093": {
+  "name": "Nijampur Dhule",
+  "state": "Maharashtra",
+  "lat": 21.11166667,
+  "lon": 74.33
+ },
+ "w094": {
+  "name": "Garhakota",
+  "state": "Madhya Pradesh",
+  "lat": 23.77,
+  "lon": 79.15
+ },
+ "w095": {
+  "name": "Mardana, Madhya Pradesh",
+  "state": "Madhya Pradesh",
+  "lat": 22.176377,
+  "lon": 75.819268
+ },
+ "w096": {
+  "name": "Maheba",
+  "state": "Madhya Pradesh",
+  "lat": 24.98111111,
+  "lon": 79.47388889
+ },
+ "w097": {
+  "name": "Gurh",
+  "state": "Madhya Pradesh",
+  "lat": 24.52,
+  "lon": 81.52
+ },
+ "w098": {
+  "name": "Chandreh",
+  "state": "Madhya Pradesh",
+  "lat": 24.29064,
+  "lon": 81.47726
+ },
+ "w099": {
+  "name": "Adavad",
+  "state": "Maharashtra",
+  "lat": 21.22638889,
+  "lon": 75.42805556
+ },
+ "w100": {
+  "name": "Nandur Nimba Daitya",
+  "state": "Maharashtra",
+  "lat": 19.0988,
+  "lon": 75.0496
+ },
+ "w101": {
+  "name": "Upalavi",
+  "state": "Maharashtra",
+  "lat": 16.982838,
+  "lon": 74.675703
+ },
+ "w102": {
+  "name": "Sevagram",
+  "state": "Maharashtra",
+  "lat": 20.73611111,
+  "lon": 78.6625
+ },
+ "w103": {
+  "name": "Rehti",
+  "state": "Madhya Pradesh",
+  "lat": 22.73,
+  "lon": 77.43
+ },
+ "w104": {
+  "name": "Murud, Ratnagiri",
+  "state": "Maharashtra",
+  "lat": 17.77494444,
+  "lon": 73.11815
+ },
+ "w105": {
+  "name": "Khurai",
+  "state": "Madhya Pradesh",
+  "lat": 24.05,
+  "lon": 78.32
+ },
+ "w106": {
+  "name": "Chahardi",
+  "state": "Maharashtra",
+  "lat": 21.22222222,
+  "lon": 75.2325
+ },
+ "w107": {
+  "name": "Narsinghgarh, Madhya Pradesh",
+  "state": "Madhya Pradesh",
+  "lat": 23.7,
+  "lon": 77.1
+ },
+ "w108": {
+  "name": "Mandleshwar",
+  "state": "Madhya Pradesh",
+  "lat": 22.18,
+  "lon": 75.67
+ },
+ "w109": {
+  "name": "Jeonara",
+  "state": "Madhya Pradesh",
+  "lat": 22.04138889,
+  "lon": 79.77777778
+ },
+ "w110": {
+  "name": "Amravati",
+  "state": "Maharashtra",
+  "lat": 20.92583333,
+  "lon": 77.76472222
+ },
+ "w111": {
+  "name": "Narangi",
+  "state": "Maharashtra",
+  "lat": 19.4742,
+  "lon": 72.8107
+ }
+}

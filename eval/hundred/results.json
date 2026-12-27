@@ -1,0 +1,1201 @@
+[
+ {
+  "id": "w001",
+  "source": "Wikipedia facts",
+  "answer": "Neemuch",
+  "ranks": {
+   "Plain spelling": null,
+   "Asking the AI": 1,
+   "HomeTrace, clues only": 1,
+   "HomeTrace": 1
+  }
+ },
+ {
+  "id": "w002",
+  "source": "Wikipedia facts",
+  "answer": "Aharji",
+  "ranks": {
+   "Plain spelling": null,
+   "Asking the AI": null,
+   "HomeTrace, clues only": null,
+   "HomeTrace": null
+  }
+ },
+ {
+  "id": "w003",
+  "source": "Wikipedia facts",
+  "answer": "Ajaigarh",
+  "ranks": {
+   "Plain spelling": null,
+   "Asking the AI": 1,
+   "HomeTrace, clues only": 1,
+   "HomeTrace": 1
+  }
+ },
+ {
+  "id": "w004",
+  "source": "Wikipedia facts",
+  "answer": "Yerad",
+  "ranks": {
+   "Plain spelling": null,
+   "Asking the AI": 3,
+   "HomeTrace, clues only": null,
+   "HomeTrace": null
+  }
+ },
+ {
+  "id": "w005",
+  "source": "Wikipedia facts",
+  "answer": "Kenud",
+  "ranks": {
+   "Plain spelling": 1,
+   "Asking the AI": null,
+   "HomeTrace, clues only": null,
+   "HomeTrace": null
+  }
+ },
+ {
+  "id": "w006",
+  "source": "Wikipedia facts",
+  "answer": "Pabal",
+  "ranks": {
+   "Plain spelling": 7,
+   "Asking the AI": null,
+   "HomeTrace, clues only": 1,
+   "HomeTrace": 1
+  }
+ },
+ {
+  "id": "w007",
+  "source": "Wikipedia facts",
+  "answer": "Madhi",
+  "ranks": {
+   "Plain spelling": 2,
+   "Asking the AI": 2,
+   "HomeTrace, clues only": 7,
+   "HomeTrace": 7
+  }
+ },
+ {
+  "id": "w008",
+  "source": "Wikipedia facts",
+  "answer": "Kosamkheda",
+  "ranks": {
+   "Plain spelling": 2,
+   "Asking the AI": 1,
+   "HomeTrace, clues only": 1,
+   "HomeTrace": 1
+  }
+ },
+ {
+  "id": "w009",
+  "source": "Wikipedia facts",
+  "answer": "Khede",
+  "ranks": {
+   "Plain spelling": null,
+   "Asking the AI": 8,
+   "HomeTrace, clues only": null,
+   "HomeTrace": null
+  }
+ },
+ {
+  "id": "w010",
+  "source": "Wikipedia facts",
+  "answer": "Vangaon",
+  "ranks": {
+   "Plain spelling": null,
+   "Asking the AI": 6,
+   "HomeTrace, clues only": 2,
+   "HomeTrace": 5
+  }
+ },
+ {
+  "id": "w011",
+  "source": "Wikipedia facts",
+  "answer": "Kondivali",
+  "ranks": {
+   "Plain spelling": null,
+   "Asking the AI": null,
+   "HomeTrace, clues only": null,
+   "HomeTrace": null
+  }
+ },
+ {
+  "id": "w012",
+  "source": "Wikipedia facts",
+  "answer": "Panna, Madhya Pradesh",
+  "ranks": {
+   "Plain spelling": null,
+   "Asking the AI": 1,
+   "HomeTrace, clues only": null,
+   "HomeTrace": 1
+  }
+ },
+ {
+  "id": "w013",
+  "source": "Wikipedia facts",
+  "answer": "Badagaon",
+  "ranks": {
+   "Plain spelling": null,
+   "Asking the AI": null,
+   "HomeTrace, clues only": 2,
+   "HomeTrace": 2
+  }
+ },
+ {
+  "id": "w014",
+  "source": "Wikipedia facts",
+  "answer": "Chinchkhede",
+  "ranks": {
+   "Plain spelling": null,
+   "Asking the AI": null,
+   "HomeTrace, clues only": 2,
+   "HomeTrace": 2
+  }
+ },
+ {
+  "id": "w015",
+  "source": "Wikipedia facts",
+  "answer": "Tawa Nagar",
+  "ranks": {
+   "Plain spelling": null,
+   "Asking the AI": null,
+   "HomeTrace, clues only": 1,
+   "HomeTrace": 3
+  }
+ },
+ {
+  "id": "w016",
+  "source": "Wikipedia facts",
+  "answer": "Kailaras",
+  "ranks": {
+   "Plain spelling": null,
+   "Asking the AI": null,
+   "HomeTrace, clues only": 3,
+   "HomeTrace": 3
+  }
+ },
+ {
+  "id": "w017",
+  "source": "Wikipedia facts",
+  "answer": "Haregaon",
+  "ranks": {
+   "Plain spelling": 1,
+   "Asking the AI": 5,
+   "HomeTrace, clues only": 1,
+   "HomeTrace": 1
+  }
+ },
+ {
+  "id": "w019",
+  "source": "Wikipedia facts",
+  "answer": "Rehli",
+  "ranks": {
+   "Plain spelling": 2,
+   "Asking the AI": null,
+   "HomeTrace, clues only": 1,
+   "HomeTrace": 1
+  }
+ },
+ {
+  "id": "w020",
+  "source": "Wikipedia facts",
+  "answer": "Atigre",
+  "ranks": {
+   "Plain spelling": null,
+   "Asking the AI": 6,
+   "HomeTrace, clues only": 2,
+   "HomeTrace": 3
+  }
+ },
+ {
+  "id": "w021",
+  "source": "Wikipedia facts",
+  "answer": "Manawar",
+  "ranks": {
+   "Plain spelling": 9,
+   "Asking the AI": 1,
+   "HomeTrace, clues only": 4,
+   "HomeTrace": 1
+  }
+ },
+ {
+  "id": "w022",
+  "source": "Wikipedia facts",
+  "answer": "Ichhawar",
+  "ranks": {
+   "Plain spelling": 3,
+   "Asking the AI": null,
+   "HomeTrace, clues only": 1,
+   "HomeTrace": 1
+  }
+ },
+ {
+  "id": "w024",
+  "source": "Wikipedia facts",
+  "answer": "Harana, Rajgarh",
+  "ranks": {
+   "Plain spelling": 7,
+   "Asking the AI": 2,
+   "HomeTrace, clues only": 1,
+   "HomeTrace": 1
+  }
+ },
+ {
+  "id": "w025",
+  "source": "Wikipedia facts",
+  "answer": "Banda, Maharashtra",
+  "ranks": {
+   "Plain spelling": null,
+   "Asking the AI": 8,
+   "HomeTrace, clues only": null,
+   "HomeTrace": null
+  }
+ },
+ {
+  "id": "w026",
+  "source": "Wikipedia facts",
+  "answer": "Chirakhan",
+  "ranks": {
+   "Plain spelling": 2,
+   "Asking the AI": 2,
+   "HomeTrace, clues only": 1,
+   "HomeTrace": 2
+  }
+ },
+ {
+  "id": "w027",
+  "source": "Wikipedia facts",
+  "answer": "Lahar, India",
+  "ranks": {
+   "Plain spelling": null,
+   "Asking the AI": null,
+   "HomeTrace, clues only": 1,
+   "HomeTrace": 1
+  }
+ },
+ {
+  "id": "w028",
+  "source": "Wikipedia facts",
+  "answer": "Palsi Zasi",
+  "ranks": {
+   "Plain spelling": null,
+   "Asking the AI": 1,
+   "HomeTrace, clues only": 5,
+   "HomeTrace": 1
+  }
+ },
+ {
+  "id": "w029",
+  "source": "Wikipedia facts",
+  "answer": "Kanhersar",
+  "ranks": {
+   "Plain spelling": null,
+   "Asking the AI": null,
+   "HomeTrace, clues only": null,
+   "HomeTrace": null
+  }
+ },
+ {
+  "id": "w030",
+  "source": "Wikipedia facts",
+  "answer": "Sondani",
+  "ranks": {
+   "Plain spelling": 1,
+   "Asking the AI": 1,
+   "HomeTrace, clues only": 1,
+   "HomeTrace": 1
+  }
+ },
+ {
+  "id": "w031",
+  "source": "Wikipedia facts",
+  "answer": "Ratlam",
+  "ranks": {
+   "Plain spelling": 2,
+   "Asking the AI": 1,
+   "HomeTrace, clues only": 1,
+   "HomeTrace": 1
+  }
+ },
+ {
+  "id": "w032",
+  "source": "Wikipedia facts",
+  "answer": "Diwiparangi",
+  "ranks": {
+   "Plain spelling": null,
+   "Asking the AI": 5,
+   "HomeTrace, clues only": null,
+   "HomeTrace": 4
+  }
+ },
+ {
+  "id": "w033",
+  "source": "Wikipedia facts",
+  "answer": "Tunki",
+  "ranks": {
+   "Plain spelling": 2,
+   "Asking the AI": null,
+   "HomeTrace, clues only": null,
+   "HomeTrace": null
+  }
+ },
+ {
+  "id": "w034",
+  "source": "Wikipedia facts",
+  "answer": "Karhati",
+  "ranks": {
+   "Plain spelling": null,
+   "Asking the AI": null,
+   "HomeTrace, clues only": null,
+   "HomeTrace": null
+  }
+ },
+ {
+  "id": "w035",
+  "source": "Wikipedia facts",
+  "answer": "Islamnagar, Bhopal",
+  "ranks": {
+   "Plain spelling": null,
+   "Asking the AI": 3,
+   "HomeTrace, clues only": 1,
+   "HomeTrace": 5
+  }
+ },
+ {
+  "id": "w036",
+  "source": "Wikipedia facts",
+  "answer": "Seondha",
+  "ranks": {
+   "Plain spelling": 1,
+   "Asking the AI": null,
+   "HomeTrace, clues only": 1,
+   "HomeTrace": 3
+  }
+ },
+ {
+  "id": "w037",
+  "source": "Wikipedia facts",
+  "answer": "Lanji",
+  "ranks": {
+   "Plain spelling": null,
+   "Asking the AI": null,
+   "HomeTrace, clues only": 1,
+   "HomeTrace": 1
+  }
+ },
+ {
+  "id": "w038",
+  "source": "Wikipedia facts",
+  "answer": "Alkuti",
+  "ranks": {
+   "Plain spelling": 1,
+   "Asking the AI": 2,
+   "HomeTrace, clues only": 1,
+   "HomeTrace": 1
+  }
+ },
+ {
+  "id": "w039",
+  "source": "Wikipedia facts",
+  "answer": "Bhainsdehi",
+  "ranks": {
+   "Plain spelling": null,
+   "Asking the AI": null,
+   "HomeTrace, clues only": 5,
+   "HomeTrace": 5
+  }
+ },
+ {
+  "id": "w040",
+  "source": "Wikipedia facts",
+  "answer": "Datia",
+  "ranks": {
+   "Plain spelling": null,
+   "Asking the AI": null,
+   "HomeTrace, clues only": 1,
+   "HomeTrace": 4
+  }
+ },
+ {
+  "id": "w041",
+  "source": "Wikipedia facts",
+  "answer": "Aagarwadi",
+  "ranks": {
+   "Plain spelling": 1,
+   "Asking the AI": 2,
+   "HomeTrace, clues only": null,
+   "HomeTrace": null
+  }
+ },
+ {
+  "id": "w042",
+  "source": "Wikipedia facts",
+  "answer": "Kusumba (Maharashtra)",
+  "ranks": {
+   "Plain spelling": null,
+   "Asking the AI": null,
+   "HomeTrace, clues only": 1,
+   "HomeTrace": 1
+  }
+ },
+ {
+  "id": "w043",
+  "source": "Wikipedia facts",
+  "answer": "Akkalkot",
+  "ranks": {
+   "Plain spelling": 4,
+   "Asking the AI": 1,
+   "HomeTrace, clues only": 1,
+   "HomeTrace": 1
+  }
+ },
+ {
+  "id": "w044",
+  "source": "Wikipedia facts",
+  "answer": "Renapur",
+  "ranks": {
+   "Plain spelling": null,
+   "Asking the AI": null,
+   "HomeTrace, clues only": 2,
+   "HomeTrace": 2
+  }
+ },
+ {
+  "id": "w045",
+  "source": "Wikipedia facts",
+  "answer": "Kukshi",
+  "ranks": {
+   "Plain spelling": null,
+   "Asking the AI": null,
+   "HomeTrace, clues only": null,
+   "HomeTrace": null
+  }
+ },
+ {
+  "id": "w046",
+  "source": "Wikipedia facts",
+  "answer": "Hanumana",
+  "ranks": {
+   "Plain spelling": null,
+   "Asking the AI": 1,
+   "HomeTrace, clues only": 2,
+   "HomeTrace": 1
+  }
+ },
+ {
+  "id": "w047",
+  "source": "Wikipedia facts",
+  "answer": "Hoshangabad",
+  "ranks": {
+   "Plain spelling": null,
+   "Asking the AI": null,
+   "HomeTrace, clues only": 8,
+   "HomeTrace": 1
+  }
+ },
+ {
+  "id": "w048",
+  "source": "Wikipedia facts",
+  "answer": "Sukhi Sewaniya",
+  "ranks": {
+   "Plain spelling": 7,
+   "Asking the AI": null,
+   "HomeTrace, clues only": 1,
+   "HomeTrace": 1
+  }
+ },
+ {
+  "id": "w049",
+  "source": "Wikipedia facts",
+  "answer": "Dahitane",
+  "ranks": {
+   "Plain spelling": 2,
+   "Asking the AI": 3,
+   "HomeTrace, clues only": null,
+   "HomeTrace": null
+  }
+ },
+ {
+  "id": "w050",
+  "source": "Wikipedia facts",
+  "answer": "Multai",
+  "ranks": {
+   "Plain spelling": null,
+   "Asking the AI": 1,
+   "HomeTrace, clues only": null,
+   "HomeTrace": null
+  }
+ },
+ {
+  "id": "w051",
+  "source": "Wikipedia facts",
+  "answer": "Pedgaon, Ahmednagar",
+  "ranks": {
+   "Plain spelling": null,
+   "Asking the AI": null,
+   "HomeTrace, clues only": 1,
+   "HomeTrace": 2
+  }
+ },
+ {
+  "id": "w052",
+  "source": "Wikipedia facts",
+  "answer": "Gotegaon",
+  "ranks": {
+   "Plain spelling": null,
+   "Asking the AI": 8,
+   "HomeTrace, clues only": null,
+   "HomeTrace": null
+  }
+ },
+ {
+  "id": "w053",
+  "source": "Wikipedia facts",
+  "answer": "Argaon",
+  "ranks": {
+   "Plain spelling": null,
+   "Asking the AI": 5,
+   "HomeTrace, clues only": null,
+   "HomeTrace": null
+  }
+ },
+ {
+  "id": "w054",
+  "source": "Wikipedia facts",
+  "answer": "Sus, Pune",
+  "ranks": {
+   "Plain spelling": 2,
+   "Asking the AI": 1,
+   "HomeTrace, clues only": 1,
+   "HomeTrace": 1
+  }
+ },
+ {
+  "id": "w055",
+  "source": "Wikipedia facts",
+  "answer": "Rajgarh, Madhya Pradesh",
+  "ranks": {
+   "Plain spelling": null,
+   "Asking the AI": null,
+   "HomeTrace, clues only": null,
+   "HomeTrace": null
+  }
+ },
+ {
+  "id": "w056",
+  "source": "Wikipedia facts",
+  "answer": "Badoni",
+  "ranks": {
+   "Plain spelling": 1,
+   "Asking the AI": 2,
+   "HomeTrace, clues only": 4,
+   "HomeTrace": 4
+  }
+ },
+ {
+  "id": "w057",
+  "source": "Wikipedia facts",
+  "answer": "Sonale",
+  "ranks": {
+   "Plain spelling": 2,
+   "Asking the AI": null,
+   "HomeTrace, clues only": 1,
+   "HomeTrace": 3
+  }
+ },
+ {
+  "id": "w058",
+  "source": "Wikipedia facts",
+  "answer": "Sanawad",
+  "ranks": {
+   "Plain spelling": 1,
+   "Asking the AI": 1,
+   "HomeTrace, clues only": null,
+   "HomeTrace": 1
+  }
+ },
+ {
+  "id": "w059",
+  "source": "Wikipedia facts",
+  "answer": "Badraon Tiwariyan",
+  "ranks": {
+   "Plain spelling": 1,
+   "Asking the AI": null,
+   "HomeTrace, clues only": null,
+   "HomeTrace": 6
+  }
+ },
+ {
+  "id": "w060",
+  "source": "Wikipedia facts",
+  "answer": "Maheshwar",
+  "ranks": {
+   "Plain spelling": null,
+   "Asking the AI": 1,
+   "HomeTrace, clues only": 2,
+   "HomeTrace": 1
+  }
+ },
+ {
+  "id": "w061",
+  "source": "Wikipedia facts",
+  "answer": "Sheopur",
+  "ranks": {
+   "Plain spelling": 1,
+   "Asking the AI": 1,
+   "HomeTrace, clues only": 1,
+   "HomeTrace": 1
+  }
+ },
+ {
+  "id": "w062",
+  "source": "Wikipedia facts",
+  "answer": "Datiware",
+  "ranks": {
+   "Plain spelling": 1,
+   "Asking the AI": null,
+   "HomeTrace, clues only": null,
+   "HomeTrace": null
+  }
+ },
+ {
+  "id": "w063",
+  "source": "Wikipedia facts",
+  "answer": "Nagarsol",
+  "ranks": {
+   "Plain spelling": 1,
+   "Asking the AI": 2,
+   "HomeTrace, clues only": 1,
+   "HomeTrace": 1
+  }
+ },
+ {
+  "id": "w064",
+  "source": "Wikipedia facts",
+  "answer": "Mauganj",
+  "ranks": {
+   "Plain spelling": null,
+   "Asking the AI": 4,
+   "HomeTrace, clues only": null,
+   "HomeTrace": 1
+  }
+ },
+ {
+  "id": "w065",
+  "source": "Wikipedia facts",
+  "answer": "Bhanwarkuan",
+  "ranks": {
+   "Plain spelling": 1,
+   "Asking the AI": 1,
+   "HomeTrace, clues only": 1,
+   "HomeTrace": 1
+  }
+ },
+ {
+  "id": "w066",
+  "source": "Wikipedia facts",
+  "answer": "Kadwaya",
+  "ranks": {
+   "Plain spelling": 8,
+   "Asking the AI": null,
+   "HomeTrace, clues only": 1,
+   "HomeTrace": 1
+  }
+ },
+ {
+  "id": "w067",
+  "source": "Wikipedia facts",
+  "answer": "Gyaraspur",
+  "ranks": {
+   "Plain spelling": 10,
+   "Asking the AI": null,
+   "HomeTrace, clues only": 7,
+   "HomeTrace": 7
+  }
+ },
+ {
+  "id": "w068",
+  "source": "Wikipedia facts",
+  "answer": "Nandurbar",
+  "ranks": {
+   "Plain spelling": 7,
+   "Asking the AI": 1,
+   "HomeTrace, clues only": 1,
+   "HomeTrace": 1
+  }
+ },
+ {
+  "id": "w069",
+  "source": "Wikipedia facts",
+  "answer": "Budhgaon",
+  "ranks": {
+   "Plain spelling": 2,
+   "Asking the AI": 4,
+   "HomeTrace, clues only": 1,
+   "HomeTrace": 1
+  }
+ },
+ {
+  "id": "w070",
+  "source": "Wikipedia facts",
+  "answer": "Kotij",
+  "ranks": {
+   "Plain spelling": null,
+   "Asking the AI": null,
+   "HomeTrace, clues only": null,
+   "HomeTrace": null
+  }
+ },
+ {
+  "id": "w071",
+  "source": "Wikipedia facts",
+  "answer": "Sardarwadi",
+  "ranks": {
+   "Plain spelling": 2,
+   "Asking the AI": null,
+   "HomeTrace, clues only": 1,
+   "HomeTrace": 1
+  }
+ },
+ {
+  "id": "w072",
+  "source": "Wikipedia facts",
+  "answer": "Etapalli",
+  "ranks": {
+   "Plain spelling": 1,
+   "Asking the AI": null,
+   "HomeTrace, clues only": 1,
+   "HomeTrace": 1
+  }
+ },
+ {
+  "id": "w073",
+  "source": "Wikipedia facts",
+  "answer": "Karjat, Ahmednagar",
+  "ranks": {
+   "Plain spelling": 4,
+   "Asking the AI": null,
+   "HomeTrace, clues only": 1,
+   "HomeTrace": 1
+  }
+ },
+ {
+  "id": "w074",
+  "source": "Wikipedia facts",
+  "answer": "Pimpalner, Parner",
+  "ranks": {
+   "Plain spelling": null,
+   "Asking the AI": null,
+   "HomeTrace, clues only": null,
+   "HomeTrace": null
+  }
+ },
+ {
+  "id": "w075",
+  "source": "Wikipedia facts",
+  "answer": "Sagar, Madhya Pradesh",
+  "ranks": {
+   "Plain spelling": null,
+   "Asking the AI": null,
+   "HomeTrace, clues only": null,
+   "HomeTrace": 1
+  }
+ },
+ {
+  "id": "w076",
+  "source": "Wikipedia facts",
+  "answer": "Borivali",
+  "ranks": {
+   "Plain spelling": null,
+   "Asking the AI": 1,
+   "HomeTrace, clues only": 1,
+   "HomeTrace": 3
+  }
+ },
+ {
+  "id": "w077",
+  "source": "Wikipedia facts",
+  "answer": "Ujjain",
+  "ranks": {
+   "Plain spelling": null,
+   "Asking the AI": 1,
+   "HomeTrace, clues only": 1,
+   "HomeTrace": 1
+  }
+ },
+ {
+  "id": "w078",
+  "source": "Wikipedia facts",
+  "answer": "Mandangad",
+  "ranks": {
+   "Plain spelling": 5,
+   "Asking the AI": 1,
+   "HomeTrace, clues only": 2,
+   "HomeTrace": 1
+  }
+ },
+ {
+  "id": "w079",
+  "source": "Wikipedia facts",
+  "answer": "Navapur",
+  "ranks": {
+   "Plain spelling": null,
+   "Asking the AI": 1,
+   "HomeTrace, clues only": null,
+   "HomeTrace": 1
+  }
+ },
+ {
+  "id": "w080",
+  "source": "Wikipedia facts",
+  "answer": "Jalgaon Jamod",
+  "ranks": {
+   "Plain spelling": null,
+   "Asking the AI": null,
+   "HomeTrace, clues only": null,
+   "HomeTrace": null
+  }
+ },
+ {
+  "id": "w081",
+  "source": "Wikipedia facts",
+  "answer": "Sleemanabad",
+  "ranks": {
+   "Plain spelling": null,
+   "Asking the AI": 10,
+   "HomeTrace, clues only": 1,
+   "HomeTrace": 1
+  }
+ },
+ {
+  "id": "w082",
+  "source": "Wikipedia facts",
+  "answer": "Sarvan, Madhya Pradesh",
+  "ranks": {
+   "Plain spelling": 2,
+   "Asking the AI": 1,
+   "HomeTrace, clues only": 1,
+   "HomeTrace": 1
+  }
+ },
+ {
+  "id": "w083",
+  "source": "Wikipedia facts",
+  "answer": "Paud",
+  "ranks": {
+   "Plain spelling": 2,
+   "Asking the AI": 1,
+   "HomeTrace, clues only": 1,
+   "HomeTrace": 1
+  }
+ },
+ {
+  "id": "w084",
+  "source": "Wikipedia facts",
+  "answer": "Antri",
+  "ranks": {
+   "Plain spelling": 6,
+   "Asking the AI": null,
+   "HomeTrace, clues only": 1,
+   "HomeTrace": 2
+  }
+ },
+ {
+  "id": "w085",
+  "source": "Wikipedia facts",
+  "answer": "Chincholi, Ambegaon",
+  "ranks": {
+   "Plain spelling": 2,
+   "Asking the AI": 1,
+   "HomeTrace, clues only": null,
+   "HomeTrace": null
+  }
+ },
+ {
+  "id": "w086",
+  "source": "Wikipedia facts",
+  "answer": "Kihim",
+  "ranks": {
+   "Plain spelling": 1,
+   "Asking the AI": 1,
+   "HomeTrace, clues only": 1,
+   "HomeTrace": 1
+  }
+ },
+ {
+  "id": "w087",
+  "source": "Wikipedia facts",
+  "answer": "Narmada Nagar",
+  "ranks": {
+   "Plain spelling": 1,
+   "Asking the AI": 1,
+   "HomeTrace, clues only": 1,
+   "HomeTrace": 1
+  }
+ },
+ {
+  "id": "w088",
+  "source": "Wikipedia facts",
+  "answer": "Karitalai",
+  "ranks": {
+   "Plain spelling": null,
+   "Asking the AI": null,
+   "HomeTrace, clues only": null,
+   "HomeTrace": null
+  }
+ },
+ {
+  "id": "w089",
+  "source": "Wikipedia facts",
+  "answer": "Bhatkhedi",
+  "ranks": {
+   "Plain spelling": 2,
+   "Asking the AI": 5,
+   "HomeTrace, clues only": 3,
+   "HomeTrace": 1
+  }
+ },
+ {
+  "id": "w090",
+  "source": "Wikipedia facts",
+  "answer": "Dhawade",
+  "ranks": {
+   "Plain spelling": null,
+   "Asking the AI": null,
+   "HomeTrace, clues only": null,
+   "HomeTrace": null
+  }
+ },
+ {
+  "id": "w091",
+  "source": "Wikipedia facts",
+  "answer": "Ravet, Pune",
+  "ranks": {
+   "Plain spelling": null,
+   "Asking the AI": 1,
+   "HomeTrace, clues only": 3,
+   "HomeTrace": 1
+  }
+ },
+ {
+  "id": "w092",
+  "source": "Wikipedia facts",
+  "answer": "Karli, India",
+  "ranks": {
+   "Plain spelling": null,
+   "Asking the AI": 1,
+   "HomeTrace, clues only": 7,
+   "HomeTrace": 1
+  }
+ },
+ {
+  "id": "w093",
+  "source": "Wikipedia facts",
+  "answer": "Nijampur Dhule",
+  "ranks": {
+   "Plain spelling": null,
+   "Asking the AI": null,
+   "HomeTrace, clues only": 1,
+   "HomeTrace": 1
+  }
+ },
+ {
+  "id": "w094",
+  "source": "Wikipedia facts",
+  "answer": "Garhakota",
+  "ranks": {
+   "Plain spelling": null,
+   "Asking the AI": 7,
+   "HomeTrace, clues only": 1,
+   "HomeTrace": 1
+  }
+ },
+ {
+  "id": "w095",
+  "source": "Wikipedia facts",
+  "answer": "Mardana, Madhya Pradesh",
+  "ranks": {
+   "Plain spelling": null,
+   "Asking the AI": 4,
+   "HomeTrace, clues only": 3,
+   "HomeTrace": null
+  }
+ },
+ {
+  "id": "w096",
+  "source": "Wikipedia facts",
+  "answer": "Maheba",
+  "ranks": {
+   "Plain spelling": 3,
+   "Asking the AI": 4,
+   "HomeTrace, clues only": null,
+   "HomeTrace": null
+  }
+ },
+ {
+  "id": "w097",
+  "source": "Wikipedia facts",
+  "answer": "Gurh",
+  "ranks": {
+   "Plain spelling": null,
+   "Asking the AI": 1,
+   "HomeTrace, clues only": 1,
+   "HomeTrace": 1
+  }
+ },
+ {
+  "id": "w098",
+  "source": "Wikipedia facts",
+  "answer": "Chandreh",
+  "ranks": {
+   "Plain spelling": null,
+   "Asking the AI": null,
+   "HomeTrace, clues only": null,
+   "HomeTrace": null
+  }
+ },
+ {
+  "id": "w099",
+  "source": "Wikipedia facts",
+  "answer": "Adavad",
+  "ranks": {
+   "Plain spelling": 1,
+   "Asking the AI": null,
+   "HomeTrace, clues only": 1,
+   "HomeTrace": 1
+  }
+ },
+ {
+  "id": "w100",
+  "source": "Wikipedia facts",
+  "answer": "Nandur Nimba Daitya",
+  "ranks": {
+   "Plain spelling": null,
+   "Asking the AI": null,
+   "HomeTrace, clues only": null,
+   "HomeTrace": null
+  }
+ },
+ {
+  "id": "w101",
+  "source": "Wikipedia facts",
+  "answer": "Upalavi",
+  "ranks": {
+   "Plain spelling": 5,
+   "Asking the AI": 3,
+   "HomeTrace, clues only": 1,
+   "HomeTrace": 1
+  }
+ },
+ {
+  "id": "w102",
+  "source": "Wikipedia facts",
+  "answer": "Sevagram",
+  "ranks": {
+   "Plain spelling": 3,
+   "Asking the AI": 2,
+   "HomeTrace, clues only": 8,
+   "HomeTrace": 9
+  }
+ },
+ {
+  "id": "w103",
+  "source": "Wikipedia facts",
+  "answer": "Rehti",
+  "ranks": {
+   "Plain spelling": 2,
+   "Asking the AI": 2,
+   "HomeTrace, clues only": 1,
+   "HomeTrace": 1
+  }
+ },
+ {
+  "id": "w104",
+  "source": "Wikipedia facts",
+  "answer": "Murud, Ratnagiri",
+  "ranks": {
+   "Plain spelling": 1,
+   "Asking the AI": 1,
+   "HomeTrace, clues only": 1,
+   "HomeTrace": 2
+  }
+ },
+ {
+  "id": "w105",
+  "source": "Wikipedia facts",
+  "answer": "Khurai",
+  "ranks": {
+   "Plain spelling": null,
+   "Asking the AI": null,
+   "HomeTrace, clues only": 1,
+   "HomeTrace": 8
+  }
+ },
+ {
+  "id": "w106",
+  "source": "Wikipedia facts",
+  "answer": "Chahardi",
+  "ranks": {
+   "Plain spelling": 2,
+   "Asking the AI": 2,
+   "HomeTrace, clues only": 2,
+   "HomeTrace": 2
+  }
+ },
+ {
+  "id": "w107",
+  "source": "Wikipedia facts",
+  "answer": "Narsinghgarh, Madhya Pradesh",
+  "ranks": {
+   "Plain spelling": 10,
+   "Asking the AI": 1,
+   "HomeTrace, clues only": 2,
+   "HomeTrace": 1
+  }
+ },
+ {
+  "id": "w108",
+  "source": "Wikipedia facts",
+  "answer": "Mandleshwar",
+  "ranks": {
+   "Plain spelling": 1,
+   "Asking the AI": 2,
+   "HomeTrace, clues only": 1,
+   "HomeTrace": 1
+  }
+ },
+ {
+  "id": "w109",
+  "source": "Wikipedia facts",
+  "answer": "Jeonara",
+  "ranks": {
+   "Plain spelling": 3,
+   "Asking the AI": 3,
+   "HomeTrace, clues only": 2,
+   "HomeTrace": 2
+  }
+ },
+ {
+  "id": "w110",
+  "source": "Wikipedia facts",
+  "answer": "Amravati",
+  "ranks": {
+   "Plain spelling": null,
+   "Asking the AI": 1,
+   "HomeTrace, clues only": null,
+   "HomeTrace": 1
+  }
+ },
+ {
+  "id": "w111",
+  "source": "Wikipedia facts",
+  "answer": "Narangi",
+  "ranks": {
+   "Plain spelling": null,
+   "Asking the AI": 1,
+   "HomeTrace, clues only": null,
+   "HomeTrace": 4
+  }
+ }
+]

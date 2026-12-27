@@ -1,0 +1,765 @@
+[
+ {
+  "id": "w001",
+  "source": "Wikipedia facts",
+  "name": "light",
+  "language": "English",
+  "story": "I was about five. We called the town Nimuch. There were soldiers everywhere, a big army camp with a parade ground, and an old fort the British had used. My uncle sometimes took the bus to Mandsaur and came back the same evening."
+ },
+ {
+  "id": "w002",
+  "source": "Wikipedia facts",
+  "name": "strong",
+  "language": "Hinglish",
+  "story": "Hamare gaon ka naam Harji jaisa kuch tha. Wahan bahut purana Jain mandir tha, andar ek bahut hi oonchi khadi murti thi, main uske pair tak bhi mushkil se pahunchta tha. Door door se log darshan karne aate the. Bada bazaar Tikamgarh mein lagta tha."
+ },
+ {
+  "id": "w003",
+  "source": "Wikipedia facts",
+  "name": "light",
+  "language": "Hindi",
+  "story": "हम अजयगड़ में रहते थे। घर के ठीक ऊपर खड़ी पहाड़ी थी और उस पर बहुत बड़ा किला, जिसमें टूटे हुए मंदिर थे। दादी कहती थीं वहाँ अकेले मत जाना। पन्ना की तरफ़ बस जाती थी।"
+ },
+ {
+  "id": "w004",
+  "source": "Wikipedia facts",
+  "name": "strong",
+  "language": "English",
+  "story": "The village was called Eral, I think. There was a small stone temple and a lot of mango trees where we played in summer. We walked to Nerale to see relatives. For big shopping my father went to Patan, and once a year to Satara."
+ },
+ {
+  "id": "w005",
+  "source": "Wikipedia facts",
+  "name": "none",
+  "language": "English",
+  "story": "I don't know what our village was called. There was a big pond where water came from far away in a pipe. The older children went to school in Mundi in a minibus. Many of the men worked at the big power plant and came home with dust on their clothes."
+ },
+ {
+  "id": "w006",
+  "source": "Wikipedia facts",
+  "name": "light",
+  "language": "Hinglish",
+  "story": "Gaon ka naam Pabel tha shayad. Nadi ke kinare tha, nadi ko Vel ya Velu bolte the. Bhairavnath ka mandir tha jahan mela lagta tha, aur ek purana Jain mandir bhi. Pune jaane mein bus se do ghante lagte the."
+ },
+ {
+  "id": "w007",
+  "source": "Wikipedia facts",
+  "name": "strong",
+  "language": "Marathi",
+  "story": "आमच्या गावाचं नाव माठी असं काहीतरी होतं. होळीच्या वेळी कानिफनाथांची मोठी जत्रा भरायची आणि गाढवांचा बाजार लागायचा. खूप लांबून लोक यायचे. जवळचं मोठं गाव पाथर्डी होतं."
+ },
+ {
+  "id": "w008",
+  "source": "Wikipedia facts",
+  "name": "light",
+  "language": "English",
+  "story": "Our village was Kosamkhera or so. Everyone farmed. My mother made khowa and butter from our buffalo milk and it was sold outside. I could see the Satpura hills from the field, and there was a canal I was not allowed to go near. The town was Kareli."
+ },
+ {
+  "id": "w009",
+  "source": "Wikipedia facts",
+  "name": "strong",
+  "language": "English",
+  "story": "I remember the name as Kheri. A river called Panjara ran beside the village and trucks went past all night on the big road to Surat. We grew onions and chillies and my hands burned from them. Dhule was the city."
+ },
+ {
+  "id": "w010",
+  "source": "Wikipedia facts",
+  "name": "none",
+  "language": "Hinglish",
+  "story": "Naam yaad nahi hai gaon ka. Main hostel wale school ke paas rehta tha, Thakur school bolte the, wahan door gaon ke Adivasi bachche rehte the. Ganpati mein bahut dhoom hoti thi. Humein Dahanu le jaate the kabhi kabhi, train se."
+ },
+ {
+  "id": "w011",
+  "source": "Wikipedia facts",
+  "name": "light",
+  "language": "Marathi",
+  "story": "गावाचं नाव कोंडवली असं होतं. जगबुडी नदीच्या काठावर घर होतं. पुलावरून खेडला जायचो. गावात एक खूप मोठी विहीर होती आणि धरण होतं, तिथे लोक सहलीला यायचे."
+ },
+ {
+  "id": "w012",
+  "source": "Wikipedia facts",
+  "name": "strong",
+  "language": "English",
+  "story": "They called it Banna, or it sounded like that to me. My father dug in a pit for diamonds, everybody dreamed of finding one. There were big temples in the middle of town, one was Jugal Kishore ji, and singing at night in the Prannath temple."
+ },
+ {
+  "id": "w013",
+  "source": "Wikipedia facts",
+  "name": "light",
+  "language": "English",
+  "story": "Bargaon was the name. The river was the Dhasan and we bathed in it. The road through town went to Tikamgarh one way, about an hour by bus, and to Sagar the other way, which was much longer."
+ },
+ {
+  "id": "w014",
+  "source": "Wikipedia facts",
+  "name": "strong",
+  "language": "Hinglish",
+  "story": "Gaon ka naam Chikheda tha, aisa kuch. Chhoti si nadi thi paas mein, Kanher bolte the. Sab log kheti karte the aur gaay bhains rakhte the. Papa bus se Dhule jaate the, ek ghanta bhi nahi lagta tha."
+ },
+ {
+  "id": "w015",
+  "source": "Wikipedia facts",
+  "name": "none",
+  "language": "Hindi",
+  "story": "मुझे जगह का नाम याद नहीं। पापा बाँध पर काम करते थे, बहुत बड़ा बाँध था और पानी समुद्र जैसा दिखता था। बरसात में गेट खुलते थे तो बहुत आवाज़ होती थी। चारों तरफ़ जंगल था। ट्रेन पकड़ने इटारसी जाते थे, बस से करीब एक घंटा।"
+ },
+ {
+  "id": "w016",
+  "source": "Wikipedia facts",
+  "name": "light",
+  "language": "English",
+  "story": "We lived in Kelaras. The river Kwari went right through the town. On Shivratri everybody climbed the hill to the Shiva temple, my grandfather carried me. The big city was Gwalior, more than two hours by bus."
+ },
+ {
+  "id": "w017",
+  "source": "Wikipedia facts",
+  "name": "strong",
+  "language": "English",
+  "story": "My first home was Harigam or a name like that. There was a sugar factory but it had closed and many houses were empty. In September there was a very big fair at the church for Mother Mary and people came walking. Shrirampur was close, we went by cycle."
+ },
+ {
+  "id": "w019",
+  "source": "Wikipedia facts",
+  "name": "strong",
+  "language": "Hindi",
+  "story": "गाँव या कस्बे का नाम रेली था, ठीक से याद नहीं। नदी को सब सुनार नदी कहते थे। किले के पास हनुमान जी का मंदिर था और एक पहाड़ी पर टिकीटोरिया माता का। नौरादेही का जंगल दूर नहीं था।"
+ },
+ {
+  "id": "w020",
+  "source": "Wikipedia facts",
+  "name": "none",
+  "language": "English",
+  "story": "I cannot remember the name. It was on the main road between Kolhapur and Sangli and buses never stopped. There was a small lake called Shahu Talav where our drinking water came from, a statue of Bahubali, and a Maruti temple. My aunt worked in Ichalkaranji, half an hour away."
+ },
+ {
+  "id": "w021",
+  "source": "Wikipedia facts",
+  "name": "light",
+  "language": "English",
+  "story": "We lived in Manavar. The Maan river was at the edge of the town. Father bought cotton from farmers. We used to visit an ashram of a baba in Balipur, and once we went to Indore, it took the whole morning by bus."
+ },
+ {
+  "id": "w022",
+  "source": "Wikipedia facts",
+  "name": "strong",
+  "language": "Hinglish",
+  "story": "Naam Bichhawar tha ya Bichawar. Gehun ke khet hi khet, aur aam aur santre ke bagiche the, hum chori karte the. Train ke liye Sehore jaana padta tha, bus se."
+ },
+ {
+  "id": "w024",
+  "source": "Wikipedia facts",
+  "name": "strong",
+  "language": "English",
+  "story": "I think it was called Arna. A very ordinary farming village. We had relatives in Panda, an easy walk, and in Bhatkhedi. Sarangpur was where we went to the market, less than an hour in the bus. Our district was Rajgarh."
+ },
+ {
+  "id": "w025",
+  "source": "Wikipedia facts",
+  "name": "none",
+  "language": "English",
+  "story": "I don't have the name. My mother said it was the last town before Goa, on the highway, and there was a river, the Terekhol. The main temple was very old and inside there were twelve shivlings. People spoke Marathi and also Konkani."
+ },
+ {
+  "id": "w026",
+  "source": "Wikipedia facts",
+  "name": "light",
+  "language": "Hinglish",
+  "story": "Gaon Cheerakhan ya Chirakhaan bolte the. Mundi paas mein tha, wahan bus stand se bahut saari bus milti thi, tempo bhi chalta tha. Hum kheti karte the. Khandwa bada sheher tha."
+ },
+ {
+  "id": "w027",
+  "source": "Wikipedia facts",
+  "name": "strong",
+  "language": "Hindi",
+  "story": "हमारे कस्बे का नाम लार था शायद। भिंड ज़िला था। सरसों के पीले खेत थे, ईंट के भट्ठे थे और बुनकर कपड़ा बुनते थे। होली पर राई नाच होता था।"
+ },
+ {
+  "id": "w028",
+  "source": "Wikipedia facts",
+  "name": "light",
+  "language": "English",
+  "story": "The village was Palshi Zashi. Friday was bazaar day. The biggest thing in the year was Mahashivratri at the Shankargiri Maharaj temple. Farmers took their cotton to Khamgaon and Warvat."
+ },
+ {
+  "id": "w029",
+  "source": "Wikipedia facts",
+  "name": "strong",
+  "language": "English",
+  "story": "Something like Kanesar. In the middle was a huge old wada with thick walls, partly fallen down, and we played hide and seek in the courtyards. There was a samadhi temple inside with carved wood. The river Vel was near. It was in Pune district I am told."
+ },
+ {
+  "id": "w030",
+  "source": "Wikipedia facts",
+  "name": "none",
+  "language": "Hinglish",
+  "story": "Gaon ka naam bilkul yaad nahi, chhota sa tha. Khet mein do bahut bade patthar ke khambe pade the, un par purani likhai thi, bahar se log dekhne aate the. Mandsaur itna paas tha ki paidal ek ghante mein pahunch jaate the. Highway Neemuch jaata tha."
+ },
+ {
+  "id": "w031",
+  "source": "Wikipedia facts",
+  "name": "light",
+  "language": "Hindi",
+  "story": "हम रतलम में रहते थे। बहुत बड़ा स्टेशन था, रात भर गाड़ियों की आवाज़ आती थी और पिताजी रेलवे में थे। उज्जैन और इंदौर की ट्रेन वहीं से मिलती थी। सेव बहुत खाते थे।"
+ },
+ {
+  "id": "w032",
+  "source": "Wikipedia facts",
+  "name": "strong",
+  "language": "English",
+  "story": "It sounded like Dibi Barangi, I was very small. There was a creek and we ate fish every day. Goddess Jakhmata's palkhi came out in the daytime, but not every year, every second year. Alibag was the town, maybe an hour by bus."
+ },
+ {
+  "id": "w033",
+  "source": "Wikipedia facts",
+  "name": "light",
+  "language": "English",
+  "story": "Tunkhi was our village, under the Satpura hills. The river Lendhi cut the village in two, we lived on the smaller side. Oranges, bananas and cotton. In the rains you could not cross."
+ },
+ {
+  "id": "w034",
+  "source": "Wikipedia facts",
+  "name": "strong",
+  "language": "Hinglish",
+  "story": "Karadi naam tha gaon ka, mujhe aisa yaad hai. Karha nadi ke kinare. Gaon mein bahut saare mandir the, das gyarah to honge. Pyaaz ugate the aur Baramati ke bazaar mein bechte the."
+ },
+ {
+  "id": "w035",
+  "source": "Wikipedia facts",
+  "name": "none",
+  "language": "Hindi",
+  "story": "नाम याद नहीं है। गाँव के अंदर ही पुराना किला और महल था, हम लोग उसके बगीचे में खेलते थे। कहते थे कि भोपाल के नवाब पहले वहीं रहते थे। भोपाल बस से आधा घंटा था।"
+ },
+ {
+  "id": "w036",
+  "source": "Wikipedia facts",
+  "name": "light",
+  "language": "English",
+  "story": "The town was Seonda. The Sindh river came down over rocks in a waterfall and people bathed there on holy days, they called it Sankua. There was an old broken fort by the river. At Diwali time crowds went to the Ratangarh temple."
+ },
+ {
+  "id": "w037",
+  "source": "Wikipedia facts",
+  "name": "strong",
+  "language": "English",
+  "story": "I say Nanji but my cousin says it wrong too. There was a fort with a big wall and a Koteshwar Shiva temple outside in the trees. A lot of rice fields and forest. Balaghat was the big town, about two hours by bus."
+ },
+ {
+  "id": "w038",
+  "source": "Wikipedia facts",
+  "name": "light",
+  "language": "Hinglish",
+  "story": "Gaon ka naam Alkoti tha. Beech mein ek bada wada tha, kile jaisa, Kadam log rehte the. Bahar hiran dikhte the, kabhi kabhi khet mein aa jaate the. Belhe gaon paas mein tha, wahan se badi road milti thi."
+ },
+ {
+  "id": "w039",
+  "source": "Wikipedia facts",
+  "name": "strong",
+  "language": "Hindi",
+  "story": "जगह का नाम बैंसदई जैसा था। पहाड़ों पर था, ठंड बहुत होती थी। पूर्णा नदी वहीं से निकलती थी, एक तालाब जैसा था। मुक्तागिरि के मंदिर देखने गए थे, सफ़ेद-सफ़ेद बहुत सारे मंदिर।"
+ },
+ {
+  "id": "w040",
+  "source": "Wikipedia facts",
+  "name": "none",
+  "language": "English",
+  "story": "I don't remember the town's name, only that a big empty palace stood on a hill and we could see it from the roof. People came from far away to pray to a goddess dressed in yellow, Pitambara. There was a hill of white Jain temples at Sonagir, half an hour away. Gwalior was two hours by bus."
+ },
+ {
+  "id": "w041",
+  "source": "Wikipedia facts",
+  "name": "light",
+  "language": "English",
+  "story": "Agarvadi was our village. The station was Saphale and we walked or took a tonga from there. Kelva beach was close enough to go on Sundays. There was a very old Ram temple and a high school."
+ },
+ {
+  "id": "w042",
+  "source": "Wikipedia facts",
+  "name": "strong",
+  "language": "Hinglish",
+  "story": "Kosamba, ya Kusamwa, aisa naam tha. Gaon ke raaste ekdum seedhe the, har gali doosri ko seedha kaat-ti thi. Kehte the purana gaon baadh mein beh gaya tha, Panzara nadi mein. Dhule aadha ghanta door tha."
+ },
+ {
+  "id": "w043",
+  "source": "Wikipedia facts",
+  "name": "light",
+  "language": "Marathi",
+  "story": "आमचं गाव अकलकोट. स्वामी समर्थांचं देऊळ होतं, रोज गर्दी असायची आणि प्रसादाचं जेवण मिळायचं. पाऊस फार कमी पडायचा. सोलापूरला एसटीने तासभर लागायचा."
+ },
+ {
+  "id": "w044",
+  "source": "Wikipedia facts",
+  "name": "strong",
+  "language": "English",
+  "story": "Reenpuri or Rainpuri, I am not sure. There was a temple of Renuka devi and a river with nearly the same name as the goddess. My mother bought bangles at Chandani Chowk, the market. Latur was the city, less than an hour."
+ },
+ {
+  "id": "w045",
+  "source": "Wikipedia facts",
+  "name": "none",
+  "language": "English",
+  "story": "I lost the name. It was a market town for cotton and red chillies, whole streets were red. There were many silver shops. Some neighbours spoke Gujarati and the Gujarat border was not far. Adivasi people came on market day. Narmada was a few hours east... no, not so far."
+ },
+ {
+  "id": "w046",
+  "source": "Wikipedia facts",
+  "name": "light",
+  "language": "Hinglish",
+  "story": "Hamara ghar Hanumna mein tha. Dadi kehti thi Hanuman ji yahin paida hue the, unka purana mandir tha. Ek jharna bhi tha, picnic ke liye jaate the. Hata gaon mein Shiv ji ka mandir tha, Hateshwarnath. Rewa zila tha."
+ },
+ {
+  "id": "w047",
+  "source": "Wikipedia facts",
+  "name": "strong",
+  "language": "Hindi",
+  "story": "नाम संगाबाद या ऐसा कुछ था। नर्मदा के किनारे बड़े-बड़े घाट थे, शाम को आरती होती थी। नदी के उस पार पहाड़ दिखते थे। भोपाल ट्रेन से दो घंटे से कम था।"
+ },
+ {
+  "id": "w048",
+  "source": "Wikipedia facts",
+  "name": "light",
+  "language": "English",
+  "story": "It was Sukhi Sevania. There were factories and trucks and a small station where only some trains stopped. My father worked in a factory. We went to Bhopal by bus, a short ride."
+ },
+ {
+  "id": "w049",
+  "source": "Wikipedia facts",
+  "name": "strong",
+  "language": "English",
+  "story": "My memory says Taitane. One Thursday in winter there was a big festival for the village god and I got a new shirt. The road went to Vairag one way and Mohol the other way. Solapur was the district."
+ },
+ {
+  "id": "w050",
+  "source": "Wikipedia facts",
+  "name": "none",
+  "language": "Hinglish",
+  "story": "Naam nahi pata, par itna yaad hai ki Tapti nadi wahin se shuru hoti thi. Beech sheher mein kund tha, log wahan pooja karte the. Betul zila tha. Station bhi tha, Nagpur ki gaadi milti thi."
+ },
+ {
+  "id": "w051",
+  "source": "Wikipedia facts",
+  "name": "light",
+  "language": "Marathi",
+  "story": "गावाचं नाव पेठगाव. भीमा नदीच्या काठावर मोठा जुना किला होता, आम्ही आत खेळायचो, पडकी देवळं होती. बाजाराला श्रीगोंद्याला जायचो. रेल्वे स्टेशन काष्टीला होतं."
+ },
+ {
+  "id": "w052",
+  "source": "Wikipedia facts",
+  "name": "strong",
+  "language": "English",
+  "story": "People said Kotgaon. What confused me was that the station board had a completely different name, Shridham. There was a big temple of Rajrajeshwari some way off. Narmada was in the north. Jabalpur trains stopped there."
+ },
+ {
+  "id": "w053",
+  "source": "Wikipedia facts",
+  "name": "light",
+  "language": "English",
+  "story": "Aargav, in Ratnagiri. It was under the mountains, very green, very few people, because everyone had gone to Mumbai. They came back at Ganpati and Shimga and then the house was full. We had mango and cashew trees."
+ },
+ {
+  "id": "w054",
+  "source": "Wikipedia facts",
+  "name": "strong",
+  "language": "Hinglish",
+  "story": "Gaon ko Such ya Soosh bolte the. Dono taraf pahad the, hum beech mein rehte the. Tab khet the. Pune sheher paas mein hi tha, Pashan hokar bus jaati thi."
+ },
+ {
+  "id": "w055",
+  "source": "Wikipedia facts",
+  "name": "none",
+  "language": "Hindi",
+  "story": "मुझे नाम नहीं मालूम। ऊँची पहाड़ी पर जालपा माता का मंदिर था, नवरात्रि में हम सीढ़ियाँ चढ़कर जाते थे। नीचे शहर में नेवज नदी थी। भोपाल बस से चार घंटे।"
+ },
+ {
+  "id": "w056",
+  "source": "Wikipedia facts",
+  "name": "light",
+  "language": "English",
+  "story": "Badhoni was the name. From there the Jain temples of Sonagiri were near, we went by bullock cart. Datia was where the hospital and the train were, half an hour by bus."
+ },
+ {
+  "id": "w057",
+  "source": "Wikipedia facts",
+  "name": "strong",
+  "language": "English",
+  "story": "I called it Chonala. Cotton, groundnut and jowar. The school was very old, my grandfather had also studied there, and it stopped at class seven. My father sold cotton at Pahur and Shendurni. Jalgaon was the big city."
+ },
+ {
+  "id": "w058",
+  "source": "Wikipedia facts",
+  "name": "light",
+  "language": "Hinglish",
+  "story": "Sanavad mein rehte the. Dhaage ki mill thi aur kapaas ka bada bazaar. Mirchi bhi bahut aati thi. Peshwa Bajirao ki samadhi dekhne Raverkhedi gaye the, wahan se paas hi tha."
+ },
+ {
+  "id": "w059",
+  "source": "Wikipedia facts",
+  "name": "strong",
+  "language": "Hindi",
+  "story": "गाँव का नाम बदरा तिवारी था, ज़्यादातर घर तिवारियों के थे। सिरमौर पास में था, बाज़ार वहीं करते थे। रीवा जाने में बस से एक घंटे से ज़्यादा लगता था।"
+ },
+ {
+  "id": "w060",
+  "source": "Wikipedia facts",
+  "name": "none",
+  "language": "English",
+  "story": "I cannot tell you the name. Wide stone steps went down to the Narmada and there was a fort above them. The story we were told was of a king with a thousand arms who stopped the river. Women wove saris on looms. Indore was about three hours by bus."
+ },
+ {
+  "id": "w061",
+  "source": "Wikipedia facts",
+  "name": "light",
+  "language": "English",
+  "story": "We were from Shyopur. There was a fort above the Seep river. Rajasthan was just across the Chambal and many people had family there. A tiny train used to come, very slow."
+ },
+ {
+  "id": "w062",
+  "source": "Wikipedia facts",
+  "name": "strong",
+  "language": "Hinglish",
+  "story": "Naam Natiwade ya aisa kuch tha. Khaadi thi saamne, doosri taraf bhi gaon dikhta tha. Thand mein bahut saare pakshi aate the, log camera lekar aate the. Train Saphale se milti thi."
+ },
+ {
+  "id": "w063",
+  "source": "Wikipedia facts",
+  "name": "light",
+  "language": "Marathi",
+  "story": "नगरसुल नावाचं गाव होतं. रेल्वे स्टेशनच्या बाजूला आमची वसाहत होती, वडील रेल्वेत होते. येवला जवळ होतं, तिथे पैठणी साड्या विणायचे."
+ },
+ {
+  "id": "w064",
+  "source": "Wikipedia facts",
+  "name": "strong",
+  "language": "English",
+  "story": "Mohanganj, I think. There was talk of old kings and their fort. We went for Shivratri to the temple at Devtalab, half an hour in a jeep. Rewa was about two hours away. We grew onions and wheat."
+ },
+ {
+  "id": "w065",
+  "source": "Wikipedia facts",
+  "name": "none",
+  "language": "English",
+  "story": "It was part of a bigger city, Indore. I don't know the area's name. There was a very busy crossing with the statue of a tribal hero, Tantya Bhil, and lots of students. We went to a big park next to the Pipliyapala lake in the evening."
+ },
+ {
+  "id": "w066",
+  "source": "Wikipedia facts",
+  "name": "light",
+  "language": "Hinglish",
+  "story": "Kadvaya naam tha. Gaon mein har taraf purane patthar ke mandir the, tute hue, khet mein bhi. Hum unpe chadhte the. Isagarh jaate the bazaar ke liye. Ashoknagar zila."
+ },
+ {
+  "id": "w067",
+  "source": "Wikipedia facts",
+  "name": "strong",
+  "language": "Hindi",
+  "story": "नाम प्यारसपुर जैसा सुनाई देता था। पहाड़ी की ढलान पर एक पुराना मंदिर था जहाँ से पूरी घाटी दिखती थी, और एक पत्थर का दरवाज़ा जिसे हिंडोला कहते थे। विदिशा बस से एक घंटा, साँची थोड़ा और आगे।"
+ },
+ {
+  "id": "w068",
+  "source": "Wikipedia facts",
+  "name": "light",
+  "language": "English",
+  "story": "We lived in Nandarbar. There was a memorial to a schoolboy, Shirish Kumar, who was shot by the English police while holding the flag. The station was on the Surat line. In summer we went to the hills at Toranmal."
+ },
+ {
+  "id": "w069",
+  "source": "Wikipedia facts",
+  "name": "strong",
+  "language": "English",
+  "story": "Dudhgaon or Budgaon, my parents never spelled it. There was an old palace, a rajwada, by the bus stand and a Siddheshwar temple in the old village. Sangli was very near, I think my brother cycled there to college."
+ },
+ {
+  "id": "w070",
+  "source": "Wikipedia facts",
+  "name": "none",
+  "language": "Hinglish",
+  "story": "Naam yaad nahi. Gaon mein ek dargah thi, bhai aur behen dono ki, Hindu Muslim sab jaate the. Kehte the ek mandir ek hi raat mein ban gaya tha. Kadegaon paas mein tha, Sangli bahut door."
+ },
+ {
+  "id": "w071",
+  "source": "Wikipedia facts",
+  "name": "light",
+  "language": "Marathi",
+  "story": "सरदारवाडा असं गावाचं नाव होतं, फार लहान गाव, पन्नास-साठ घरं. कासार बालकुंदा जवळ होतं. बसवकल्याणला बाजाराला जायचो, तिथे कानडी बोलायचे. जिल्हा लातूर."
+ },
+ {
+  "id": "w072",
+  "source": "Wikipedia facts",
+  "name": "strong",
+  "language": "English",
+  "story": "Hetapelli, something like that. Thick forest all round and people spoke Gondi and Telugu. There was a mountain called Surjagarh, the sun's fort, and the stones there were red and heavy with iron. In the rains the road was cut off."
+ },
+ {
+  "id": "w073",
+  "source": "Wikipedia facts",
+  "name": "light",
+  "language": "English",
+  "story": "Karzat is the name I know. It was dry, we grew jowar and bajra and waited for the tanker. There was a sanctuary at Rehekuri with black deer. The district place was Ahmednagar, two or three hours by bus."
+ },
+ {
+  "id": "w074",
+  "source": "Wikipedia facts",
+  "name": "strong",
+  "language": "Hinglish",
+  "story": "Gaon ka naam Pimparner tha. Gaon ka talaab tut-ta tha, paani rukta hi nahi tha, phir gaon walon ne theek kiya. Parner aur Shirur ke bazaar jaate the, shanivaar ko. Gaon mein anaaj ka bank tha."
+ },
+ {
+  "id": "w075",
+  "source": "Wikipedia facts",
+  "name": "none",
+  "language": "Hindi",
+  "story": "नाम याद नहीं आता। शहर के बीच में बहुत बड़ी झील थी और उसके किनारे किला। फ़ौजियों की छावनी थी, महार रेजिमेंट की, सुबह बैंड बजता था। पहाड़ी पर विश्वविद्यालय था।"
+ },
+ {
+  "id": "w076",
+  "source": "Wikipedia facts",
+  "name": "light",
+  "language": "English",
+  "story": "Borivli, in Bombay. We lived near the station and the fast trains to Churchgate were always full. On holidays we went to the national park and to the old caves at Kanheri where monkeys took my food."
+ },
+ {
+  "id": "w077",
+  "source": "Wikipedia facts",
+  "name": "strong",
+  "language": "English",
+  "story": "I remember it as Unjen. The Mahakal temple was in the middle of the town and once there was a mela so big that I got lost, with sadhus everywhere. We bathed in the Shipra river."
+ },
+ {
+  "id": "w078",
+  "source": "Wikipedia facts",
+  "name": "light",
+  "language": "Hinglish",
+  "story": "Mandangarh mein mera bachpan tha. Upar kila tha do choti wala, andar Ganpati ka mandir aur do talaab. Samundar paas nahi tha par bus se Bankot jaate the. Mumbai se raat bhar ki bus aati thi."
+ },
+ {
+  "id": "w079",
+  "source": "Wikipedia facts",
+  "name": "strong",
+  "language": "Marathi",
+  "story": "गावाचं नाव नबाबपूर असं मला आठवतं. रेल्वे स्टेशन गंमतशीर होतं, अर्धं महाराष्ट्रात आणि अर्धं गुजरातमध्ये. रंगावली नदी होती. धुळे आणि सुरत दोन्ही सारख्याच अंतरावर."
+ },
+ {
+  "id": "w080",
+  "source": "Wikipedia facts",
+  "name": "none",
+  "language": "English",
+  "story": "I don't remember what it was called, only that people said it meant village of water. The Satpura hills began just behind. We went to see the dams at Rajura and Gorada and two waterfalls. Cotton everywhere. Buldhana was our district."
+ },
+ {
+  "id": "w081",
+  "source": "Wikipedia facts",
+  "name": "light",
+  "language": "English",
+  "story": "Slimnabad was the name, it sounded like an English name. There was a little station and only a few trains stopped. Katni was an hour by bus on one side and Jabalpur much further on the other. There was marble dust around."
+ },
+ {
+  "id": "w082",
+  "source": "Wikipedia facts",
+  "name": "strong",
+  "language": "Hinglish",
+  "story": "Hum Sawan ya Sarwan gaon mein the. Station nahi tha paas mein, Ratlam jaana padta tha bus se, ek ghanta lagta tha. Kapaas aur soyabean. Adivasi mela hota tha."
+ },
+ {
+  "id": "w083",
+  "source": "Wikipedia facts",
+  "name": "light",
+  "language": "Marathi",
+  "story": "आमचं गाव पाउड. मुळशी तालुका. दरीत एक जुनं दगडी चर्च होतं, इंग्रजांच्या काळातलं. डोंगरावर परदेशी मुलांची मोठी शाळा होती. पुण्याला जीपने किंवा एसटीने जायचो."
+ },
+ {
+  "id": "w084",
+  "source": "Wikipedia facts",
+  "name": "strong",
+  "language": "English",
+  "story": "Hantri or Andri. The men dug clay there. There was an old fort and stories about the Rani of Jhansi hiding in it. There was a small stream that disappeared under the ground and came back in the rains. Gwalior was near."
+ },
+ {
+  "id": "w085",
+  "source": "Wikipedia facts",
+  "name": "none",
+  "language": "English",
+  "story": "I don't know the name of the village. It was a farming village, a lot of rain, and Ghodegaon was so close that we walked there. There was a high school with the name Mahindra on it. Pune was three hours by bus."
+ },
+ {
+  "id": "w086",
+  "source": "Wikipedia facts",
+  "name": "light",
+  "language": "Hinglish",
+  "story": "Kihem gaon tha, samundar ke bilkul paas. Naariyal ke ped aur ret. Chondhi mein bazaar tha. Bade bade logon ke bangle the, meri maa wahan kaam karti thi. Alibag bus se bees minute."
+ },
+ {
+  "id": "w087",
+  "source": "Wikipedia facts",
+  "name": "strong",
+  "language": "Hindi",
+  "story": "कॉलोनी का नाम नर्बदा नगर जैसा कुछ था। पापा इंदिरा सागर बाँध पर नौकरी करते थे। बरसात में पानी छोड़ते थे तो लोग देखने आते थे। पुनासा भी कहते थे। खंडवा बस से डेढ़-दो घंटे।"
+ },
+ {
+  "id": "w088",
+  "source": "Wikipedia facts",
+  "name": "light",
+  "language": "English",
+  "story": "Karitali was the village. Under the trees there were very old broken temples and a giant stone tortoise and a stone fish that we climbed on. We called them kachha and machha. Katni was our district."
+ },
+ {
+  "id": "w089",
+  "source": "Wikipedia facts",
+  "name": "strong",
+  "language": "English",
+  "story": "Patkheri, that's how I heard it. A small village. Mhow with the soldiers was close, that is where the station was, and Mhowgaon was even closer. My father sold vegetables in Indore."
+ },
+ {
+  "id": "w090",
+  "source": "Wikipedia facts",
+  "name": "none",
+  "language": "Hinglish",
+  "story": "Gaon ka naam yaad nahi, chhota gaon tha. Kaali mitti thi, kapaas hota tha, aur peeche pahadi par thoda jungle tha, upar se ekdum sapaat. Shindkheda tehsil thi shayad. Dhule zila."
+ },
+ {
+  "id": "w091",
+  "source": "Wikipedia facts",
+  "name": "light",
+  "language": "Marathi",
+  "story": "रावीत नावाचं गाव होतं. पवना नदीच्या काठी. तुकारामांच्या नावाचा पूल होता. तेव्हा शेती होती, आता सगळ्या इमारती झाल्या म्हणतात. आकुर्डी स्टेशन जवळ होतं."
+ },
+ {
+  "id": "w092",
+  "source": "Wikipedia facts",
+  "name": "strong",
+  "language": "English",
+  "story": "Kaari was our village, I think. There were caves up on the hill with rows of pillars and elephants on top, and just outside a temple of Ekvira aai where fisher people came from Mumbai with drums. Trains between Pune and Mumbai passed below."
+ },
+ {
+  "id": "w093",
+  "source": "Wikipedia facts",
+  "name": "light",
+  "language": "English",
+  "story": "Nizampur, in Dhule side. There was a very old Balaji temple with a big shining brass frame behind the god. Sakri was the nearest town, half an hour. Many Adivasi people came to the market."
+ },
+ {
+  "id": "w094",
+  "source": "Wikipedia facts",
+  "name": "strong",
+  "language": "Hinglish",
+  "story": "Naam Karakota ya Gadakota tha. Do nadiyan milti thi, Sunar aur doosri. Jagannath ji ka purana mandir tha aur rath nikalta tha. Sagar se Damoh wali road par tha. Train ke liye Patharia jaate the."
+ },
+ {
+  "id": "w095",
+  "source": "Wikipedia facts",
+  "name": "none",
+  "language": "Hindi",
+  "story": "नाम याद नहीं है। गाँव नर्मदा के ऊपर था, नदी से घर तक बहुत खड़ी चढ़ाई थी। घरों की दीवारों पर नर्मदा मैया के चित्र बने रहते थे, मगरमच्छ पर बैठी हुई। सनावद और खरगोन की बस मिलती थी।"
+ },
+ {
+  "id": "w096",
+  "source": "Wikipedia facts",
+  "name": "light",
+  "language": "English",
+  "story": "Maheva. There were two lakes near the village, Jagat Sagar was one, and a palace with a museum at Dhubela. We went to Chhatarpur for everything. Khajuraho was maybe an hour and a half."
+ },
+ {
+  "id": "w097",
+  "source": "Wikipedia facts",
+  "name": "strong",
+  "language": "English",
+  "story": "It sounded like Koorh or Gurr. A huge statue of Bhairav baba lay there, bigger than a bus. There were hills around and nothing growing on them. Rewa was less than an hour by bus."
+ },
+ {
+  "id": "w098",
+  "source": "Wikipedia facts",
+  "name": "light",
+  "language": "Hinglish",
+  "story": "Chandre gaon tha. Do nadiyan milti thi paas mein, Son aur Banas. Ek purana Shiv mandir tha gol sa, laal patthar ka, aur uske saath sadhuon ka math. Sidhi zila tha."
+ },
+ {
+  "id": "w099",
+  "source": "Wikipedia facts",
+  "name": "strong",
+  "language": "Marathi",
+  "story": "गावाचं नाव आडगाव किंवा अडावद असं काहीतरी... मी आडगाव म्हणायचो. सातपुड्याच्या पायथ्याशी. केळीच्या बागा होत्या. चोपडा तालुका, अर्ध्या तासावर. जळगावला जायचो मोठ्या दवाखान्यात."
+ },
+ {
+  "id": "w100",
+  "source": "Wikipedia facts",
+  "name": "none",
+  "language": "English",
+  "story": "I forgot the name but I remember one strange thing. Nobody in our village would pray to Hanuman or even say the name Maruti, because our god was a demon, a daitya, and he did not like it. Pathardi was the taluka, about an hour."
+ },
+ {
+  "id": "w101",
+  "source": "Wikipedia facts",
+  "name": "light",
+  "language": "English",
+  "story": "Uplavi was my village. A stream ran beside it and there was a very old Sidheshwar temple. We went to Kumthe and Soni on foot. Tasgaon was the taluka and grapes came from there. Sangli was the big town."
+ },
+ {
+  "id": "w102",
+  "source": "Wikipedia facts",
+  "name": "strong",
+  "language": "Hinglish",
+  "story": "Shevgaon bolte the ghar mein. Ek ashram tha jahan Gandhiji rehte the, mitti ke ghar, charkha. Hum log prarthana mein baithte the. Wardha paas mein tha, Nagpur do ghante."
+ },
+ {
+  "id": "w103",
+  "source": "Wikipedia facts",
+  "name": "light",
+  "language": "Hindi",
+  "story": "हम रहटी में रहते थे। पास में सलकनपुर वाली माता का मंदिर था, पहाड़ी पर, बहुत सीढ़ियाँ थीं। जंगल भी था। ट्रेन पकड़ने बुधनी या होशंगाबाद जाते थे।"
+ },
+ {
+  "id": "w104",
+  "source": "Wikipedia facts",
+  "name": "strong",
+  "language": "English",
+  "story": "Mulur or Murur. We lived by the sea with soft white sand, and dolphins came early in the morning. In the Durga Devi temple was a giant metal bell from some Portuguese fort. Dapoli was the town up the hill."
+ },
+ {
+  "id": "w105",
+  "source": "Wikipedia facts",
+  "name": "none",
+  "language": "English",
+  "story": "I don't have the name. There was an old fort by a lake, called Dohela, and every year a fair was held there. A very old temple was next to the water. Wheat fields all around, and the train to Bina and Sagar stopped at our station."
+ },
+ {
+  "id": "w106",
+  "source": "Wikipedia facts",
+  "name": "light",
+  "language": "Hinglish",
+  "story": "Gaon Chahadi tha. Kapaas aur kele. Chopda paas mein tha, cycle se jaate the. Tapti nadi dakshin mein thi. Jalgaon bus se do ghante."
+ },
+ {
+  "id": "w107",
+  "source": "Wikipedia facts",
+  "name": "strong",
+  "language": "Hindi",
+  "story": "नाम सिंगगढ़ या नरसीगढ़ था। पहाड़ी के ऊपर राजा का महल था और नीचे तालाब, तालाब में मंदिर की परछाईं दिखती थी। नरसिंह भगवान का मंदिर था। भोपाल बस से ढाई-तीन घंटे।"
+ },
+ {
+  "id": "w108",
+  "source": "Wikipedia facts",
+  "name": "light",
+  "language": "English",
+  "story": "Mandaleshwar was home. My father was a guard in the jail. We went down the ghat steps to bathe in the Narmada every morning. Maheshwar was the next town, fifteen minutes away."
+ },
+ {
+  "id": "w109",
+  "source": "Wikipedia facts",
+  "name": "strong",
+  "language": "English",
+  "story": "My village was Deonara or Jaunra. A small river, the Hirri, passed by. The main road through the village went from Seoni to Balaghat. Barghat was the tehsil. We grew rice."
+ },
+ {
+  "id": "w110",
+  "source": "Wikipedia facts",
+  "name": "none",
+  "language": "Hinglish",
+  "story": "Naam nahi yaad, par bada sheher tha. Ambadevi ka mandir tha beech mein, navratri mein bahut bheed hoti thi. Garmiyon mein Chikhaldara jaate the, thandi jagah, pahad par. Santre bahut milte the."
+ },
+ {
+  "id": "w111",
+  "source": "Wikipedia facts",
+  "name": "light",
+  "language": "Marathi",
+  "story": "आमचं गाव नारंगी. आम्ही मांगेले, मासे पकडायचो, घरोघरी जाळी होती. पावसाळ्यात सगळीकडे पाणी भरायचं. विरार स्टेशन जवळ होतं."
+ }
+]

@@ -203,6 +203,25 @@ def test_google_can_run_the_model(monkeypatch):
     assert EN in sent["contents"][0]["parts"][0]["text"] and "test-key" not in json.dumps(sent)
 
 
+def test_google_busy_or_refusing_the_schema(monkeypatch):
+    monkeypatch.setattr(llm, "GEMINI_KEY", "test-key")
+    monkeypatch.setattr(llm.time, "sleep", lambda s: None)
+    answer = "```json\n" + json.dumps(raw(landmarks=[mark("dam", "We played near the dam")])) + "\n```"
+    good = json.dumps({"candidates": [{"finishReason": "STOP", "content": {"parts": [{"text": answer}]}}]})
+    codes, asked = [400, 503, 503], []
+
+    def urlopen(request, timeout):
+        asked.append((request.full_url, "responseJsonSchema" in json.loads(request.data)["generationConfig"]))
+        if codes:
+            raise llm.urllib.error.HTTPError(request.full_url, codes.pop(0), "", None, None)
+        return Reply(good)
+
+    monkeypatch.setattr(llm.urllib.request, "urlopen", urlopen)
+    assert [c["value"] for c in llm.extract(EN)["clues"]] == ["dam"]
+    assert [schema for _, schema in asked] == [True, False, False, False]
+    assert llm.GEMINI_SPARE in asked[-1][0] and "maxItems" not in json.dumps(llm._plain(llm.SCHEMA))
+
+
 def test_a_blocked_google_answer_becomes_a_message(monkeypatch):
     monkeypatch.setattr(llm, "GEMINI_KEY", "test-key")
     ollama_says(monkeypatch, json.dumps({"candidates": []}))

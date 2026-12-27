@@ -18,7 +18,9 @@ import json
 import os
 import re
 import sys
+import time
 import unicodedata
+import urllib.error
 import urllib.request
 from difflib import SequenceMatcher
 
@@ -28,7 +30,9 @@ OLLAMA = os.environ.get("HOMETRACE_OLLAMA", "http://127.0.0.1:11434")
 # On a small web host there is no room for the model. With a key, Google runs the same open model for us.
 GEMINI_KEY = os.environ.get("GEMINI_API_KEY", "").strip()
 GEMINI_MODEL = os.environ.get("GEMINI_MODEL", "").strip() or "gemma-4-31b-it"
-GEMINI = f"https://generativelanguage.googleapis.com/v1beta/models/{GEMINI_MODEL}:generateContent"
+GEMINI_SPARE = "gemma-4-26b-a4b-it"  # a smaller Gemma 4, for when the first one is busy
+GEMINI = "https://generativelanguage.googleapis.com/v1beta/models/{}:generateContent"
+BUSY = (429, 500, 503)
 TIMEOUT = 300  # seconds; a small machine can need minutes
 MAX_STORY_CHARS = 5000
 
@@ -135,18 +139,27 @@ def _ollama_request(system: str, user: str, schema: dict) -> urllib.request.Requ
         f"{OLLAMA}/api/chat", json.dumps(body).encode(), {"Content-Type": "application/json"})
 
 
-def _gemini_request(system: str, user: str, schema: dict) -> urllib.request.Request:
+def _plain(schema):
+    """The schema without list limits, which Google counts once per item and then finds too big."""
+    if isinstance(schema, dict):
+        return {k: _plain(v) for k, v in schema.items() if k not in ("maxItems", "additionalProperties")}
+    return [_plain(v) for v in schema] if isinstance(schema, list) else schema
+
+
+def _gemini_request(system: str, user: str, schema: dict, model: str, enforce: bool) -> urllib.request.Request:
+    if not enforce:
+        system += "\n\nAnswer with JSON only, in the shape of this schema:\n" + json.dumps(_plain(schema))
     body = {
         "systemInstruction": {"parts": [{"text": system}]},
         "contents": [{"role": "user", "parts": [{"text": user}]}],
         "generationConfig": {
-            "temperature": 0, "seed": 1, "maxOutputTokens": 2500,
-            "responseMimeType": "application/json", "responseJsonSchema": schema,
+            "temperature": 0, "seed": 1, "maxOutputTokens": 8192,
+            **({"responseMimeType": "application/json", "responseJsonSchema": _plain(schema)} if enforce else {}),
         },
     }
     # The key goes in a header, because addresses end up in logs.
     return urllib.request.Request(
-        GEMINI, json.dumps(body).encode(), {"Content-Type": "application/json", "x-goog-api-key": GEMINI_KEY})
+        GEMINI.format(model), json.dumps(body).encode(), {"Content-Type": "application/json", "x-goog-api-key": GEMINI_KEY})
 
 
 def _answer(reply: dict) -> tuple[str, str]:
@@ -158,12 +171,32 @@ def _answer(reply: dict) -> tuple[str, str]:
     return answer.get("finishReason", "").lower(), "".join(p.get("text", "") for p in parts if not p.get("thought"))
 
 
+def _send(request: urllib.request.Request) -> dict:
+    with urllib.request.urlopen(request, timeout=TIMEOUT) as response:
+        return json.load(response)
+
+
+def _ask_google(system: str, user: str, schema: dict) -> dict:
+    """Try again when Google is busy, then use the smaller model."""
+    enforce, models = True, [GEMINI_MODEL, GEMINI_MODEL, GEMINI_SPARE, GEMINI_SPARE]
+    while True:
+        try:
+            return _send(_gemini_request(system, user, schema, models[0], enforce))
+        except urllib.error.HTTPError as e:
+            print(f"llm.py: {models[0]} answered {e.code}", file=sys.stderr)  # never the story
+            if e.code == 400 and enforce:
+                enforce = False  # it does not accept the schema, so describe it in words instead
+            elif e.code in BUSY and len(models) > 1:
+                models.pop(0)
+                time.sleep(1.5)
+            else:
+                raise
+
+
 def ask_json(system: str, user: str, schema: dict) -> dict:
     """One question to the model. The reply is JSON in the shape of the schema."""
-    request = (_gemini_request if GEMINI_KEY else _ollama_request)(system, user, schema)
     try:
-        with urllib.request.urlopen(request, timeout=TIMEOUT) as response:
-            reply = json.load(response)
+        reply = _ask_google(system, user, schema) if GEMINI_KEY else _send(_ollama_request(system, user, schema))
     except (OSError, ValueError) as e:  # not running, model not downloaded, too slow
         print(f"llm.py: {type(e).__name__} {getattr(e, 'code', '')}", file=sys.stderr)  # never the story
         raise ExtractionError("The AI is not available right now. You can still add clues by hand.") from e
@@ -172,8 +205,12 @@ def ask_json(system: str, user: str, schema: dict) -> dict:
         if stopped != "stop":
             print(f"llm.py: stopped with {stopped}", file=sys.stderr)
             raise ExtractionError("We could not read that story. Please try again, or add clues by hand.")
-        return json.loads(text)
-    except (KeyError, IndexError, ValueError) as e:
+        answer = json.loads(re.sub(r"^\s*```(?:json)?|```\s*$", "", text))
+        for name, kind in schema["properties"].items():
+            if kind["type"] == "array":
+                answer[name] = answer[name][:kind["maxItems"]]
+        return answer
+    except (KeyError, IndexError, TypeError, ValueError) as e:
         raise ExtractionError("We could not read that story. Please try again, or add clues by hand.") from e
 
 

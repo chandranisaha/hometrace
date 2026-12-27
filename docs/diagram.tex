@@ -1,0 +1,29 @@
+\begin{tikzpicture}[
+  box/.style={draw=ink!25, fill=white, rounded corners=5pt, align=center, minimum height=1.55cm, text width=3.35cm, inner sep=5pt, font=\small},
+  ai/.style={box, fill=lime!55, draw=moss!50},
+  person/.style={box, fill=moss, text=white, draw=moss},
+  arr/.style={-{Stealth[length=2.6mm]}, thick, draw=ink!65},
+  lab/.style={font=\footnotesize, text=ink!75, align=center}]
+\node[person] (story) at (0,0) {\textbf{Person}\\tells the story, in English, Hindi, Hinglish or Marathi};
+\node[ai] (read) at (4.9,1.45) {\textbf{AI reads clues}\\each with a quote from the story};
+\node[ai] (idea) at (4.9,-1.45) {\textbf{AI suggests places}\\up to ten ideas};
+\node[box] (check) at (9.6,1.45) {\textbf{Code checks the AI}\\made-up quotes and ``corrected'' names are removed};
+\node[person] (fix) at (14.3,1.45) {\textbf{Person checks}\\every clue and fixes mistakes};
+\node[box] (map) at (9.6,-1.45) {\textbf{Map check}\\an idea must exist in our map data};
+\node[box, text width=3.35cm] (score) at (14.3,-1.45) {\textbf{Scoring}\\names by sound, journeys, \mbox{landmarks}, AI ideas};
+\node[box] (data) at (9.6,-4.35) {\textbf{OpenStreetMap}\\64,858 places and 1,422 stations};
+\node[box] (out) at (14.3,-4.35) {\textbf{Ten possible places}\\with a reason for every point, and a clue file};
+\draw[arr] (story.east) -- ++(.45,0) |- (read.west);
+\draw[arr] (story.east) -- ++(.45,0) |- (idea.west);
+\draw[arr] (read) -- (check);
+\draw[arr] (check) -- (fix);
+\draw[arr] (idea) -- (map);
+\draw[arr] (map) -- (score);
+\draw[arr] (fix) -- (score);
+\draw[arr] (data) -- (map);
+\draw[arr] (data.east) -- ++(.42,0) |- ([yshift=-4mm]score.west);
+\draw[arr] (score) -- (out);
+\node[lab, anchor=west] at (-1.85,-4.05) {\tikz\fill[lime!55,draw=moss!50,rounded corners=1.5pt] (0,0) rectangle (.36,.22);\ \ AI model (Gemma 4, 31B)};
+\node[lab, anchor=west] at (-1.85,-4.6) {\tikz\fill[white,draw=ink!40,rounded corners=1.5pt] (0,0) rectangle (.36,.22);\ \ Ordinary code and data};
+\node[lab, anchor=west] at (-1.85,-3.5) {\tikz\fill[moss,rounded corners=1.5pt] (0,0) rectangle (.36,.22);\ \ The person decides};
+\end{tikzpicture}

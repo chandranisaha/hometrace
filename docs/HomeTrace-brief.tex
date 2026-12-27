@@ -1,0 +1,71 @@
+\documentclass[10.5pt,a4paper]{extarticle}
+\usepackage[T1]{fontenc}
+\usepackage[default]{sourcesanspro}
+\usepackage[margin=2cm,top=1.7cm,bottom=1.7cm]{geometry}
+\usepackage{tikz,booktabs,xcolor,graphicx,titlesec,enumitem,tabularx,microtype}
+\usetikzlibrary{arrows.meta}
+\input{colors}
+\usepackage[colorlinks=true,urlcolor=link,linkcolor=link,pdftitle={HomeTrace: project brief},pdfauthor={Maithily Bhala and Chandrani Saha}]{hyperref}
+\titleformat{\section}{\large\bfseries\color{moss}}{}{0pt}{}
+\titlespacing*{\section}{0pt}{10pt}{3pt}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+\setlist{nosep,leftmargin=1.3em}
+\pagestyle{empty}
+\begin{document}
+{\Huge\bfseries\color{moss} HomeTrace}\\[4pt]
+{\large Broken childhood memories in, an explained list of possible homes out.}\\[3pt]
+{\color{ink!65}Maithily Bhala and Chandrani Saha \textbullet\ ForgeHacks December 2026, AI for Social Good \\Code: \href{https://github.com/chandranisaha/hometrace}{github.com/chandranisaha/hometrace}}
+
+\section{The problem}
+A child who gets separated from their family may remember very little: a station name that sounds a bit off, a dam, an hour on a train. At the end of 2024, \textbf{48,349} children reported missing in India had not been traced (NCRB 2024, \href{https://www.cry.org/downloads/safety-and-protection/NCRB-2024-Missing-Children-Report.pdf}{analysed by CRY}). Ordinary map search needs the right spelling. These people only have the wrong one.
+
+\textbf{Who it is for:} adults who were separated from home as children, and the police and child-welfare staff who help them. This version covers Madhya Pradesh and Maharashtra.
+
+\section{How it works}
+\begin{center}\resizebox{\textwidth}{!}{\input{diagram}}\end{center}
+\vspace{-4pt}
+\begin{itemize}
+\item \textbf{The AI does two jobs.} It reads the story into clues, and it suggests places from the whole story, such as the work, the food and the landscape. It is an open model, Gemma 4 (31B). With Ollama it runs on your own machine, so no story goes to an outside company. The public demo uses the same model on Google's API instead, and says so.
+\item \textbf{Its answers are not trusted.} Every quote must appear in the story. If the model ``corrects'' Berampur to Burhanpur, code turns it back, because the misheard name is the evidence.
+\item \textbf{Names are matched by sound} in English, Hindi and Marathi. ``Kandva'' finds Khandwa.
+\item \textbf{Every point has a reason.} Each place shows what matched and what the map cannot tell us. A missing landmark counts as unknown, never against a place.
+\end{itemize}
+
+\section{Does it work?}
+We wrote 109 new stories, froze the stories and the scoring, and scored them once. An answer is right if it is within 10~km.
+
+\begin{center}
+\begin{tabular}{lrr}
+\toprule
+Method & Right place first & In the top ten\\
+\midrule
+Plain spelling search & 19 of 109 & 53 of 109\\
+Asking the AI alone & 33 of 109 & 64 of 109\\
+HomeTrace, clues only & 50 of 109 & 74 of 109\\
+\textbf{HomeTrace} & \textbf{55 of 109} & \textbf{82 of 109}\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+It helps most when the person remembers a badly wrong name: 35 of 44 in the top ten, against 24 of 44 for the AI alone.
+
+\textbf{What this does not show.} We wrote these stories with AI help, from facts about each place on Wikipedia. They are not real people's memories, which are messier. When the person has no name for home, we do no better than the AI alone (11 of 22 each). In a smaller test on seven stories based on published memories, HomeTrace put the right place first in 3 and in the top ten in 4, while plain spelling got 3 and 5. The full results, including an early test that went badly, are in the repository.
+
+\section{What the person sees}
+The story says ``Kandva'', about an hour away by train. Kandva is matched to Khandwa, and the points lead to Nepanagar. The bar and the list on the right show where every point came from.
+\begin{center}\includegraphics[width=.94\textwidth]{places}\\[2pt]
+{\footnotesize\color{ink!65}Satellite picture: EOxCloudless by EOX (modified Copernicus Sentinel data 2016 \& 2017), CC BY 4.0.}\end{center}
+\section{Safety}
+\begin{itemize}
+\item HomeTrace searches for places, never for people, and does no face matching.
+\item Our server does not save stories or write them to its logs.
+\item Follow-up questions are checked to be open ones, because leading questions can create false memories.
+\item Results are called possible matches. Only the police, child-welfare staff and DNA tests can confirm a family. The child helpline, 1098, is on every screen.
+\end{itemize}
+
+\section{What comes next}
+Test it with child-welfare workers and real, consented stories. Add more states, starting with the ones next door. Improve the case we handle worst, when no name is remembered.
+
+\vfill
+{\footnotesize\color{ink!65} Map data \textcopyright\ OpenStreetMap contributors, ODbL. AI tools helped us write code and test stories. ChatGPT helped with the video script and its story pictures, and the video's voice is Google Gemini.}
+\end{document}

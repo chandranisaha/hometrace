@@ -57,6 +57,8 @@ docker run -p 8000:8000 hometrace
 
 **To put it online,** `render.yaml` sets it up on [Render](https://render.com): choose New, then Blueprint, then this repo. The app fits in 512 MB of memory. The AI model doesn't, so Render asks for a `GEMINI_API_KEY` and Google's Gemini API runs the open model `gemma-4-31b-it` for us. On the free tier Google may use the text to improve its products, so the site warns people not to enter a real, private story there. For real cases, run it with Ollama on your own machine, so that no story goes to an outside company. Our test results below come from the Ollama version.
 
+**To use a stronger AI model,** set `GEMINI_API_KEY` and put the name of any text model on the Gemini API in `GEMINI_MODEL`. With Ollama, set `HOMETRACE_MODEL` instead. A stronger model may read stories better and suggest better places, but we have only tested Gemma 4 (31B).
+
 **Tests**
 
 ```bash

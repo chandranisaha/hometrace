@@ -27,7 +27,8 @@ MODEL = os.environ.get("HOMETRACE_MODEL", "gemma4:31b")
 OLLAMA = os.environ.get("HOMETRACE_OLLAMA", "http://127.0.0.1:11434")
 # On a small web host there is no room for the model. With a key, Google runs the same open model for us.
 GEMINI_KEY = os.environ.get("GEMINI_API_KEY", "").strip()
-GEMINI = "https://generativelanguage.googleapis.com/v1beta/models/gemma-4-31b-it:generateContent"
+GEMINI_MODEL = os.environ.get("GEMINI_MODEL", "").strip() or "gemma-4-31b-it"
+GEMINI = f"https://generativelanguage.googleapis.com/v1beta/models/{GEMINI_MODEL}:generateContent"
 TIMEOUT = 300  # seconds; a small machine can need minutes
 MAX_STORY_CHARS = 5000
 
